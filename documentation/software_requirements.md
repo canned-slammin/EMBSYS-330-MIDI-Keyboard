@@ -1,7 +1,7 @@
 # MIDI Keyboard Requirements
 
-| Requirement | MoSCoW | Notes |
-| :---------- | :----- |:----- |
+| Requirement | MoSCoW | Notes | Fulfilled By |
+| :---------- | :----- |:----- | :----------- |
 | 61 separate MIDI notes must be handled by keys | MUST | Driven by number of keys in keyboard chassis. Upgrade on EMBSYS320 project |
 | Touchscreen must handle 4 different drum pads | MUST | Carried over from EMBSYS320
 | User must be able to select different MIDI effects | MUST | Upgrade on EMBSYS320
