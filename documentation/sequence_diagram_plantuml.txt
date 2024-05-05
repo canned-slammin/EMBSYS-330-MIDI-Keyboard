@@ -1,0 +1,18 @@
+@startuml
+participant TouchInterrupt
+queue TouchQueue
+participant DrumpadMenu
+participant EffectsMenu
+participant KeyInterrupt
+queue MidiEvents
+participant MidiHandler
+TouchInterrupt -> TouchInterrupt: get_touch_event()
+TouchInterrupt -> TouchQueue: k_msg_put(touch_event)
+TouchQueue -> DrumpadMenu : k_msg_get(touch_event)
+DrumpadMenu -> MidiEvents : k_msgq_put(midi_event)
+TouchQueue -> EffectsMenu : k_msgq_put(touch_event)
+EffectsMenu -> MidiEvents : k_msgq_put(midi_event)
+KeyInterrupt -> MidiEvents : k_msgq_put(midi_event) 
+MidiEvents -> MidiHandler : k_msg_get(midi_event)
+MidiHandler -> MidiHandler : process_midi_event()
+@enduml
