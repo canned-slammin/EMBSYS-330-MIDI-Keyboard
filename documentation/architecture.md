@@ -2,10 +2,7 @@
 
 ## High Level Description
 
-The system will consist of three tasks: 
-1. A GraphicalUserInterface (GUI) task that responds to user input
-2. A MidiHandler task that processes MIDI events
-3. A TouchHandler task that processes interaction with the touchscreen
+The system will consist of two tasks: a Graphical User Interface (GUI) and a MIDI Handler (MidiHandler).
 
 The GUI task will be a state machine having a substate for each separate menu. The user can select different menus by using the left and right menu arrows (M_L_ARROW and M_R_ARROW).
 
@@ -15,11 +12,17 @@ The Drumpad menu will provide the user with a set of touch buttons that create M
   
 The Effects menu will allow the user to select which MIDI effect to apply to the keyboard and the drumpad.
 
-The user touching the screen will trigger the TouchInterrupt ISR. This adds a message to the TouchQueue that will be processed by the TouchHandler. The TouchHandler will process the touch event. Based on the touch event's content, the result will be sent to either the EventQueue of the GUI State Machine (to trigger actions/transitions) or to the MidiQueue (to be processed by the MidiHandler).
+The user touching the screen will trigger the TouchInterrupt ISR. Because the effect of the touch event is state-dependent (as each menu state will have a different set of buttons), the touch event will be posted to the event queue of the GUI state machine and processed by the current state.
 
-The MidiHandler task will begin by polling its message queue. If the queue is empty, it will yield. Otherwise, it will process each message in the MidiEvents queue as an event and send the corresponding message to the MIDI codec.
+The MidiHandler task will begin by polling its message queue (MidiEvents). If the queue is empty, it will yield. Otherwise, it will process each message in MidiEvents as an event and send the corresponding message to the MIDI codec.
 
-If a drum pad is pressed in DrumpadMenu, a MIDI effect is changed in EffectsMenu, or a key is pressed (triggering the KeyInterrupt ISR) then a message will be added to a MidiEvents queue.
+If a drum pad is pressed in DrumpadMenu, a MIDI effect is changed in EffectsMenu, or a key is pressed, then a message will be added to MidiEvents.
+
+The effect of pressing a key is state-independent and therefore the KeyInterrupt ISR will post a message directly to MidiEvents.
+
+## Risks
+- Latency - if processing of touch events or keyboard presses introduces latency that does not meet project requirements, architecture may have to be re-assessed
+- Touch Screen Interrupts - At the time of writing, the Zephyr architecture for handling touch screen input has not been assessed and may be incompatible with currently specified project architecture
 
 ## Hardware Modules
 

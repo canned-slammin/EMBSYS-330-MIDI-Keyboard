@@ -1,18 +1,12 @@
 @startuml
 participant TouchInterrupt
-queue TouchQueue
-participant TouchHandler
+participant StateMachine
 participant KeyInterrupt
-queue HsmEventQueue
 queue MidiQueue
 participant MidiHandler
-TouchInterrupt -> TouchQueue : SCREEN_TOUCH
-TouchQueue -> TouchHandler : TOUCH_EVENT
-TouchHandler -> TouchHandler : process_touch_event()
-TouchHandler -> HsmEventQueue: M_L_ARROW
-TouchHandler -> HsmEventQueue: M_R_ARROW
-TouchHandler -> MidiQueue: PAD_PRESS
-TouchHandler -> MidiQueue: EFFECT_CHANGE
+TouchInterrupt -> StateMachine: SCREEN_TOUCH
+StateMachine -> MidiQueue: PAD_PRESS
+StateMachine-> MidiQueue: EFFECTS_CHANGE
 KeyInterrupt -> MidiQueue: KEY_PRESSED
 MidiQueue-> MidiHandler: MIDI_EVENT
 MidiHandler -> MidiHandler : process_midi_event()
