@@ -2,19 +2,45 @@
 
 ### Graphical User Interface
 
-process_touch()
+Entry: draw basic menu outline (background, arrow buttons)
+Go to Drumpad state
 
 #### Drumpad
+Entry: Draw drum pads
+Exit: Erase drum pads
+
+Wait forever for touch event
+event = process_touch_event(state=Drumpad)
+send event to event queue
 
 #### Effects Menu
+Entry: Draw effects menu bars with arrow buttons
+Exit: Erase bars and buttons
+
+Wait forever for touch event
+event = process_touch_event(state=Effects)
+send event to event queue
 
 ### MIDI Handler
+wait forever for messages in queue
+
+p_functions[] = 
 
 ## Data Structures
 
 ### Touch Events
 
 ### MIDI Events
+
+channel
+bank
+effect
+volume
+velocity
+note
+note_on
+note_off
+function
 
 ## Test Plans
 
