@@ -22,9 +22,14 @@ event = process_touch_event(state=Effects)
 send event to event queue
 
 ### MIDI Handler
+
+declare a structure for naming pointers to MIDI functions
+declare a lookup table of all MIDI functions needed
+
 wait forever for messages in queue
 
-p_functions[] = 
+lookup function pointer by function name in message
+pass event struct to function
 
 ## Data Structures
 
