@@ -41,15 +41,15 @@ pass event struct to function
 
 ### MIDI Events
 
-channel
-bank
-effect
-volume
-velocity
-note
-note_on
-note_off
-function
+`channel`  
+`bank`  
+`effect`  
+`volume`  
+`velocity`  
+`note`  
+`note_on`  
+`note_off`  
+`function`  
 
 ## Test Plans
 
