@@ -27,13 +27,36 @@ send event to event queue
 
 ### MIDI Handler
 
+*how to facilitate UART4 communication in this thread?*  
+
 declare a structure for naming pointers to MIDI functions  
 declare a lookup table of all MIDI functions needed
+
+initialize all keysets
 
 wait forever for messages in queue
 
 lookup function pointer by function name in message  
 pass event struct to function
+
+## Interrupt Service Routines
+
+### Keyset 0 (*pin?*)
+
+### Keyset 1 (*pin?*)
+
+### Keyset 2 (*pin?*)
+
+### Keyset 3 (*pin?*)
+
+### Touch Input
+
+## Modules
+
+### VS1053_MIDI
+
+### Graphics
+*how the heck am I going to make graphics in zephyr?*
 
 ## Data Structures
 
@@ -41,15 +64,42 @@ pass event struct to function
 
 ### MIDI Events
 
-`channel`  
-`bank`  
-`effect`  
-`volume`  
-`velocity`  
-`note`  
-`note_on`  
-`note_off`  
-`function`  
+`uint8_t` `channel`  
+`uint8_t` `bank`  
+`uint8_t` `effect`  
+`uint8_t` `volume`  
+`uint8_t` `velocity`  
+`uint8_t` `note`  
+`bool` `note_on`  
+'bool``note_off`  
+`char*` `function` 
+
+### Keysets
+
+`keys[16]`   
+`addr` *is this the right way to link to the corresponding epander object?*  
+`effect` *expandability - would be cool to assign effects to individual keysets*  
+
+### Key
+`uint8_t` `note`
+`bool` `note_on`
+
+## Synchronization Objects
+
+### MIDI Queue
+*can this be handled by the workqueue?*
+
+### I2C Mutex
+
+## Device Tree Objects
+
+### UART4 / MIDI
+
+### Touch Controller
+
+### LCD Display
+
+### GPIO
 
 ## Test Plans
 
