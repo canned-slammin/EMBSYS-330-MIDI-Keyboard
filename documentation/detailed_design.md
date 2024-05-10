@@ -1,5 +1,9 @@
 ## Theory of Operation
 
+### Initialization
+
+Register callbacks
+
 ### Graphical User Interface
 
 Entry: draw basic menu outline (background, arrow buttons)  
@@ -69,14 +73,15 @@ pass event struct to function
 `uint8_t` `effect`  
 `uint8_t` `volume`  
 `uint8_t` `velocity`  
-`uint8_t` `note`  
+`uint8_t` `note`
+`uint8_t` `keyset_index`
 `bool` `note_on`  
-'bool``note_off`  
+`bool` `note_off`
 `char*` `function` 
 
 ### Keysets
 
-`keys[16]`   
+`Key` `keys[16]`   
 `addr` *is this the right way to link to the corresponding epander object?*  
 `effect` *expandability - would be cool to assign effects to individual keysets*  
 
@@ -90,6 +95,9 @@ pass event struct to function
 *can this be handled by the workqueue?*
 
 ### I2C Mutex
+
+### Touch Queue
+*what is the interface to add touch events to the FSM event queue?*  
 
 ## Device Tree Objects
 
