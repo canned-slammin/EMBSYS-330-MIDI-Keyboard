@@ -3,31 +3,27 @@
 ### Initialization
 
 Register callbacks
+Set up state machine
+Set up MIDI Handler thread
 
 ### Graphical User Interface
 
-Entry: draw basic menu outline (background, arrow buttons)  
+Entry: draw basic menu outline (background, arrow buttons) 
+ 
 Go to Drumpad state
 
 #### Drumpad
 Entry: Draw drum pads  
 Exit: Erase drum pads
 
-Wait forever for touch event  
-event = process_touch_event(state=Drumpad)  
-send event to event queue  
+Run:
 
 #### Effects Menu
 Entry: Draw effects menu bars with arrow buttons  
 Exit: Erase bars and buttons  
 
-Wait forever for touch event  
-event = process_touch_event(state=Effects)  
-send event to event queue  
+Run:
 
-### process_touch_event()
-
-*what information can be returned from a touch interrupt?*
 
 ### MIDI Handler
 
@@ -35,32 +31,106 @@ send event to event queue
 
 declare a structure for naming pointers to MIDI functions  
 declare a lookup table of all MIDI functions needed
+declare global MIDI settings
 
 initialize all keysets
+initialize MIDI codec with global settings
 
 wait forever for messages in queue
 
 lookup function pointer by function name in message  
 pass event struct to function
 
+#### Key Handler
+Inputs:
+
+Outputs:
+
+Function: 
+*The below assumes that the IO expander can not be read from inside the interrupt*
+1. Read the state of the keys in the specified keyset
+2. Compare the most recent state of the keys to the state of the keys in the keyset structure
+3. Update keys accordingly with "Note On" and "Note Off" functions of the MIDI module  
+#### Drumpad Handler
+Inputs:
+
+Outputs:
+
+Function:
+1. Use the "Note On" function with the corresponding note and drum effect
+#### Effect Handler
+Inputs:
+
+Outputs:
+
+Function: 
+1. Use the "Set Instrument" function with the corresponding channel, bank, and effect (instrument)
+
+
 ## Interrupt Service Routines
 
-### Keyset 0 (*pin?*)
+### Keyset 0
+- *port?*
+- *pin?*
+- *what does it do?*
+- *will the callback be able to read the port state?*
 
-### Keyset 1 (*pin?*)
+### Keyset 1
 
-### Keyset 2 (*pin?*)
+### Keyset 2 
 
-### Keyset 3 (*pin?*)
+### Keyset 3
 
-### Touch Input
+### Drumpad 0 
+
+### Drumpad 1
+
+### Drumpad 2
+
+### Drumpad 3
+
+### Right Menu Button
+
+### Left Menu Button
+
+### Left Drumpad 0 Effect Button
+
+### Right Drumpad 0 Effect Button
+
+### Left Drumpad 1 Effect Button
+
+### Right Drumpad 1 Effect Button
+
+### Left Drumpad 2 Effect Button
+
+### Right Drumpad 2 Effect Button
+
+### Left Drumpad 3 Effect Button
+
+### Right Drumpad 3 Effect Button
 
 ## Modules
 
 ### VS1053_MIDI
 
-### Graphics
-*how the heck am I going to make graphics in zephyr?*
+## LVGL Objects
+
+- Drumpad Button 0
+- Drumpad Button 1
+- Drumpad Button 2
+- Drumpad Button 3
+- Left Menu Button
+- Right Menu Button
+- Left Keyboard Effect Button
+- Right Keyboard Effect Button
+- Left Drumpad 0 Effect Button
+- Right Drumpad 0 Effect Button
+- Left Drumpad 1 Effect Button
+- Right Drumpad 1 Effect Button
+- Left Drumpad 2 Effect Button
+- Right Drumpad 2 Effect Button
+- Left Drumpad 3 Effect Button
+- Right Drumpad 3 Effect Button
 
 ## Data Structures
 
@@ -75,8 +145,6 @@ pass event struct to function
 `uint8_t` `velocity`  
 `uint8_t` `note`
 `uint8_t` `keyset_index`
-`bool` `note_on`  
-`bool` `note_off`
 `char*` `function` 
 
 ### Keysets
