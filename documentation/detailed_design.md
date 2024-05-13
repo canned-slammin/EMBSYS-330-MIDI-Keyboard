@@ -86,48 +86,66 @@ __Function__:
 ## Interrupt Service Routines
 
 ### Keyset 0
-- Port B
-- Pin 2
-- CN1.1
-- ARD D8
-- EXTI2
+- Port C
+- Pin 0
+- CN4.6
+- ARD A5
+- EXTI0
 
-1. Triggered by interrupt pin on IO expander (new data) 
+1. Triggered by interrupt pin on IO expander 0 
 2. Create pointer to MIDI event  
 3. Populate keyset_index with 0  
 4. Populate function index with `"key_press"`
 4. Put MIDI event in MIDI queue
 
 ### Keyset 1
-- Port B
-- Pin 0
-- CN3.4
-- ARD D3 *Note: in use by VS1053 IRQ pin*
-- EXTI0
+- Port C
+- Pin 1
+- CN4.5
+- ARD A4
+- EXTI1
 
-*Can this be moved to D9? No, that's touch SPI*  
-*what about A0 - A5?*
-*A0: PC5 - EXTI5*
+1. Triggered by interrupt pin on IO expander 1 
+2. Create pointer to MIDI event  
+3. Populate keyset_index with 1
+4. Populate function index with `"key_press"`
+4. Put MIDI event in MIDI queue
 
 ### Keyset 2
-- Port A
-- Pin 3
-- CN3.5
-- ARD D4 *Note: in use by SD Card Chip Select pin on VS1053*
-- EXTI3
+- Port C
+- Pin 2
+- CN4.4
+- ARD A3
+- EXTI2
 
-*can this be moved to D10? no, that's touch SPI*   
-*A2 - PC3 - EXTI3*
+1. Triggered by interrupt pin on IO expander 2
+2. Create pointer to MIDI event  
+3. Populate keyset_index with 2
+4. Populate function index with `"key_press"`
+4. Put MIDI event in MIDI queue
 
 ### Keyset 3
-- Port B
+- Port C
+- Pin 3
+- CN4.3
+- ARD A2
+- EXTI3
+
+1. Triggered by interrupt pin on IO expander 3
+2. Create pointer to MIDI event  
+3. Populate keyset_index with 3
+4. Populate function index with `"key_press"`
+4. Put MIDI event in MIDI queue
+
+### Drumpad 0 
+- Touch Controller Interrupt
+- TP_IRQ on Cap Touch Shield
+- D7
+- Port A
 - Pin 4
-- CN3.6
-- ARD D5
 - EXTI4
 
 
-### Drumpad 0 
 
 ### Drumpad 1
 
@@ -163,22 +181,22 @@ __Function__:
 
 ## LVGL Objects
 
-- Drumpad Button 0
-- Drumpad Button 1
-- Drumpad Button 2
-- Drumpad Button 3
-- Left Menu Button
-- Right Menu Button
-- Left Keyboard Effect Button
-- Right Keyboard Effect Button
-- Left Drumpad 0 Effect Button
-- Right Drumpad 0 Effect Button
-- Left Drumpad 1 Effect Button
-- Right Drumpad 1 Effect Button
-- Left Drumpad 2 Effect Button
-- Right Drumpad 2 Effect Button
-- Left Drumpad 3 Effect Button
-- Right Drumpad 3 Effect Button
+### Drumpad Button 
+### Drumpad Button 1
+### Drumpad Button 2
+### Drumpad Button 3
+### Left Menu Button
+### Right Menu Button
+### Left Keyboard Effect Button
+### Right Keyboard Effect Button
+### Left Drumpad 0 Effect Button
+### Right Drumpad 0 Effect Button
+### Left Drumpad 1 Effect Button
+### Right Drumpad 1 Effect Button
+### Left Drumpad 2 Effect Button
+### Right Drumpad 2 Effect Button
+### Left Drumpad 3 Effect Button
+### Right Drumpad 3 Effect Button
 
 ## Data Structures
 
