@@ -61,8 +61,8 @@ __Function__
 #### Drumpad Handler
 __Inputs__: 
 
-- Drumset object (channel, volume, velocity, bank)
-- Note
+- Drumset object (note, channel, volume, velocity)
+- Drumpad index
 
 __Outputs__:
 
@@ -145,15 +145,60 @@ __Function__:
 - Pin 4
 - EXTI4
 
-
+1. Triggered by touch controller mapped to Drumpad 0 location
+2. Create pointer to MIDI event
+3. Populate drumpad_index with 0
+4. Populate function with `"drumpad_press"`
 
 ### Drumpad 1
+- Touch Controller Interrupt
+- TP_IRQ on Cap Touch Shield
+- D7
+- Port A
+- Pin 4
+- EXTI4
+
+1. Triggered by touch controller mapped to Drumpad 1 location
+2. Create pointer to MIDI event
+3. Populate drumpad_index with 1
+4. Populate function with `"drumpad_press"`
 
 ### Drumpad 2
+- Touch Controller Interrupt
+- TP_IRQ on Cap Touch Shield
+- D7
+- Port A
+- Pin 4
+- EXTI4
+
+1. Triggered by touch controller mapped to Drumpad 2 location
+2. Create pointer to MIDI event
+3. Populate drumpad_index with 2
+4. Populate function with `"drumpad_press"`
 
 ### Drumpad 3
+- Touch Controller Interrupt
+- TP_IRQ on Cap Touch Shield
+- D7
+- Port A
+- Pin 4
+- EXTI4
+
+1. Triggered by touch controller mapped to Drumpad 3 location
+2. Create pointer to MIDI event
+3. Populate drumpad_index with 3
+4. Populate function with `"drumpad_press"`
 
 ### Right Menu Button
+- Touch Controller Interrupt
+- TP_IRQ on Cap Touch Shield
+- D7
+- Port A
+- Pin 4
+- EXTI4
+
+1. Triggered by touch controller mapped to Right Menu Button location
+2. 
 
 ### Left Menu Button
 
@@ -206,9 +251,9 @@ __Function__:
 
 `uint8_t` `channel`  
 `uint8_t` `bank`  
-`uint8_t` `effect`  
-`uint8_t` `note`
+`uint8_t` `effect`
 `uint8_t` `keyset_index`
+`uint8_t` `drumpad_index`
 `char*` `function` 
 
 ### Keysets
@@ -219,15 +264,25 @@ __Function__:
 `effect` *expandability - would be cool to assign effects to individual keysets*  
 
 ### Key
-`uint8_t` `note`
-`bool` `key_on`
+
+`uint8_t` `note`  
+`bool` `key_on`  
 
 ### Keyboard
-`Keyset` `keysets[4]`
-`uint8_t` `volume`
-`uint8_t` `velocity`
+`Keyset` `keysets[4]`  
+`uint8_t` `volume`  
+`uint8_t` `velocity`  
+
+### Drumpad
+`uint8_t` `note`  
+`uint8_t` `instrument`  
+`uint8_t` `bank`  
 
 ### Drumset
+`Drumpad` `drumpads[4]`  
+`uint8_t` `channel`  
+`uint8_t` `volume`  
+`uint8_t` `velocity`  
 
 
 ## Synchronization Objects
