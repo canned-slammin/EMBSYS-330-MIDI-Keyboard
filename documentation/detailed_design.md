@@ -86,20 +86,46 @@ __Function__:
 ## Interrupt Service Routines
 
 ### Keyset 0
-- Port D
-- Pin 15
-- CN3.3
-- ARD D2
-- EXTI14
+- Port B
+- Pin 2
+- CN1.1
+- ARD D8
+- EXTI2
 
-1. Create pointer to MIDI event
-2. Populate keyset_index with corresponding keyset
+1. Triggered by interrupt pin on IO expander (new data) 
+2. Create pointer to MIDI event  
+3. Populate keyset_index with 0  
+4. Populate function index with `"key_press"`
+4. Put MIDI event in MIDI queue
 
 ### Keyset 1
+- Port B
+- Pin 0
+- CN3.4
+- ARD D3 *Note: in use by VS1053 IRQ pin*
+- EXTI0
 
-### Keyset 2 
+*Can this be moved to D9? No, that's touch SPI*  
+*what about A0 - A5?*
+*A0: PC5 - EXTI5*
+
+### Keyset 2
+- Port A
+- Pin 3
+- CN3.5
+- ARD D4 *Note: in use by SD Card Chip Select pin on VS1053*
+- EXTI3
+
+*can this be moved to D10? no, that's touch SPI*   
+*A2 - PC3 - EXTI3*
 
 ### Keyset 3
+- Port B
+- Pin 4
+- CN3.6
+- ARD D5
+- EXTI4
+
 
 ### Drumpad 0 
 
@@ -163,8 +189,6 @@ __Function__:
 `uint8_t` `channel`  
 `uint8_t` `bank`  
 `uint8_t` `effect`  
-`uint8_t` `volume`  
-`uint8_t` `velocity`  
 `uint8_t` `note`
 `uint8_t` `keyset_index`
 `char*` `function` 
@@ -199,14 +223,6 @@ __Function__:
 *what is the interface to add touch events to the FSM event queue?*  
 
 ## Device Tree Objects
-
-### UART4 / MIDI
-
-### Touch Controller
-
-### LCD Display
-
-### GPIO
 
 ## Test Plans
 
