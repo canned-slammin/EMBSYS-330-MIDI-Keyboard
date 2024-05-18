@@ -4,25 +4,24 @@
 
 Register callbacks  
 Set up state machine  
-Set up MIDI Handler thread
 
-### Graphical User Interface
+### Menu
 
 Entry: draw basic menu outline (background, arrow buttons) 
+
+MIDI_EVENT: call the midi_handler() with the queued event as the argument
  
-Go to Drumpad state
+Enter Drumpad state
 
 #### Drumpad
 Entry: Draw drum pads  
 Exit: Erase drum pads
 
-Run:
-
 #### Effects Menu
 Entry: Draw effects menu bars with arrow buttons  
 Exit: Erase bars and buttons  
 
-Run:
+BUTTON_PRESSED: update corresponding label
 
 
 ### MIDI Handler
@@ -93,10 +92,10 @@ __Function__:
 - EXTI0
 
 1. Triggered by interrupt pin on IO expander 0 
-2. Create pointer to MIDI event  
+2. Create MIDI event  
 3. Populate keyset_index with 0  
 4. Populate function index with `"key_press"`
-4. Put MIDI event in MIDI queue
+4. Put MIDI event in event queue
 
 ### Keyset 1
 - Port C
@@ -106,10 +105,10 @@ __Function__:
 - EXTI1
 
 1. Triggered by interrupt pin on IO expander 1 
-2. Create pointer to MIDI event  
+2. Create MIDI event  
 3. Populate keyset_index with 1
 4. Populate function index with `"key_press"`
-4. Put MIDI event in MIDI queue
+4. Put MIDI event in event queue
 
 ### Keyset 2
 - Port C
@@ -119,10 +118,10 @@ __Function__:
 - EXTI2
 
 1. Triggered by interrupt pin on IO expander 2
-2. Create pointer to MIDI event  
+2. Create MIDI event  
 3. Populate keyset_index with 2
 4. Populate function index with `"key_press"`
-4. Put MIDI event in MIDI queue
+4. Put MIDI event in event queue
 
 ### Keyset 3
 - Port C
@@ -132,97 +131,31 @@ __Function__:
 - EXTI3
 
 1. Triggered by interrupt pin on IO expander 3
-2. Create pointer to MIDI event  
+2. Create MIDI event  
 3. Populate keyset_index with 3
 4. Populate function index with `"key_press"`
-4. Put MIDI event in MIDI queue
+4. Put MIDI event in event queue
 
-### Drumpad 0 
+### Touchscreen
 - Touch Controller Interrupt
 - TP_IRQ on Cap Touch Shield
 - D7
 - Port A
 - Pin 4
 - EXTI4
+- Event added to each corresponding button object
+- Callback will create event to add to event queue
 
-1. Triggered by touch controller mapped to Drumpad 0 location
-2. Create pointer to MIDI event
-3. Populate drumpad_index with 0
-4. Populate function with `"drumpad_press"`
-
-### Drumpad 1
-- Touch Controller Interrupt
-- TP_IRQ on Cap Touch Shield
-- D7
-- Port A
-- Pin 4
-- EXTI4
-
-1. Triggered by touch controller mapped to Drumpad 1 location
-2. Create pointer to MIDI event
-3. Populate drumpad_index with 1
-4. Populate function with `"drumpad_press"`
-
-### Drumpad 2
-- Touch Controller Interrupt
-- TP_IRQ on Cap Touch Shield
-- D7
-- Port A
-- Pin 4
-- EXTI4
-
-1. Triggered by touch controller mapped to Drumpad 2 location
-2. Create pointer to MIDI event
-3. Populate drumpad_index with 2
-4. Populate function with `"drumpad_press"`
-
-### Drumpad 3
-- Touch Controller Interrupt
-- TP_IRQ on Cap Touch Shield
-- D7
-- Port A
-- Pin 4
-- EXTI4
-
-1. Triggered by touch controller mapped to Drumpad 3 location
-2. Create pointer to MIDI event
-3. Populate drumpad_index with 3
-4. Populate function with `"drumpad_press"`
-
-### Right Menu Button
-- Touch Controller Interrupt
-- TP_IRQ on Cap Touch Shield
-- D7
-- Port A
-- Pin 4
-- EXTI4
-
-1. Triggered by touch controller mapped to Right Menu Button location
-2. 
-
-### Left Menu Button
-
-### Left Drumpad 0 Effect Button
-
-### Right Drumpad 0 Effect Button
-
-### Left Drumpad 1 Effect Button
-
-### Right Drumpad 1 Effect Button
-
-### Left Drumpad 2 Effect Button
-
-### Right Drumpad 2 Effect Button
-
-### Left Drumpad 3 Effect Button
-
-### Right Drumpad 3 Effect Button
 
 ## Modules
 
 ### VS1053_MIDI
 
-*each function will need struct device arguments for UART4 device object*  
+`int8_t midi_set_channel_bank(const struct device *uart_dev, uint8_t chan, uint8_t bank)`  
+`int8_t midi_set_channel_volume(const struct device *uart_dev, uint8_t chan, uint8_t vol)`  
+`int8_t midi_set_instrument(const struct device *uart_dev, uint8_t chan, uint8_t inst)`  
+`int8_t midi_note_on(const struct device *uart_dev, uint8_t chan, uint8_t note, uint8_t velocity)`  
+`int8_t midi_note_off(const struct device *uart_dev, uint8_t chan, uint8_t note, uint8_t velocity)`  
 
 ## LVGL Objects
 
@@ -230,10 +163,19 @@ __Function__:
 ### Drumpad Button 1
 ### Drumpad Button 2
 ### Drumpad Button 3
+---
 ### Left Menu Button
 ### Right Menu Button
-### Left Keyboard Effect Button
-### Right Keyboard Effect Button
+---
+### Left Keyset0 Effect Button
+### Right Keyset0 Effect Button
+### Left Keyset1 Effect Button
+### Right Keyset1 Effect Button
+### Left Keyset2 Effect Button
+### Right Keyset2 Effect Button
+### Left Keyset3 Effect Button
+### Right Keyset3 Effect Button
+---
 ### Left Drumpad 0 Effect Button
 ### Right Drumpad 0 Effect Button
 ### Left Drumpad 1 Effect Button
@@ -245,55 +187,84 @@ __Function__:
 
 ## Data Structures
 
-### Touch Events
+### MIDI_Event_Type
+typedef enum 
+
+`KEY_PRESSED`   
+`DRUM_PRESSED`  
+`INSTRUMENT_CHANGE`  
+
+### Button_Type
+typedef enum
+
+
+
+### Button Events
+struct ButtonEvent
+
+`Button_Type` `button`
 
 ### MIDI Events
+struct MidiEvent  
 
 `uint8_t` `channel`  
 `uint8_t` `bank`  
-`uint8_t` `effect`
-`uint8_t` `keyset_index`
-`uint8_t` `drumpad_index`
-`char*` `function` 
+`uint8_t` `instrument`  
+`uint8_t` `keyset_index`  
+`uint8_t` `drumpad_index`  
+`MIDI_Event_Type` `event` 
 
 ### Keysets
+`struct Keyset`  
 
 `Key` `keys[16]`   
-`addr` *is this the right way to link to the corresponding expander object?*  
-`uint8_t` `midi_channel`
-`effect` *expandability - would be cool to assign effects to individual keysets*  
+`uint8_t` `addr` *is this the right way to link to the corresponding expander object?*  
+`uint8_t` `channel`  
+`uint8_t` `instrument`
+`uint8_t` `bank` 
 
 ### Key
+`struct Key`  
 
 `uint8_t` `note`  
 `bool` `key_on`  
 
 ### Keyboard
+`struct Keyboard`  
+
 `Keyset` `keysets[4]`  
 `uint8_t` `volume`  
 `uint8_t` `velocity`  
 
 ### Drumpad
+`struct Drumpad`  
+
 `uint8_t` `note`  
 `uint8_t` `instrument`  
 `uint8_t` `bank`  
 
 ### Drumset
+`struct Drumset`  
+
 `Drumpad` `drumpads[4]`  
 `uint8_t` `channel`  
 `uint8_t` `volume`  
 `uint8_t` `velocity`  
 
+### Instrument List
+`struct InstrumentBank`  
+
+`char* name`  
+`uint8_t index`  
+
+
 
 ## Synchronization Objects
 
-### MIDI Queue
-*can this be handled by the workqueue?*
+### I2C1 Mutex
 
-### I2C Mutex
-
-### Touch Queue
-*what is the interface to add touch events to the FSM event queue?*  
+*how to mutually exclude touchscreen button presses from IO expander query?*  
+*short of tapping into I2C2 on U9.5 / U9.7*  ¯\\\_(ツ)_/¯
 
 ## Device Tree Objects
 
