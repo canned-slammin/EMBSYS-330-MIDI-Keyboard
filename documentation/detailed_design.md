@@ -9,36 +9,25 @@ Set up state machine
 
 Entry: draw basic menu outline (background, arrow buttons) 
 
-MIDI_EVENT: call the midi_handler() with the queued event as the argument
+Run: Call MIDI_Handler() to handle received event
  
-Enter Drumpad state
 
 #### Drumpad
 Entry: Draw drum pads  
 Exit: Erase drum pads
 
+Run: Yield
+
 #### Effects Menu
 Entry: Draw effects menu bars with arrow buttons  
 Exit: Erase bars and buttons  
 
-BUTTON_PRESSED: update corresponding label
+Run: Call Button_Handler() on received event
 
 
 ### MIDI Handler
 
-declare UART4 device structure by getting the device by its node label (uart4)  
-declare a structure for naming pointers to MIDI functions  
-declare a lookup table of all MIDI functions needed  
-declare Keyboard structure  
-declare Drumset structure  
-
-initialize all keysets
-initialize MIDI codec with global settings
-
-wait forever for messages in queue
-
-lookup function pointer by function name in message  
-pass event struct to function
+**TODO: refactor this section
 
 #### Key Handler
 __Inputs__:
@@ -80,6 +69,10 @@ __Outputs__:
 
 __Function__: 
 1. Use the "Set Instrument" function with the corresponding channel, bank, and effect (instrument)
+
+### Button Handler
+
+**TODO please elaborate
 
 
 ## Interrupt Service Routines
@@ -144,7 +137,7 @@ __Function__:
 - Pin 4
 - EXTI4
 - Event added to each corresponding button object
-- Callback will create event to add to event queue
+- Callback will create event to add to corresponding event queue
 
 
 ## Modules
@@ -159,15 +152,30 @@ __Function__:
 
 ## LVGL Objects
 
-### Drumpad Button 
+### Drumpad Button 0
+- Add MidiEvent to MidiQueue
+- `uint8_t` `channel` `= NULL`  
+- `uint8_t` `bank` `= NULL` 
+- `uint8_t` `instrument` `= NULL` 
+- `uint8_t` `keyset_index` `= NULL` 
+- `uint8_t` `drumpad_index = 0`  
+- `MIDI_Event_Type` `event = DRUM_PRESSED` 
 ### Drumpad Button 1
 ### Drumpad Button 2
 ### Drumpad Button 3
 ---
 ### Left Menu Button
+- Add ButtonEvent to ButtonQueue
+- `Button_Type` `button = MENU`  
+- `uint8_t` `button_index = NULL`  
+- `Dir_Type` `direction = LEFT`  
 ### Right Menu Button
 ---
 ### Left Keyset0 Effect Button
+- Add ButtonEvent to ButtonQueue
+- `Button_Type` `button = KEYSET_EFFECT`  
+- `uint8_t` `button_index = 0`  
+- `Dir_Type` `direction = LEFT`  
 ### Right Keyset0 Effect Button
 ### Left Keyset1 Effect Button
 ### Right Keyset1 Effect Button
@@ -177,6 +185,10 @@ __Function__:
 ### Right Keyset3 Effect Button
 ---
 ### Left Drumpad 0 Effect Button
+- Add ButtonEvent to ButtonQueue
+- `Button_Type` `button = DRUMPAD_EFFECT`  
+- `uint8_t` `button_index = 0`  
+- `Dir_Type` `direction = LEFT`  
 ### Right Drumpad 0 Effect Button
 ### Left Drumpad 1 Effect Button
 ### Right Drumpad 1 Effect Button
@@ -197,12 +209,25 @@ typedef enum
 ### Button_Type
 typedef enum
 
+`MENU`  
+`KEYSET_EFFECT`  
+`DRUMPAD_EFFECT`  
 
+### Dir_Type
+typedef enum
+
+`LEFT`
+`RIGHT`
+`UP`
+`DOWN`
 
 ### Button Events
 struct ButtonEvent
 
-`Button_Type` `button`
+`Button_Type` `button`  
+`uint8_t` `button_index`  
+`Dir_Type` `direction`  
+
 
 ### MIDI Events
 struct MidiEvent  
@@ -257,8 +282,6 @@ struct MidiEvent
 `char* name`  
 `uint8_t index`  
 
-
-
 ## Synchronization Objects
 
 ### I2C1 Mutex
@@ -266,7 +289,11 @@ struct MidiEvent
 *how to mutually exclude touchscreen button presses from IO expander query?*  
 *short of tapping into I2C2 on U9.5 / U9.7*  ¯\\\_(ツ)_/¯
 
-## Device Tree Objects
+### MIDI Events Queue
+
+### Button Events Queue
+
+## Device Objects
 
 ## Test Plans
 
