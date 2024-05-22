@@ -9,7 +9,7 @@ Set up state machine
 
 Entry: draw basic menu outline (background, arrow buttons) 
 
-Run: Call midi_handler() on received event
+Run: MIDI_EVENT / Call midi_handler() on received event
  
 
 #### Drumpad
@@ -22,7 +22,7 @@ Run: Yield
 Entry: Draw instrument menu bars with arrow buttons  
 Exit: Erase bars and buttons  
 
-Run: Call button_handler() on received event
+Run: BUTTON_PRESSED / Call button_handler() on received event
 
 
 ### MIDI Handler
@@ -30,19 +30,29 @@ Run: Call button_handler() on received event
 Event = obj->MIDI_Event  
 Return error if NULL  
 
-if Event->event_type == DRUMPAD:  
-get MIDI properties from Drumset structure with drumpad_index from event  
-send midi_note_on()  
+case Event->event_type == DRUMPAD:  
+- get MIDI properties from Drumset structure with drumpad_index from event  
+- send midi_note_on()  
 
-if Event->event_type == KEY:  
-read current state of corresponding GPIO expander from Keyset structure  
-compare current state to previous stored state  
-send midi_note_on and midi_note_off with MIDI properties from Keyset and Keyboard structures  
-update note states in Keyset structure  
+case Event->event_type == KEY:  
+- read current state of corresponding GPIO expander from Keyset structure  
+- compare current state to previous stored state  
+- send midi_note_on and midi_note_off with MIDI properties from Keyset and Keyboard structures  
+- update note states in Keyset structure  
 
-if Event->event_type == K_INSTRUMENT_CHANGE:
+case Event->event_type == K_INSTRUMENT_CHANGE:  
+- device = *UART4 device*  
+- channel = Keyboard.keysets[Event->keyset_index].channel  
+- instrument = Event->instrument  
+- midi_set_instrument(device, channel, instrument)  
+- update Keyboard structure accordingly
 
-if Event->event_type == D_INSTRUMENT_CHANGE:
+case Event->event_type == D_INSTRUMENT_CHANGE:
+- device = *UART4 device*
+- channel = Drumset.drumpads[Event->drumpad_index].channel  
+- instrument = Event->instrument  
+- midi_set_instrument(device, channel_instrument)  
+- update Drumset structure accordingly
 
 
 ### Button Handler
@@ -50,7 +60,14 @@ if Event->event_type == D_INSTRUMENT_CHANGE:
 Event = obj->Button_Event  
 Return error if NULL  
 
-if Event
+case Event->direction == LEFT:  
+- decrement index of instrument list for label (Event->button_type, Event->button_index)
+- update label object
+
+case Event->direction == RIGHT:  
+- increment index of instrument list for label (Event->button_type, Event->button_index)
+- update label object
+
 
 ## Interrupt Service Routines
 
@@ -64,7 +81,7 @@ if Event
 1. Triggered by interrupt pin on IO expander 0 
 2. Create MIDI event  
 3. Populate keyset_index with 0  
-4. Populate function index with `"key_press"`
+4. Populate `event_type` with `KEY`
 4. Put MIDI event in event queue
 
 ### Keyset 1
@@ -77,7 +94,7 @@ if Event
 1. Triggered by interrupt pin on IO expander 1 
 2. Create MIDI event  
 3. Populate keyset_index with 1
-4. Populate function index with `"key_press"`
+4. Populate `event_type` with `KEY`
 4. Put MIDI event in event queue
 
 ### Keyset 2
@@ -90,7 +107,7 @@ if Event
 1. Triggered by interrupt pin on IO expander 2
 2. Create MIDI event  
 3. Populate keyset_index with 2
-4. Populate function index with `"key_press"`
+4. Populate `event_type` with `KEY`
 4. Put MIDI event in event queue
 
 ### Keyset 3
@@ -103,7 +120,7 @@ if Event
 1. Triggered by interrupt pin on IO expander 3
 2. Create MIDI event  
 3. Populate keyset_index with 3
-4. Populate function index with `"key_press"`
+4. Populate `event_type` with `KEY`
 4. Put MIDI event in event queue
 
 ### Touchscreen
