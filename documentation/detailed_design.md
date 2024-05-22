@@ -9,7 +9,7 @@ Set up state machine
 
 Entry: draw basic menu outline (background, arrow buttons) 
 
-Run: Call MIDI_Handler() to handle received event
+Run: Call midi_handler() on received event
  
 
 #### Drumpad
@@ -18,62 +18,39 @@ Exit: Erase drum pads
 
 Run: Yield
 
-#### Effects Menu
-Entry: Draw effects menu bars with arrow buttons  
+#### Instrument Menu
+Entry: Draw instrument menu bars with arrow buttons  
 Exit: Erase bars and buttons  
 
-Run: Call Button_Handler() on received event
+Run: Call button_handler() on received event
 
 
 ### MIDI Handler
 
-**TODO: refactor this section
+Event = obj->MIDI_Event  
+Return error if NULL  
 
-#### Key Handler
-__Inputs__:
+if Event->event_type == DRUMPAD:  
+get MIDI properties from Drumset structure with drumpad_index from event  
+send midi_note_on()  
 
-- Keyset (contained in MIDI event message)
-- I2C access *how?*
-- Keyset index
+if Event->event_type == KEY:  
+read current state of corresponding GPIO expander from Keyset structure  
+compare current state to previous stored state  
+send midi_note_on and midi_note_off with MIDI properties from Keyset and Keyboard structures  
+update note states in Keyset structure  
 
-__Outputs__:
+if Event->event_type == K_INSTRUMENT_CHANGE:
 
-- uint32_t error message
+if Event->event_type == D_INSTRUMENT_CHANGE:
 
-__Function__  
-*The below assumes that the IO expander cannot be read from inside the interrupt*
-1. Read the state of the keys in the specified keyset
-2. Compare the most recent state of the keys to the state of the keys in the keyset structure
-3. Update keys accordingly with "Note On" and "Note Off" functions of the MIDI module  
-4. Update key structure with key state
-#### Drumpad Handler
-__Inputs__: 
-
-- Drumset object (note, channel, volume, velocity)
-- Drumpad index
-
-__Outputs__:
-
-`uint32_t` error message
-
-__Function__:
-1. Use the "Note On" function with the corresponding note and drum effect
-#### Effect Handler
-__Inputs__:
-
-- pointer to Keyboard (channel, instrument)
-- instrument
-- bank
-
-__Outputs__:
-
-__Function__: 
-1. Use the "Set Instrument" function with the corresponding channel, bank, and effect (instrument)
 
 ### Button Handler
 
-**TODO please elaborate
+Event = obj->Button_Event  
+Return error if NULL  
 
+if Event
 
 ## Interrupt Service Routines
 
@@ -137,7 +114,7 @@ __Function__:
 - Pin 4
 - EXTI4
 - Event added to each corresponding button object
-- Callback will create event to add to corresponding event queue
+- Callback will create event to add to event queue
 
 
 ## Modules
@@ -153,7 +130,7 @@ __Function__:
 ## LVGL Objects
 
 ### Drumpad Button 0
-- Add MidiEvent to MidiQueue
+- Add MIDI_EVENT to Event Queue
 - `uint8_t` `channel` `= NULL`  
 - `uint8_t` `bank` `= NULL` 
 - `uint8_t` `instrument` `= NULL` 
@@ -165,87 +142,100 @@ __Function__:
 ### Drumpad Button 3
 ---
 ### Left Menu Button
-- Add ButtonEvent to ButtonQueue
-- `Button_Type` `button = MENU`  
-- `uint8_t` `button_index = NULL`  
-- `Dir_Type` `direction = LEFT`  
+- Add M_L_BUTTON to event queue
 ### Right Menu Button
+- Add M_R_BUTTON to event queue
 ---
-### Left Keyset0 Effect Button
-- Add ButtonEvent to ButtonQueue
-- `Button_Type` `button = KEYSET_EFFECT`  
+### Left Keyset0 Instrument Button
+- Add BUTTON_PRESSED to Event Queue
+- `Button_Type` `button = KEYSET_INSTRUMENT`  
 - `uint8_t` `button_index = 0`  
 - `Dir_Type` `direction = LEFT`  
-### Right Keyset0 Effect Button
-### Left Keyset1 Effect Button
-### Right Keyset1 Effect Button
-### Left Keyset2 Effect Button
-### Right Keyset2 Effect Button
-### Left Keyset3 Effect Button
-### Right Keyset3 Effect Button
+### Right Keyset0 Instrument Button
+### Left Keyset1 Instrument Button
+### Right Keyset1 Instrument Button
+### Left Keyset2 Instrument Button
+### Right Keyset2 Instrument Button
+### Left Keyset3 Instrument Button
+### Right Keyset3 Instrument Button
 ---
-### Left Drumpad 0 Effect Button
-- Add ButtonEvent to ButtonQueue
-- `Button_Type` `button = DRUMPAD_EFFECT`  
+### Left Drumpad 0 Instrument Button
+- Add BUTTON_PRESSED to Event Queue
+- `Button_Type` `button = DRUMPAD_INSTRUMENT`  
 - `uint8_t` `button_index = 0`  
 - `Dir_Type` `direction = LEFT`  
-### Right Drumpad 0 Effect Button
-### Left Drumpad 1 Effect Button
-### Right Drumpad 1 Effect Button
-### Left Drumpad 2 Effect Button
-### Right Drumpad 2 Effect Button
-### Left Drumpad 3 Effect Button
-### Right Drumpad 3 Effect Button
+### Right Drumpad 0 Instrument Button
+### Left Drumpad 1 Instrument Button
+### Right Drumpad 1 Instrument Button
+### Left Drumpad 2 Instrument Button
+### Right Drumpad 2 Instrument Button
+### Left Drumpad 3 Instrument Button
+### Right Drumpad 3 Instrument Button
 
 ## Data Structures
 
-### MIDI_Event_Type
-typedef enum 
+### States
 
-`KEY_PRESSED`   
-`DRUM_PRESSED`  
-`INSTRUMENT_CHANGE`  
+`GUI`  
+`INSTRUMENTS`  
+`DRUMPADS`  
 
-### Button_Type
-typedef enum
+### Events
 
-`MENU`  
-`KEYSET_EFFECT`  
-`DRUMPAD_EFFECT`  
+`BUTTON_PRESSED`  
+`MIDI_EVENT`  
+`M_L_BUTTON`  
+`M_R_BUTTON`  
 
 ### Dir_Type
 typedef enum
 
-`LEFT`
-`RIGHT`
-`UP`
-`DOWN`
+`LEFT`  
+`RIGHT`  
+`UP`  
+`DOWN`  
+
+### Button Type
+
+`KEYSET_INSTRUMENT`  
+`DRUMPAD_INSTRUMENT`  
+
+### MIDI Event Type
+
+`DRUMPAD`  
+`KEY`  
+`D_INSTRUMENT_CHANGE`
+`K_INSTRUMENT_CHANGE`
+
+### Events
+
+`struct smf_ctx ctx`  
+`struct Button_Event`  
+`struct MIDI_Event`
 
 ### Button Events
-struct ButtonEvent
 
-`Button_Type` `button`  
+`Button_Type` `button_type`  
 `uint8_t` `button_index`  
 `Dir_Type` `direction`  
 
 
 ### MIDI Events
-struct MidiEvent  
 
 `uint8_t` `channel`  
 `uint8_t` `bank`  
 `uint8_t` `instrument`  
 `uint8_t` `keyset_index`  
 `uint8_t` `drumpad_index`  
-`MIDI_Event_Type` `event` 
+`MIDI_Event_Type` `event_type` 
 
 ### Keysets
 `struct Keyset`  
 
 `Key` `keys[16]`   
-`uint8_t` `addr` *is this the right way to link to the corresponding expander object?*  
+`struct device gpio_expander`   
 `uint8_t` `channel`  
-`uint8_t` `instrument`
+`uint8_t` `instrument`  
 `uint8_t` `bank` 
 
 ### Key
@@ -289,9 +279,7 @@ struct MidiEvent
 *how to mutually exclude touchscreen button presses from IO expander query?*  
 *short of tapping into I2C2 on U9.5 / U9.7*  ¯\\\_(ツ)_/¯
 
-### MIDI Events Queue
-
-### Button Events Queue
+### Event Queue
 
 ## Device Objects
 
