@@ -308,7 +308,10 @@ typedef enum
 - *if using polling, MIDI handler should be moved to orthogonal region*
 
 ### GPIO Expander
-- nxp,pcf857x node
+- /dts/bindings/gpio/nxp,pcf857x.yaml
+- drivers/gpio/Kconfig.pcf857x
+- drivers/gpio/gpio_pcf857x.c
+- Addresses (7-bit): 20 - 27
 
 
 ## Test Plans
@@ -357,6 +360,12 @@ typedef enum
 - BUTTON_PRESSED triggers Instruments run function in Instruments
 
 #### MIDI Handler
+
+- Returns error code for NULL MIDI event
+- sends midi_note_on for DRUMPAD event (logic analyzer)
+- reads gpio, sends correct note_on/note_off events, updates structure for KEY event (DIO, logic analyzer)
+- sends midi_set_instrument and updates structure for K_INSTRUMENT_CHANGE (logic analyzer)
+- sends midi_set_instrument and updates structure for D_INSTRUMENT_CHANGE (logic analyzer)
 
 #### Button Handler
 
