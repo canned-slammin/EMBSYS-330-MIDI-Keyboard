@@ -17,6 +17,18 @@
 {
 	"folders": [
 		{
+			"name": "Project",
+			"path": "./app"
+		},
+		{
+			"name": "Zephyr",
+			"path": "../zephyr"
+		},
+		{
+			"name": "Tests",
+			"path": "./tests"
+		},
+		{
 			"path": "."
 		}
 	],
