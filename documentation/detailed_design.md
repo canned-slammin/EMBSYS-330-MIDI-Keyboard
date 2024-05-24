@@ -323,7 +323,6 @@ typedef enum
 - Device instance is not NULL
 - Device instance is ready
 - Device instance can send commands (logic analyzer)
-- Device instance can receive commands (logic analyzer)
 
 #### MIDI Functions
 
@@ -368,6 +367,10 @@ typedef enum
 - sends midi_set_instrument and updates structure for D_INSTRUMENT_CHANGE (logic analyzer)
 
 #### Button Handler
+
+- Returns error code for NULL button event
+- Each Keyset Instrument button decrements/increments its corresponding label
+- Each Drumpad Instrument button decrements/increments its corresponding label
 
 ### Integration Testing
 
