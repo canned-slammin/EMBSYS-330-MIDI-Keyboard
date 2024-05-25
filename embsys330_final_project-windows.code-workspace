@@ -38,7 +38,8 @@
 		"C_Cpp.default.compileCommands": "${workspaceFolder:Project}/build/compile_commands.json",
 
 		// File Associations
-		"files.associations": {}
+		"files.associations": {},
+		"stm32-for-vscode.makePath": false
 	},
 	"tasks": {
 		"version": "2.0.0",
