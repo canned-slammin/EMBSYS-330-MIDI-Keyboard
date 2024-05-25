@@ -26,6 +26,23 @@ static struct gpio_dt_spec button_gpio = GPIO_DT_SPEC_GET_OR(
 	DT_ALIAS(sw0), gpios, {0});
 static struct gpio_callback button_callback;
 
+/* UART4 START */
+/* UART4 functions */
+
+void send_str(const struct device *uart, char *str)
+{
+	int msg_len = strlen(str);
+
+	for (int i = 0; i < msg_len; i++) {
+		uart_poll_out(uart, str[i]);
+	}
+
+	LOG_DBG("Device %s sent: \"%s\"\n", uart->name, str);
+}
+
+
+/* UART4 END*/
+
 static void button_isr_callback(const struct device *port,
 								struct gpio_callback *cb,
 								uint32_t pins)
@@ -51,10 +68,12 @@ int main(void)
 	const struct device *display_dev;
 	lv_obj_t *hello_world_label;
 	lv_obj_t *count_label;
-	int ret = 0;
 
 	/* UART4 START */
 	/* get UART4 object for MIDI control */
+	int ret = 0;
+	char send_buf[64];
+	/*char recv_buf[64];*/
 	const struct device *const dev_uart4 = DEVICE_DT_GET(DT_NODELABEL(uart4));
 	struct uart_config uart4_cfg = {
 		.baudrate = 31250,
@@ -78,6 +97,7 @@ int main(void)
 		LOG_DBG("Device ready: %s", dev_uart4->name);
 	}
 
+	/* Configure UART4 */
 	ret = uart_configure(dev_uart4, &uart4_cfg);
 	if (ret) {
 		LOG_ERR("Could not configure device %s: %d", dev_uart4->name, ret);
@@ -90,6 +110,15 @@ int main(void)
 		LOG_DBG("Flow Control: %d", uart4_cfg.flow_ctrl);
 		LOG_DBG("Data Bits: %d", uart4_cfg.data_bits);
 	}
+
+	/* Send message over UART4 */
+
+	LOG_DBG("Sending message from UART4 (dev: %s)", dev_uart4->name);
+	snprintf(send_buf, 64, "Hello from UART4 (dev: %s)", dev_uart4->name);
+	send_str(dev_uart4, send_buf);
+	k_sleep(K_MSEC(100));
+	LOG_DBG("Sent message from UART4 (dev: %s)", dev_uart4->name);
+
 	/* UART4 END */
 
 	display_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));

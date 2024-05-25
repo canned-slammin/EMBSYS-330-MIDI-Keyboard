@@ -39,7 +39,9 @@
 
 		// File Associations
 		"files.associations": {
-			"kernel.h": "c"
+			"kernel.h": "c",
+			"uart.h": "c",
+			"device.h": "c"
 		},
 		"stm32-for-vscode.makePath": false
 	},
