@@ -39,4 +39,5 @@ ZTEST(embsys330_fp_tests, test_counter)
 
 	counter_reset();
 	zassert_equal(0, counter_value());
+	/* test */
 }
