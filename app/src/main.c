@@ -16,7 +16,7 @@
 
 #include "counter.h"
 
-#define LOG_LEVEL CONFIG_LOG_DEFAULT_LEVEL
+#define LOG_LEVEL CONFIG_LOG_MAX_LEVEL
 #include <zephyr/logging/log.h>
 LOG_MODULE_REGISTER(app);
 
@@ -37,6 +37,7 @@ static void button_isr_callback(const struct device *port,
 }
 #endif /* CONFIG_GPIO */
 
+
 static void lv_btn_click_callback(lv_event_t *e)
 {
 	ARG_UNUSED(e);
@@ -50,6 +51,22 @@ int main(void)
 	const struct device *display_dev;
 	lv_obj_t *hello_world_label;
 	lv_obj_t *count_label;
+
+	/* UART4 START */
+	/* get UART4 object for MIDI control */
+	const struct device *const dev_uart4 = DEVICE_DT_GET(DT_NODELABEL(uart4));
+
+	if (dev_uart4 == NULL) {
+		LOG_ERR("UART4 device is NULL");
+	}
+
+	if (!device_is_ready(dev_uart4)) {
+		LOG_ERR("UART4 device not ready");
+	}
+	else {
+		LOG_DBG("UART4 device ready");
+	}
+	/* UART4 END */
 
 	display_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
 	if (!device_is_ready(display_dev)) {
