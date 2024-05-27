@@ -27,6 +27,9 @@
 		{
 			"name": "Tests",
 			"path": "./tests"
+		},
+		{
+			"path": "."
 		}
 	],
 	"settings": {
@@ -43,6 +46,7 @@
 			"uart.h": "c",
 			"device.h": "c"
 		},
+
 		"stm32-for-vscode.makePath": false
 	},
 	"tasks": {
