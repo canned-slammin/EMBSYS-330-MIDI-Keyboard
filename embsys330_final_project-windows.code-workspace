@@ -41,7 +41,12 @@
 		"C_Cpp.default.compileCommands": "${workspaceFolder:Project}/build/compile_commands.json",
 
 		// File Associations
-		"files.associations": {},
+		"files.associations": {
+			"kernel.h": "c",
+			"uart.h": "c",
+			"device.h": "c"
+		},
+
 		"stm32-for-vscode.makePath": false
 	},
 	"tasks": {
