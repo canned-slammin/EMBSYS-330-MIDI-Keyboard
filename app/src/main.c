@@ -40,7 +40,6 @@ void send_str(const struct device *uart, char *str)
 	LOG_DBG("Device %s sent: \"%s\"\n", uart->name, str);
 }
 
-
 /* UART4 END*/
 
 static void button_isr_callback(const struct device *port,
@@ -73,7 +72,6 @@ int main(void)
 	/* get UART4 object for MIDI control */
 	int ret = 0;
 	char send_buf[64];
-	/*char recv_buf[64];*/
 	const struct device *const dev_uart4 = DEVICE_DT_GET(DT_NODELABEL(uart4));
 	struct uart_config uart4_cfg = {
 		.baudrate = 31250,
@@ -118,8 +116,6 @@ int main(void)
 	send_str(dev_uart4, send_buf);
 	k_sleep(K_MSEC(100));
 	LOG_DBG("Sent message from UART4 (dev: %s)", dev_uart4->name);
-
-	/* UART4 END */
 
 	display_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
 	if (!device_is_ready(display_dev))
