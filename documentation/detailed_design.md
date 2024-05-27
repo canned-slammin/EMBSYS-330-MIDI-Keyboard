@@ -300,10 +300,90 @@ typedef enum
 
 ## Device Objects
 
+### UART4
+- `const struct device dev_uart4`
+- soc uart4 serial@40004c00
+- compatible = "st,stm32-uart"
+- polling or interrupt driven
+- *if using polling, MIDI handler should be moved to orthogonal region*
+
+### GPIO Expander
+- /dts/bindings/gpio/nxp,pcf857x.yaml
+- drivers/gpio/Kconfig.pcf857x
+- drivers/gpio/gpio_pcf857x.c
+- Addresses (7-bit): 20 - 27
+
+
 ## Test Plans
 
 ### Unit Testing
 
+#### UART4 Communication
+
+- Device instance is not NULL
+- Device instance is ready
+- Device instance can send commands (logic analyzer)
+
+#### MIDI Functions
+
+- `set_channel_bank` sends valid command with valid input (logic analyzer)
+- `set_channel_bank` returns error with invalid input
+- `midi_set_channel_volume` sends valid command with valid input (logic analyzer)
+- `midi_set_channel_volume` returns error with invalid input
+- `midi_set_instrument` sends valid command with valid input (logic analyzer)
+- `midi_set_instrument` returns error with invalid input
+- `midi_note_on` sends valid command with valid input (logic analyzer)
+- `midi_note_on` returns error with invalid input
+- `midi_note_off`sends valid command with valid input (logic analyzer)
+- `midi_note_off`returns error with invalid input
+
+#### GPIO Functions
+
+- Device instance is not NULL
+- Device instance is ready
+- Device can read low on all 16 pins 
+- Device can read high on all 16 pins (DIO)
+- Device can read 0xBEEF (DIO)
+
+#### HSM Sequence
+
+- HSM starts on Menu
+- HSM transitions to Drumpad after Menu
+- M_L_BUTTON in Drumpad transitions to Instruments
+- M_R_BUTTON in Drumpad transitions to Instruments
+- M_L_BUTTON in Instruments transitions to Drumpad
+- M_R_BUTTON in Instruments transitions to Drumpad
+- MIDI_EVENT triggers Menu run function in Drumpad
+- MIDI_EVENT triggers Menu run function in Instruments
+- BUTTON_PRESSED does nothing in Drumpad
+- BUTTON_PRESSED triggers Instruments run function in Instruments
+
+#### MIDI Handler
+
+- Returns error code for NULL MIDI event
+- sends midi_note_on for DRUMPAD event (logic analyzer)
+- reads gpio, sends correct note_on/note_off events, updates structure for KEY event (DIO, logic analyzer)
+- sends midi_set_instrument and updates structure for K_INSTRUMENT_CHANGE (logic analyzer)
+- sends midi_set_instrument and updates structure for D_INSTRUMENT_CHANGE (logic analyzer)
+
+#### Button Handler
+
+- Returns error code for NULL button event
+- Each Keyset Instrument button decrements/increments its corresponding label
+- Each Drumpad Instrument button decrements/increments its corresponding label
+
 ### Integration Testing
 
+#### HSM Sequence
+
+#### Button Response
+
+#### Key Response
+
+#### Drumpad Response
+
 ### Performance Testing
+
+#### Key latency
+
+#### Drumpad latency
