@@ -31,7 +31,7 @@ fontfamily=Monospaced //possible: SansSerif,Serif,Monospaced
       <x>13</x>
       <y>65</y>
       <w>949</w>
-      <h>1547</h>
+      <h>1469</h>
     </coordinates>
     <panel_attributes>Started
 --
@@ -62,6 +62,19 @@ fontfamily=Monospaced //possible: SansSerif,Serif,Monospaced
 
 
 -.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -120,7 +133,7 @@ valign=top
       <x>52</x>
       <y>494</y>
       <w>871</w>
-      <h>455</h>
+      <h>390</h>
     </coordinates>
     <panel_attributes>MIDIHandler
 --
@@ -156,23 +169,31 @@ valign=top
     <id>UMLState</id>
     <coordinates>
       <x>52</x>
-      <y>1066</y>
+      <y>923</y>
       <w>871</w>
-      <h>520</h>
+      <h>585</h>
     </coordinates>
     <panel_attributes>GraphicsHandler
 --
 HIDE_DRUMPADS/        for drumpad in drumpads: lv_obj_add_flag(drumpad, HIDDEN)
+
 UNHIDE_DRUMPADS/      for drumpad in drumpads: lv_obj_clear_flag(drumpad, HIDDEN)
+
 HIDE_INSTRUMENTS/     for instr in instruments: lv_obj_add_flag(instr, HIDDEN)
                       for btn in instr_btns:    lv_obj_add_flag(instr_btn, HIDDEN)
+                      
 UNHIDE_INSTRUMENTS/   for instr in instruments: lv_obj_clear_flag(instr, HIDDEN)
                       for btn in instr_btns:    lv_obj_clear_flag(instr_btn, HIDDEN)
 
-CHANGE_K_INSTR_LABEL/ bank = 
-							 instrument = 
-                      lv_label_set_text(key_labels[obj-&gt;label_index].obj, ???)
-CHANGE_D_INSTR_LABEL/ 
+CHANGE_K_INSTR_LABEL/ bank = Keyboard-&gt;keysets[keyset_index].bank
+							 instrument = Keyboard-&gt;keysets[keyset_index].instrument
+							 label_text = instr_labels[bank][instrument]
+                      lv_label_set_text(key_labels[obj-&gt;keyset_index].obj, label_text)
+                      
+CHANGE_D_INSTR_LABEL/ bank = Drumset-&gt;drumpad[drumpad_index].bank
+							 instrument = Drumset-&gt;drumpad[drumpad_index].instrument
+							 label_text = instr_labels[bank][instrument]
+                      lv_label_set_text(drumpad_labels[obj-&gt;drumpad_index].obj, label_text)
 
               
 
@@ -288,19 +309,19 @@ style=wordwrap</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>91</x>
-      <y>1404</y>
+      <y>1326</y>
       <w>793</w>
       <h>143</h>
     </coordinates>
     <panel_attributes>GraphicsTaskHandler
 --
-entry/ start timer(1/GRAPHICS_POLL_1000HZ)
+entry/ start timer(1000/GRAPHICS_POLL_HZ)
 
 WAIT_TIMER / stop timer
              take i2c1_semaphore
              lv_task_handler()
              give i2c1_semaphore
-             start timer(1/GRAPHICS_POLL_1000HZ)
+             start timer(1000/GRAPHICS_POLL_HZ)
 
 valign=top
 </panel_attributes>
@@ -310,7 +331,7 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>403</x>
-      <y>1339</y>
+      <y>1261</y>
       <w>104</w>
       <h>91</h>
     </coordinates>
@@ -321,7 +342,7 @@ valign=top
     <id>UMLSpecialState</id>
     <coordinates>
       <x>390</x>
-      <y>1339</y>
+      <y>1261</y>
       <w>26</w>
       <h>26</h>
     </coordinates>

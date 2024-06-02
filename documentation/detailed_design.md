@@ -48,11 +48,9 @@ Exit: Send a `HIDE_INSTRUMENTS` event to the `GraphicsHandler` state.
 
 #### GraphicsTaskHandler
 
-Entry: Start the timer at the inverse of the graphics polling frequency (in units of 1000 HZ, as to set the timer using milliseconds).
+Entry: Start the timer (in ms) as 1000 * the inverse of the graphics polling frequency in Hz.
 
 WAIT_TIMER: Stop the timer. Take the I2C1 semaphore. Call lv_task_handler() to handle any button press callbacks. Give the I2C1 semaphore. Start the timer at the same rate as Entry.
-
-*TODO: Do this math while not drinking a beer*
 
 
 ## Interrupt Service Routines
@@ -212,7 +210,7 @@ int8_t uart_send_message(const struct device uart_dev, uint8_t[] msg_buf)
 
 TODO: state objects
 TODO: button arrays
-TODO: label arrays
+TODO: instrument label array
 
 ### States
 
