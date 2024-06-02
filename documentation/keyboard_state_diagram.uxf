@@ -163,8 +163,8 @@ valign=top
     </coordinates>
     <panel_attributes>DrumpadMenu
 --
-entry/ Send(UNHIDE_DRUMPADS, ButtonHandler)
-exit/  Send(HIDE_DRUMPADS, ButtonHandler)
+entry/ Send(UNHIDE_DRUMPADS, GraphicsHandler)
+exit/  Send(HIDE_DRUMPADS, GraphicsHandler)
 valign=top
 </panel_attributes>
     <additional_attributes/>
@@ -179,8 +179,8 @@ valign=top
     </coordinates>
     <panel_attributes>InstrumentMenu
 --
-entry/ Send(UNHIDE_INSTRUMENTS, ButtonHandler)
-exit/  Send(HIDE_INSTRUMENTS, ButtonHandler)
+entry/ Send(UNHIDE_INSTRUMENTS, GraphicsHandler)
+exit/  Send(HIDE_INSTRUMENTS, GraphicsHandler)
 valign=top
 </panel_attributes>
     <additional_attributes/>
