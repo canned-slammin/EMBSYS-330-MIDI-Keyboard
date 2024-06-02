@@ -28,10 +28,10 @@ fontfamily=Monospaced //possible: SansSerif,Serif,Monospaced
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>39</x>
-      <y>78</y>
+      <x>13</x>
+      <y>65</y>
       <w>949</w>
-      <h>1105</h>
+      <h>1547</h>
     </coordinates>
     <panel_attributes>Started
 --
@@ -102,8 +102,8 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>78</x>
-      <y>117</y>
+      <x>52</x>
+      <y>104</y>
       <w>871</w>
       <h>364</h>
     </coordinates>
@@ -117,22 +117,37 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>78</x>
-      <y>507</y>
+      <x>52</x>
+      <y>494</y>
       <w>871</w>
-      <h>195</h>
+      <h>455</h>
     </coordinates>
     <panel_attributes>MIDIHandler
 --
-KEYSET_UPDATE/     take i2c1_semaphore
-                   read keysets[obj-&gt;keyset_index].io_expander
-                   give i2c1_semaphore
-                   compare io_expander bitfile to keyset bitfield
-                   update keys in keyset that changed
+KEYSET_UPDATE/         take i2c1_semaphore
+                       read keysets[obj-&gt;keyset_index].io_expander
+                       give i2c1_semaphore
+                       compare io_expander bitfile to keyset bitfield
+                       update keys in keyset that changed
                    
-PLAY_DRUMPAD/      play_drumpad(obj-&gt;drumpad_index)
+PLAY_DRUMPAD/          play_drumpad(obj-&gt;drumpad_index)
 
-CHANGE_INSTRUMENT/ change_instrument(obj-&gt;channel, obj-&gt;bank, obj-&gt;instrument)
+INCREMENT_KEY_INSTR/   change_instrument(++Keyboard-&gt;keysets[obj-&gt;keyset_index].instrument,
+                                         Keyboard-&gt;keysets[obj-&gt;keyset_index].channel,
+                                         Keyboard-&gt;keysets[obj-&gt;keyset_index].bank)
+                       
+                       Send(CHANGE_K_INSTR_LABEL,
+                            GraphicsHandler, 
+                            obj-&gt;keyset_index)
+                            
+INCREMENT_DRUM_INSTR/  change_instrument(++Drumset-&gt;drumpads[obj-&gt;drumpad_index].instrument,
+                                         Drumset-&gt;drumpads[obj-&gt;drumpad_index].channel,
+                                         Drumset-&gt;drumpads[obj-&gt;drumpad_index].bank)
+                       
+                       Send(CHANGE_D_INSTR_LABEL,
+                            GraphicsHandler, 
+                            obj-&gt;drumpad_index)
+                            
 valign=top
 </panel_attributes>
     <additional_attributes/>
@@ -140,21 +155,26 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>78</x>
-      <y>741</y>
+      <x>52</x>
+      <y>1066</y>
       <w>871</w>
-      <h>416</h>
+      <h>520</h>
     </coordinates>
     <panel_attributes>GraphicsHandler
 --
-HIDE_DRUMPADS/      for drumpad in drumpads: lv_obj_add_flag(drumpad, HIDDEN)
-UNHIDE_DRUMPADS/    for drumpad in drumpads: lv_obj_clear_flag(drumpad, HIDDEN)
-HIDE_INSTRUMENTS/   for instr in instruments: lv_obj_add_flag(instr, HIDDEN)
-                    for btn in instr_btns:    lv_obj_add_flag(instr_btn, HIDDEN)
-UNHIDE_INSTRUMENTS/ for instr in instruments: lv_obj_clear_flag(instr, HIDDEN)
-                    for btn in instr_btns:    lv_obj_clear_flag(instr_btn, HIDDEN)
+HIDE_DRUMPADS/        for drumpad in drumpads: lv_obj_add_flag(drumpad, HIDDEN)
+UNHIDE_DRUMPADS/      for drumpad in drumpads: lv_obj_clear_flag(drumpad, HIDDEN)
+HIDE_INSTRUMENTS/     for instr in instruments: lv_obj_add_flag(instr, HIDDEN)
+                      for btn in instr_btns:    lv_obj_add_flag(instr_btn, HIDDEN)
+UNHIDE_INSTRUMENTS/   for instr in instruments: lv_obj_clear_flag(instr, HIDDEN)
+                      for btn in instr_btns:    lv_obj_clear_flag(instr_btn, HIDDEN)
 
-CHANGE_INSTR_LABEL/ lv_label_set_text(labels[obj-&gt;label_index].obj, obj-&gt;label_text)
+CHANGE_K_INSTR_LABEL/ bank = 
+							 instrument = 
+                      lv_label_set_text(key_labels[obj-&gt;label_index].obj, ???)
+CHANGE_D_INSTR_LABEL/ 
+
+              
 
 
 valign=top
@@ -164,8 +184,8 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>299</x>
-      <y>234</y>
+      <x>273</x>
+      <y>221</y>
       <w>429</w>
       <h>104</h>
     </coordinates>
@@ -180,15 +200,16 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>299</x>
-      <y>351</y>
+      <x>273</x>
+      <y>338</y>
       <w>429</w>
-      <h>104</h>
+      <h>91</h>
     </coordinates>
     <panel_attributes>InstrumentMenu
 --
 entry/ Send(UNHIDE_INSTRUMENTS, GraphicsHandler)
 exit/  Send(HIDE_INSTRUMENTS, GraphicsHandler)
+
 valign=top
 </panel_attributes>
     <additional_attributes/>
@@ -196,8 +217,8 @@ valign=top
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>416</x>
-      <y>13</y>
+      <x>390</x>
+      <y>0</y>
       <w>26</w>
       <h>26</h>
     </coordinates>
@@ -207,8 +228,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>429</x>
-      <y>13</y>
+      <x>403</x>
+      <y>0</y>
       <w>104</w>
       <h>91</h>
     </coordinates>
@@ -218,8 +239,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>715</x>
-      <y>273</y>
+      <x>689</x>
+      <y>260</y>
       <w>104</w>
       <h>156</h>
     </coordinates>
@@ -229,8 +250,8 @@ valign=top
   <element>
     <id>Text</id>
     <coordinates>
-      <x>793</x>
-      <y>325</y>
+      <x>767</x>
+      <y>312</y>
       <w>156</w>
       <h>39</h>
     </coordinates>
@@ -242,8 +263,8 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>208</x>
-      <y>273</y>
+      <x>182</x>
+      <y>260</y>
       <w>117</w>
       <h>156</h>
     </coordinates>
@@ -253,8 +274,8 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Text</id>
     <coordinates>
-      <x>117</x>
-      <y>325</y>
+      <x>91</x>
+      <y>312</y>
       <w>156</w>
       <h>39</h>
     </coordinates>
@@ -266,20 +287,20 @@ style=wordwrap</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>117</x>
-      <y>975</y>
+      <x>91</x>
+      <y>1404</y>
       <w>793</w>
       <h>143</h>
     </coordinates>
     <panel_attributes>GraphicsTaskHandler
 --
-entry/ start timer(10ms)
+entry/ start timer(1/GRAPHICS_POLL_1000HZ)
 
 WAIT_TIMER / stop timer
              take i2c1_semaphore
              lv_task_handler()
              give i2c1_semaphore
-             start timer(10ms)
+             start timer(1/GRAPHICS_POLL_1000HZ)
 
 valign=top
 </panel_attributes>
@@ -288,8 +309,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>429</x>
-      <y>910</y>
+      <x>403</x>
+      <y>1339</y>
       <w>104</w>
       <h>91</h>
     </coordinates>
@@ -299,8 +320,8 @@ valign=top
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>416</x>
-      <y>910</y>
+      <x>390</x>
+      <y>1339</y>
       <w>26</w>
       <h>26</h>
     </coordinates>
@@ -310,8 +331,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>442</x>
-      <y>169</y>
+      <x>416</x>
+      <y>156</y>
       <w>104</w>
       <h>91</h>
     </coordinates>
@@ -321,8 +342,8 @@ valign=top
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>429</x>
-      <y>169</y>
+      <x>403</x>
+      <y>156</y>
       <w>26</w>
       <h>26</h>
     </coordinates>

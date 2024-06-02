@@ -128,40 +128,73 @@ int8_t uart_send_message(const struct device uart_dev, uint8_t[] msg_buf)
 ## Graphics Objects
 
 ### Drumpad Button 0
-- Add MIDI_EVENT to Event Queue
-- `uint8_t` `channel` `= NULL`  
-- `uint8_t` `bank` `= NULL` 
-- `uint8_t` `instrument` `= NULL` 
-- `uint8_t` `keyset_index` `= NULL` 
-- `uint8_t` `drumpad_index = 0`  
-- `MIDI_Event_Type` `event = DRUM_PRESSED` 
+- `lv_obj_t *drumpad0`
+- No label
+- On callback:
+- Create Event object
+- Set Event ID to PLAY_DRUMPAD
+- Set Drumpad Index to 0
+- Post event in MIDIHandler event queue
 ### Drumpad Button 1
+- `lv_obj_t *drumpad1`
+- No label
+- On callback:
+- Create Event object
+- Set Event ID to PLAY_DRUMPAD
+- Set Drumpad Index to 1
+- Post event in MIDIHandler event queue
 ### Drumpad Button 2
+- `lv_obj_t *drumpad2`
+- No label
+- On callback:
+- Create Event object
+- Set Event ID to PLAY_DRUMPAD
+- Set Drumpad Index to 2
+- Post event in MIDIHandler event queue
 ### Drumpad Button 3
+- `lv_obj_t *drumpad3`
+- No label
+- On callback:
+- Create Event object
+- Set Event ID to PLAY_DRUMPAD
+- Set Drumpad Index to 3
+- Post event in MIDIHandler event queue
 ---
-### Left Menu Button
-- Add M_L_BUTTON to event queue
-### Right Menu Button
-- Add M_R_BUTTON to event queue
+### Next Menu Button
+- `lv_obj_t *menu_next`
+- Label: "NEXT"
+- On callback:
+- Create event object
+- Set Event ID to MENU_NEXT
+- Post event in Menus event queue
+### Previous Menu Button
+- `lv_obj_t *menu_prev`
+- Label: "PREV"
+- Create event object
+- Set Event ID to MENU_PREV
+- Post event in Menus event queue
 ---
-### Left Keyset0 Instrument Button
-- Add BUTTON_PRESSED to Event Queue
-- `Button_Type` `button = KEYSET_INSTRUMENT`  
-- `uint8_t` `button_index = 0`  
-- `Dir_Type` `direction = LEFT`  
-### Right Keyset0 Instrument Button
-### Left Keyset1 Instrument Button
-### Right Keyset1 Instrument Button
-### Left Keyset2 Instrument Button
-### Right Keyset2 Instrument Button
-### Left Keyset3 Instrument Button
-### Right Keyset3 Instrument Button
+### Next Keyset0 Instrument Button
+- `lv_obj_t *keyset0_next`
+- Label: Keyboard->keysets[0].instr_label
+- On callback:
+- Create 2 event objects
+- Set Event ID in first object to INCREMENT_KEY_INSTR
+- Set Keyset Index to 0
+### Previous Keyset0 Instrument Button
+### Next Keyset1 Instrument Button
+### Previous Keyset1 Instrument Button
+### Next Keyset2 Instrument Button
+### Previous Keyset2 Instrument Button
+### Next Keyset3 Instrument Button
+### Previous Keyset3 Instrument Button
 ---
-### Left Drumpad 0 Instrument Button
-- Add BUTTON_PRESSED to Event Queue
-- `Button_Type` `button = DRUMPAD_INSTRUMENT`  
-- `uint8_t` `button_index = 0`  
-- `Dir_Type` `direction = LEFT`  
+### Keyset 0 Instrument Label
+### Keyset 1 Instrument Label
+### Keyset 2 Instrument Label
+### Keyset 3 Instrument Label
+---
+### Left Drumpad 0 Instrument Button 
 ### Right Drumpad 0 Instrument Button
 ### Left Drumpad 1 Instrument Button
 ### Right Drumpad 1 Instrument Button
@@ -169,10 +202,17 @@ int8_t uart_send_message(const struct device uart_dev, uint8_t[] msg_buf)
 ### Right Drumpad 2 Instrument Button
 ### Left Drumpad 3 Instrument Button
 ### Right Drumpad 3 Instrument Button
+---
+### Drumpad 0 Instrument Label
+### Drumpad 1 Instrument Label
+### Drumpad 2 Instrument Label
+### Drumpad 3 Instrument Label
 
 ## Data Structures
 
 TODO: state objects
+TODO: button arrays
+TODO: label arrays
 
 ### States
 
