@@ -124,9 +124,9 @@ valign=top
     </coordinates>
     <panel_attributes>MIDIHandler
 --
-KEYSET_UPDATE/     take i2c2_semaphore
+KEYSET_UPDATE/     take i2c1_semaphore
                    read keysets[obj-&gt;keyset_index].io_expander
-                   give i2c2_semaphore
+                   give i2c1_semaphore
                    compare io_expander bitfile to keyset bitfield
                    update keys in keyset that changed
                    
@@ -276,9 +276,9 @@ style=wordwrap</panel_attributes>
 entry/ start timer(10ms)
 
 WAIT_TIMER / stop timer
-             take i2c2_semaphore
+             take i2c1_semaphore
              threadsafe_lv_task_handler()
-             give i2c2_semaphore
+             give i2c1_semaphore
              start timer(10ms)
 
 valign=top

@@ -30,7 +30,7 @@ The IO expanders and touchscreen controller accessed by the lv_task_handler are 
 ## Communication 
 - UART4 (MIDI)
 - UART1 (Logging)
-- I2C2 (Touchscreen, IO Expanders)
+- I2C1 (Touchscreen, IO Expanders)
 - GPIO (Interrupts)
 - SPI (LCD Display)
 
