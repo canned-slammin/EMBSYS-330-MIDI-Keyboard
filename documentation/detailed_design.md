@@ -375,15 +375,10 @@ TODO: instrument string array
 
 #### MIDI Functions
 
-- `set_channel_bank` sends valid command with valid input (logic analyzer)
 - `set_channel_bank` returns error with invalid input
-- `midi_set_channel_volume` sends valid command with valid input (logic analyzer)
 - `midi_set_channel_volume` returns error with invalid input
-- `midi_set_instrument` sends valid command with valid input (logic analyzer)
 - `midi_set_instrument` returns error with invalid input
-- `midi_note_on` sends valid command with valid input (logic analyzer)
 - `midi_note_on` returns error with invalid input
-- `midi_note_off`sends valid command with valid input (logic analyzer)
 - `midi_note_off`returns error with invalid input
 
 #### GPIO Functions
@@ -391,8 +386,6 @@ TODO: instrument string array
 - Device instance is not NULL
 - Device instance is ready
 - Device can read low on all 16 pins 
-- Device can read high on all 16 pins (DIO)
-- Device can read 0xBEEF (DIO)
 
 
 ### Integration Testing
