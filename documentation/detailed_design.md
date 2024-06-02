@@ -1,17 +1,22 @@
 ## Theory of Operation
 
-### Initialization
+### Menus
+
+The Menus superstate contains all touchscreen menu states.  
+The default substate will be DrumpadMenu.
+
+#### DrumpadMenu
+
+DrumpadMenu will reveal the drumpad buttons upon entry and hide the buttons upon exit.  
 
 
-### Menu
+#### InstrumentMenu
 
-#### Drumpad
+### MIDIHandler
 
-#### Instrument Menu
+### GraphicsHandler
 
-### MIDI Handler
-
-### Button Handler
+#### GraphicsTaskHandler
 
 
 
