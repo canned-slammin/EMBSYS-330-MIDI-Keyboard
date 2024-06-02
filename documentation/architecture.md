@@ -13,10 +13,7 @@ The Effects menu will allow the user to select which MIDI effect to apply to the
 Each button will have a callback registered that generates an event upon triggering.
 
 If a drum pad is pressed in DrumpadMenu, a MIDI effect is changed in EffectsMenu, or a key is pressed, then a MIDI event will be generated.
-
-## Risks
-- Latency - if processing of touch events or keyboard presses introduces latency that does not meet project requirements, architecture may have to be re-assessed
-- Shared I2C bus - to avoid corrupted I2C commands, the system will need to independently access the IO expanders and the touch screen by design or with synchronization objects. If the latter is used, the design will need to avoid deadlock in all cases.  
+ 
 
 ## Hardware Modules
 

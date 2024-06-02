@@ -117,6 +117,8 @@ int main(void)
 	k_sleep(K_MSEC(100));
 	LOG_DBG("Sent message from UART4 (dev: %s)", dev_uart4->name);
 
+	/*UART4 END*/
+
 	display_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
 	if (!device_is_ready(display_dev))
 	{
