@@ -12,8 +12,8 @@ The default substate will be `DrumpadMenu`.
 Entry: Send an `UNHIDE_DRUMPADS` event to the `GraphicsHandler` state  
 Exit: Send a `HIDE_DRUMPADS` event to the `GraphicsHandler` state
 
-`MENU_NEXT`: Change state to `InstrumentMenu`
-`MENU_PREV`: Change state to `InstrumentMenu`
+`MENU_NEXT`: Change state to `InstrumentMenu`  
+`MENU_PREV`: Change state to `InstrumentMenu`  
 
 #### InstrumentMenu
 
@@ -22,8 +22,8 @@ Exit: Send a `HIDE_DRUMPADS` event to the `GraphicsHandler` state
 Entry: Send an `UNHIDE_INSTRUMENTS` event to the `GraphicsHandler` state.  
 Exit: Send a `HIDE_INSTRUMENTS` event to the `GraphicsHandler` state.
 
-`MENU_NEXT`: Change state to `DrumpadMenu`
-`MENU_PREV`: Change state to `DrumpadMenu`
+`MENU_NEXT`: Change state to `DrumpadMenu`  
+`MENU_PREV`: Change state to `DrumpadMenu`  
 
 ### MIDIHandler
 
@@ -33,18 +33,30 @@ Exit: Send a `HIDE_INSTRUMENTS` event to the `GraphicsHandler` state.
 
 `PLAY_DRUMPAD`: Look up the note and channel belonging to the specified drumpad and turn the note on.
 
-`CHANGE_INSTRUMENT`: In the specified channel, change the instrument to the specified index of the specified instrument bank.
+`INCREMENT_KEY_INSTR`: Increment the instrument of the specified keyset by one in the `Keyboard` structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_K_INSTR_LABEL` event with the keyset index, instrument, and bank and post it to the `GraphicsHandler` queue.
+
+`INCREMENT_DRUM_INSTR`: Increment the instrument of the specified drumpad by one in the `Drumset` structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_D_INSTR_LABEL`  with the drumpad index, instrument, and bank and post it to the `GraphicsHandler` queue.
+
+`DECREMENT_KEY_INSTR`: Decrement the instrument of the specified keyset by one in the `Keyboard` structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_K_INSTR_LABEL` event with the keyset index, instrument, and bank and post it to the `GraphicsHandler` queue.
+
+`DECREMENT_DRUM_INSTR`: Decrement the instrument of the specified drumpad by one in the `Drumset` structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_D_INSTR_LABEL`  with the drumpad index, instrument, and bank and post it to the `GraphicsHandler` queue.
 
 
 ### GraphicsHandler
 
 `GraphicsHandler` will process events that affect any of the graphical objects of the system. It will also contain the GraphicsTaskHandler substate.
 
-`HIDE_DRUMPADS`: Add the HIDDEN flag to all drumpad objects.
-`UNHIDE_DRUMPADS`: Clear the HIDDEN flag on all drumpad objects.
-`HIDE_INSTRUMENTS`: Add the HIDDEN flag to all instrument labels and buttons.
-`UNHIDE_INSTRUMENTS`: Clear the HIDDEN flag on all instrument labels and buttons.
-`CHANGE_INSTR_LABEL`: Set the text of the specified label to the specified character string.
+`HIDE_DRUMPADS`: Add the HIDDEN flag to all drumpad objects.  
+
+`UNHIDE_DRUMPADS`: Clear the HIDDEN flag on all drumpad objects.  
+
+`HIDE_INSTRUMENTS`: Add the HIDDEN flag to all instrument labels and buttons.  
+
+`UNHIDE_INSTRUMENTS`: Clear the HIDDEN flag on all instrument labels and buttons.  
+
+`CHANGE_K_INSTR_LABEL`: Set the text of the specified keyset label as the string in the instrument label array corresponding to the specified bank and instrument.
+
+`CHANGE_D_INSTR_LABEL`: Set the text of the specified drumpad label as the string in the instrument label array corresponding to the specified bank and instrument.
 
 #### GraphicsTaskHandler
 
@@ -174,146 +186,166 @@ int8_t uart_send_message(const struct device uart_dev, uint8_t[] msg_buf)
 ---
 ### Next Keyset0 Instrument Button
 - `lv_obj_t *keyset0_next`
-- Label: Keyboard->keysets[0].instr_label
+- Label: "NEXT"
 - On callback:
-- Create 2 event objects
-- Set Event ID in first object to INCREMENT_KEY_INSTR
+- Create Event objects
+- Set Event ID in object to INCREMENT_KEY_INSTR
 - Set Keyset Index to 0
 ### Previous Keyset0 Instrument Button
+- `lv_obj_t *keyset0_next`
+- Label: "PREV"
+- On callback:
+- Create Event objects
+- Set Event ID in object to DECREMENT_KEY_INSTR
+- Set Keyset Index to 0
 ### Next Keyset1 Instrument Button
+- `lv_obj_t *keyset1_next`
+- Label: "NEXT"
+- On callback:
+- Create Event objects
+- Set Event ID in object to INCREMENT_KEY_INSTR
+- Set Keyset Index to 1
 ### Previous Keyset1 Instrument Button
+- `lv_obj_t *keyset1_next`
+- Label: "PREV"
+- On callback:
+- Create Event objects
+- Set Event ID in object to DECREMENT_KEY_INSTR
+- Set Keyset Index to 1
 ### Next Keyset2 Instrument Button
+- `lv_obj_t *keyset2_next`
+- Label: "NEXT"
+- On callback:
+- Create Event objects
+- Set Event ID in object to INCREMENT_KEY_INSTR
+- Set Keyset Index to 2
 ### Previous Keyset2 Instrument Button
+- `lv_obj_t *keyset2_next`
+- Label: "PREV"
+- On callback:
+- Create Event objects
+- Set Event ID in object to DECREMENT_KEY_INSTR
+- Set Keyset Index to 2
 ### Next Keyset3 Instrument Button
+- `lv_obj_t *keyset3_next`
+- Label: "NEXT"
+- On callback:
+- Create Event objects
+- Set Event ID in object to INCREMENT_KEY_INSTR
+- Set Keyset Index to 3
 ### Previous Keyset3 Instrument Button
+- `lv_obj_t *keyset3_next`
+- Label: "PREV"
+- On callback:
+- Create Event objects
+- Set Event ID in object to DECREMENT_KEY_INSTR
+- Set Keyset Index to 3
 ---
 ### Keyset 0 Instrument Label
+- `lv_obj_t *keyset0_instr`
+- Label: Keyboard->keysets[0].instr_label
 ### Keyset 1 Instrument Label
+- `lv_obj_t *keyset1_instr`
+- Label: Keyboard->keysets[1].instr_label
 ### Keyset 2 Instrument Label
+- `lv_obj_t *keyset2_instr`
+- Label: Keyboard->keysets[2].instr_label
 ### Keyset 3 Instrument Label
+- `lv_obj_t *keyset3_instr`
+- Label: Keyboard->keysets[3].instr_label
 ---
-### Left Drumpad 0 Instrument Button 
-### Right Drumpad 0 Instrument Button
-### Left Drumpad 1 Instrument Button
-### Right Drumpad 1 Instrument Button
-### Left Drumpad 2 Instrument Button
-### Right Drumpad 2 Instrument Button
-### Left Drumpad 3 Instrument Button
-### Right Drumpad 3 Instrument Button
+### Next Drumpad 0 Instrument Button 
+- `lv_obj_t *drumpad0_next`
+- Label: Drumset->drumpads[0].instr_label
+- On callback:
+- Create Event objects
+- Set Event ID in object to INCREMENT_DRUM_INSTR
+- Set Drumpad Index to 0
+### Previous Drumpad 0 Instrument Button
+- `lv_obj_t *drumpad0_prev`
+- Label: Drumset->drumpads[0].instr_label
+- On callback:
+- Create Event objects
+- Set Event ID in object to DECREMENT_DRUM_INSTR
+- Set Drumpad Index to 0
+### Next Drumpad 1 Instrument Button
+- `lv_obj_t *drumpad1_next`
+- Label: Drumset->drumpads[1].instr_label
+- On callback:
+- Create Event objects
+- Set Event ID in object to INCREMENT_DRUM_INSTR
+- Set Drumpad Index to 1
+### Previous Drumpad 1 Instrument Button
+- `lv_obj_t *drumpad1_prev`
+- Label: Drumset->drumpads[1].instr_label
+- On callback:
+- Create Event objects
+- Set Event ID in object to DECREMENT_DRUM_INSTR
+- Set Drumpad Index to 1
+### Next Drumpad 2 Instrument Button
+- `lv_obj_t *drumpad2_next`
+- Label: Drumset->drumpads[2].instr_label
+- On callback:
+- Create Event objects
+- Set Event ID in object to INCREMENT_DRUM_INSTR
+- Set Drumpad Index to 2
+### Previous Drumpad 2 Instrument Button
+- `lv_obj_t *drumpad2_prev`
+- Label: Drumset->drumpads[2].instr_label
+- On callback:
+- Create Event objects
+- Set Event ID in object to DECREMENT_DRUM_INSTR
+- Set Drumpad Index to 2
+### Next Drumpad 3 Instrument Button
+- `lv_obj_t *drumpad3_next`
+- Label: Drumset->drumpads[3].instr_label
+- On callback:
+- Create Event objects
+- Set Event ID in object to INCREMENT_DRUM_INSTR
+- Set Drumpad Index to 3
+### Previous Drumpad 3 Instrument Button
+- `lv_obj_t *drumpad3_prev`
+- Label: Drumset->drumpads[3].instr_label
+- On callback:
+- Create Event objects
+- Set Event ID in object to DECREMENT_DRUM_INSTR
+- Set Drumpad Index to 3
 ---
 ### Drumpad 0 Instrument Label
+- `lv_obj_t *drumpad0_instr`
+- Label: Drumset->drumpads[0].instr_label
 ### Drumpad 1 Instrument Label
+- `lv_obj_t *drumpad1_instr`
+- Label: Drumset->drumpads[1].instr_label
 ### Drumpad 2 Instrument Label
+- `lv_obj_t *drumpad2_instr`
+- Label: Drumset->drumpads[2].instr_label
 ### Drumpad 3 Instrument Label
+- `lv_obj_t *drumpad0_instr`
+- Label: Drumset->drumpads[3].instr_label
 
 ## Data Structures
 
-TODO: state objects
-TODO: button arrays
-TODO: instrument label array
+TODO: state objects (any item in a Send() command in the state chart)
+TODO: button arrays (drum and keyboayd)
+TODO: label arrays (drum and keyboatd)
+TODO: instrument string array
 
 ### States
 
-`GUI`  
-`INSTRUMENTS`  
-`DRUMPADS`  
-
 ### Events
-
-`BUTTON_PRESSED`  
-`MIDI_EVENT`  
-`M_L_BUTTON`  
-`M_R_BUTTON`  
-
-### Dir_Type
-typedef enum
-
-`LEFT`  
-`RIGHT`  
-`UP`  
-`DOWN`  
-
-### Button Type
-
-`KEYSET_INSTRUMENT`  
-`DRUMPAD_INSTRUMENT`  
-
-### MIDI Event Type
-
-`DRUMPAD`  
-`KEY`  
-`D_INSTRUMENT_CHANGE`
-`K_INSTRUMENT_CHANGE`
-
-### Events
-
-`struct smf_ctx ctx`  
-`struct Button_Event`  
-`struct MIDI_Event`
-
-### Button Events
-
-`Button_Type` `button_type`  
-`uint8_t` `button_index`  
-`Dir_Type` `direction`  
-
-
-### MIDI Events
-
-`uint8_t` `channel`  
-`uint8_t` `bank`  
-`uint8_t` `instrument`  
-`uint8_t` `keyset_index`  
-`uint8_t` `drumpad_index`  
-`MIDI_Event_Type` `event_type` 
-
-### Keysets
-`struct Keyset`  
-
-`Key` `keys[16]`   
-`struct device gpio_expander`   
-`uint8_t` `channel`  
-`uint8_t` `instrument`  
-`uint8_t` `bank` 
-
-### Key
-`struct Key`  
-
-`uint8_t` `note`  
-`bool` `key_on`  
 
 ### Keyboard
-`struct Keyboard`  
 
-`Keyset` `keysets[4]`  
-`uint8_t` `volume`  
-`uint8_t` `velocity`  
-
-### Drumpad
-`struct Drumpad`  
-
-`uint8_t` `note`  
-`uint8_t` `instrument`  
-`uint8_t` `bank`  
+### Keysets
 
 ### Drumset
-`struct Drumset`  
 
-`Drumpad` `drumpads[4]`  
-`uint8_t` `channel`  
-`uint8_t` `volume`  
-`uint8_t` `velocity`  
-
-### Instrument List
-`struct InstrumentBank`  
-
-`char* name`  
-`uint8_t index`  
+### Drumpad
 
 ## Synchronization Objects
 
 ### I2C1 Semaphore
-
 ### Menus Event Queue
 ### MIDIHandler Event Queue
 ### GraphicsHandler Event Queue
@@ -324,15 +356,13 @@ typedef enum
 - `const struct device dev_uart4`
 - soc uart4 serial@40004c00
 - compatible = "st,stm32-uart"
-- polling or interrupt driven
-- *if using polling, MIDI handler should be moved to orthogonal region*
+- polling
 
 ### GPIO Expander
 - /dts/bindings/gpio/nxp,pcf857x.yaml
 - drivers/gpio/Kconfig.pcf857x
 - drivers/gpio/gpio_pcf857x.c
 - Addresses (7-bit): 20 - 27
-
 
 ## Test Plans
 
@@ -342,7 +372,6 @@ typedef enum
 
 - Device instance is not NULL
 - Device instance is ready
-- Device instance can send commands (logic analyzer)
 
 #### MIDI Functions
 
@@ -367,6 +396,23 @@ typedef enum
 
 
 ### Integration Testing
+
+#### UART4 Communication
+
+- Device instance can send commands (logic analyzer)
+
+#### MIDI Functions
+
+- `set_channel_bank` sends valid command with valid input (logic analyzer)
+- `midi_set_channel_volume` sends valid command with valid input (logic analyzer)
+- `midi_set_instrument` sends valid command with valid input (logic analyzer)
+- `midi_note_on` sends valid command with valid input (logic analyzer)
+- `midi_note_off`sends valid command with valid input (logic analyzer)
+
+#### GPIO Functions
+
+- Device can read high on all 16 pins (DIO)
+- Device can read 0xBEEF (DIO)
 
 #### HSM Sequence
 

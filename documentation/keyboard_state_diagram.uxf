@@ -28,10 +28,10 @@ fontfamily=Monospaced //possible: SansSerif,Serif,Monospaced
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>13</x>
+      <x>26</x>
       <y>65</y>
       <w>949</w>
-      <h>1469</h>
+      <h>1924</h>
     </coordinates>
     <panel_attributes>Started
 --
@@ -90,6 +90,31 @@ fontfamily=Monospaced //possible: SansSerif,Serif,Monospaced
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 -.
 
 
@@ -115,7 +140,7 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>52</x>
+      <x>65</x>
       <y>104</y>
       <w>871</w>
       <h>364</h>
@@ -130,10 +155,10 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>52</x>
+      <x>65</x>
       <y>494</y>
       <w>871</w>
-      <h>390</h>
+      <h>754</h>
     </coordinates>
     <panel_attributes>MIDIHandler
 --
@@ -151,7 +176,9 @@ INCREMENT_KEY_INSTR/   change_instrument(++Keyboard-&gt;keysets[obj-&gt;keyset_i
                        
                        Send(CHANGE_K_INSTR_LABEL,
                             GraphicsHandler, 
-                            obj-&gt;keyset_index)
+                            obj-&gt;keyset_index,
+                            Keyboard-&gt;keysets[obj-&gt;keyset_index].bank
+                            Keyboard-&gt;keysets[obj-&gt;keyset_index].instrument)
                             
 INCREMENT_DRUM_INSTR/  change_instrument(++Drumset-&gt;drumpads[obj-&gt;drumpad_index].instrument,
                                          Drumset-&gt;drumpads[obj-&gt;drumpad_index].channel,
@@ -159,7 +186,30 @@ INCREMENT_DRUM_INSTR/  change_instrument(++Drumset-&gt;drumpads[obj-&gt;drumpad_
                        
                        Send(CHANGE_D_INSTR_LABEL,
                             GraphicsHandler, 
-                            obj-&gt;drumpad_index)
+                            obj-&gt;drumpad_index,
+                            Drumset-&gt;drumpads[obj-&gt;drumpad_index].bank,
+                            Drumset-&gt;drumpads[obj-&gt;drumpad_index].instrument)
+
+DECREMENT_KEY_INSTR/   change_instrument(--Keyboard-&gt;keysets[obj-&gt;keyset_index].instrument,
+                                         Keyboard-&gt;keysets[obj-&gt;keyset_index].channel,
+                                         Keyboard-&gt;keysets[obj-&gt;keyset_index].bank)
+                       
+                       Send(CHANGE_K_INSTR_LABEL,
+                            GraphicsHandler, 
+                            obj-&gt;keyset_index,
+                            Keyboard-&gt;keysets[obj-&gt;keyset_index].bank
+                            Keyboard-&gt;keysets[obj-&gt;keyset_index].instrument)
+                            
+DECREMENT_DRUM_INSTR/  change_instrument(--Drumset-&gt;drumpads[obj-&gt;drumpad_index].instrument,
+                                         Drumset-&gt;drumpads[obj-&gt;drumpad_index].channel,
+                                         Drumset-&gt;drumpads[obj-&gt;drumpad_index].bank)
+                       
+                       Send(CHANGE_D_INSTR_LABEL,
+                            GraphicsHandler, 
+                            obj-&gt;drumpad_index,
+                            Drumset-&gt;drumpads[obj-&gt;drumpad_index].bank,
+                            Drumset-&gt;drumpads[obj-&gt;drumpad_index].instrument)
+                            
                             
 valign=top
 </panel_attributes>
@@ -168,10 +218,10 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>52</x>
-      <y>923</y>
+      <x>65</x>
+      <y>1287</y>
       <w>871</w>
-      <h>585</h>
+      <h>663</h>
     </coordinates>
     <panel_attributes>GraphicsHandler
 --
@@ -179,23 +229,25 @@ HIDE_DRUMPADS/        for drumpad in drumpads: lv_obj_add_flag(drumpad, HIDDEN)
 
 UNHIDE_DRUMPADS/      for drumpad in drumpads: lv_obj_clear_flag(drumpad, HIDDEN)
 
-HIDE_INSTRUMENTS/     for instr in instruments: lv_obj_add_flag(instr, HIDDEN)
-                      for btn in instr_btns:    lv_obj_add_flag(instr_btn, HIDDEN)
+HIDE_INSTRUMENTS/     for label in key_labels:  lv_obj_add_flag(label, HIDDEN)
+                      for label in drum_labels: lv_obj_add_flag(label, HIDDEN)
+                      for btn in key_btns:      lv_obj_add_flag(btn, HIDDEN)
+                      for btn in drum_btns:     lv_obj_add_flag(btn, HIDDEN)
                       
-UNHIDE_INSTRUMENTS/   for instr in instruments: lv_obj_clear_flag(instr, HIDDEN)
-                      for btn in instr_btns:    lv_obj_clear_flag(instr_btn, HIDDEN)
+UNHIDE_INSTRUMENTS/   for label in key_labels:  lv_obj_clear_flag(label, HIDDEN)
+                      for label in drum_labels: lv_obj_clear_flag(label, HIDDEN)
+                      for btn in key_btns:      lv_obj_clear_flag(btn, HIDDEN)
+                      for btn in drum_btns:     lv_obj_clear_flag(btn, HIDDEN)
 
-CHANGE_K_INSTR_LABEL/ bank = Keyboard-&gt;keysets[keyset_index].bank
-							 instrument = Keyboard-&gt;keysets[keyset_index].instrument
-							 label_text = instr_labels[bank][instrument]
-                      lv_label_set_text(key_labels[obj-&gt;keyset_index].obj, label_text)
-                      
-CHANGE_D_INSTR_LABEL/ bank = Drumset-&gt;drumpad[drumpad_index].bank
-							 instrument = Drumset-&gt;drumpad[drumpad_index].instrument
-							 label_text = instr_labels[bank][instrument]
-                      lv_label_set_text(drumpad_labels[obj-&gt;drumpad_index].obj, label_text)
+CHANGE_K_INSTR_LABEL/   bank = obj-&gt;bank
+                        instrument = obj-&gt;instrument
+                        label_text = instr_labels[bank][instrument]
+                        lv_label_set_text(key_labels[obj-&gt;keyset_index].obj, label_text)
 
-              
+CHANGE_D_INSTR_LABEL/   bank = obj-&gt;bank
+                        instrument = obj-&gt;instrument
+                        label_text = instr_labels[bank][instrument]
+                        lv_label_set_text(drum_labels[obj-&gt;drumpad_index].obj, label_text) 
 
 
 valign=top
@@ -205,7 +257,7 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>273</x>
+      <x>286</x>
       <y>221</y>
       <w>429</w>
       <h>104</h>
@@ -221,7 +273,7 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>273</x>
+      <x>286</x>
       <y>338</y>
       <w>429</w>
       <h>91</h>
@@ -238,7 +290,7 @@ valign=top
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>390</x>
+      <x>403</x>
       <y>0</y>
       <w>26</w>
       <h>26</h>
@@ -249,7 +301,7 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>403</x>
+      <x>416</x>
       <y>0</y>
       <w>104</w>
       <h>91</h>
@@ -260,7 +312,7 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>689</x>
+      <x>702</x>
       <y>260</y>
       <w>104</w>
       <h>156</h>
@@ -271,7 +323,7 @@ valign=top
   <element>
     <id>Text</id>
     <coordinates>
-      <x>767</x>
+      <x>780</x>
       <y>312</y>
       <w>156</w>
       <h>39</h>
@@ -284,7 +336,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>182</x>
+      <x>195</x>
       <y>260</y>
       <w>117</w>
       <h>156</h>
@@ -295,7 +347,7 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Text</id>
     <coordinates>
-      <x>91</x>
+      <x>104</x>
       <y>312</y>
       <w>156</w>
       <h>39</h>
@@ -308,20 +360,20 @@ style=wordwrap</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>91</x>
-      <y>1326</y>
+      <x>104</x>
+      <y>1781</y>
       <w>793</w>
       <h>143</h>
     </coordinates>
     <panel_attributes>GraphicsTaskHandler
 --
-entry/ start timer(1000/GRAPHICS_POLL_HZ)
+entry/ start timer(GRAPHICS_PERIOD)
 
 WAIT_TIMER / stop timer
              take i2c1_semaphore
              lv_task_handler()
              give i2c1_semaphore
-             start timer(1000/GRAPHICS_POLL_HZ)
+             start timer(GRAPHICS_PERIOD)
 
 valign=top
 </panel_attributes>
@@ -330,8 +382,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>403</x>
-      <y>1261</y>
+      <x>416</x>
+      <y>1716</y>
       <w>104</w>
       <h>91</h>
     </coordinates>
@@ -341,8 +393,8 @@ valign=top
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>390</x>
-      <y>1261</y>
+      <x>403</x>
+      <y>1716</y>
       <w>26</w>
       <h>26</h>
     </coordinates>
@@ -352,7 +404,7 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>416</x>
+      <x>429</x>
       <y>156</y>
       <w>104</w>
       <h>91</h>
@@ -363,7 +415,7 @@ valign=top
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>403</x>
+      <x>416</x>
       <y>156</y>
       <w>26</w>
       <h>26</h>
