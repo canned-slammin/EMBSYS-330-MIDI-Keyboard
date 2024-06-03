@@ -346,9 +346,9 @@ int8_t uart_send_message(const struct device uart_dev, uint8_t[] msg_buf)
 `NEXT_KEY_INSTR`  
 `NEXT_DRUM_INSTR`  
 `PREV_KEY_INSTR`  
-`PREV_KEY_INSTR`  
+`PREV_DRUM_INSTR`  
 `HIDE_DRUMPADS`  
-`UNHID_DRUMPADS`  
+`UNHIDE_DRUMPADS`  
 `HIDE_INSTRUMENTS`  
 `UNHIDE_INSTRUMENTS`  
 `CHANGE_K_INSTR_LABEL`  
@@ -379,12 +379,12 @@ int8_t uart_send_message(const struct device uart_dev, uint8_t[] msg_buf)
 `uint8_t instrument`  
 
 ### Instrument Graphics
-lv_obj_t next_instr_d_btns[4]
-lv_obj_t prev_instr_d_btns[4]
-lv_obj_t instr_d_labels[4]
-lv_obj_t next_instr_k_btns[4]
-lv_obj_t prev_instr_k_btns[4]
-lv_obj_t instr_k_labels[4]
+`lv_obj_t next_instr_d_btns[4]`
+`lv_obj_t prev_instr_d_btns[4]`
+`lv_obj_t instr_d_labels[4]`
+`lv_obj_t next_instr_k_btns[4]`
+`lv_obj_t prev_instr_k_btns[4]`
+`lv_obj_t instr_k_labels[4]`
 
 ### Instrument Labels
 
@@ -424,10 +424,15 @@ lv_obj_t instr_k_labels[4]
 #### MIDI Functions
 
 - `set_channel_bank` returns error with invalid input
+- `set_channel_bank` does not return error with valid input
 - `midi_set_channel_volume` returns error with invalid input
+- `midi_set_channel_volume` does not return error with valid input
 - `midi_set_instrument` returns error with invalid input
+- `midi_set_instrument` does not return error with valid input
 - `midi_note_on` returns error with invalid input
+- `midi_note_on` does not return error with valid input
 - `midi_note_off`returns error with invalid input
+- `midi_note_off` does not return error with valid input
 
 #### GPIO Functions
 
@@ -456,6 +461,117 @@ lv_obj_t instr_k_labels[4]
 - Device can read 0xBEEF (DIO)
 
 #### HSM Sequence
+
+##### Menus
+Entry: Enter `DrumpadMenu`  
+Exit: No action  
+`MENU_NEXT`: No action  
+`MENU_PREV`: No action  
+`KEYSET_UPDATE`: No action  
+`PLAY_DRUMPAD`: No action  
+`NEXT_KEY_INSTR`: No action  
+`NEXT_DRUM_INSTR`: No action  
+`PREV_KEY_INSTR`: No action  
+`PREV_DRUM_INSTR`: No action  
+`HIDE_DRUMPADS`: No action  
+`UNHIDE_DRUMPADS`: No action  
+`HIDE_INSTRUMENTS`: No action  
+`UNHIDE_INSTRUMENTS`: No action  
+`CHANGE_K_INSTR_LABEL`: No action  
+`CHANGE_D_INSTR_LABEL`: No action  
+`SMF_EVENT_TIMER_EXPIRED`: No action
+##### DrumpadMenu
+Entry: Send `UNHIDE_DRUMPADS` to `GraphicsHandler`  
+Exit: Send `HIDE_DRUMPADS` to `GraphicsHandler`  
+`MENU_NEXT`: Go to `InstrumentMenu`  
+`MENU_PREV`: Go to `InstrumentMenu`  
+`KEYSET_UPDATE`: No action  
+`PLAY_DRUMPAD`: No action  
+`NEXT_KEY_INSTR`: No action  
+`NEXT_DRUM_INSTR`: No action  
+`PREV_KEY_INSTR`: No action  
+`PREV_DRUM_INSTR`: No action  
+`HIDE_DRUMPADS`: No action  
+`UNHIDE_DRUMPADS`: No action  
+`HIDE_INSTRUMENTS`: No action  
+`UNHIDE_INSTRUMENTS`: No action  
+`CHANGE_K_INSTR_LABEL`: No action  
+`CHANGE_D_INSTR_LABEL`: No action 
+`SMF_EVENT_TIMER_EXPIRED`: No action
+##### InstrumentMenu
+Entry: Send `UNHIDE_INSTRUMENTS` to `GraphicsHandler`  
+Exit: Send `HIDE_INSTRUMENTS` to `GraphicsHandler`  
+`MENU_NEXT`: Go to `DrumpadMenu`  
+`MENU_PREV`: Go to `DrumpadMenu`  
+`KEYSET_UPDATE`: No action  
+`PLAY_DRUMPAD`: No action  
+`NEXT_KEY_INSTR`: No action  
+`NEXT_DRUM_INSTR`: No action  
+`PREV_KEY_INSTR`: No action  
+`PREV_DRUM_INSTR`: No action  
+`HIDE_DRUMPADS`: No action  
+`UNHIDE_DRUMPADS`: No action  
+`HIDE_INSTRUMENTS`: No action  
+`UNHIDE_INSTRUMENTS`: No action  
+`CHANGE_K_INSTR_LABEL`: No action  
+`CHANGE_D_INSTR_LABEL`: No action  
+`SMF_EVENT_TIMER_EXPIRED`: No action
+##### MIDIHandler  
+Entry: No action    
+Exit: No action  
+`MENU_NEXT`: No action  
+`MENU_PREV`: No action  
+`KEYSET_UPDATE`: Run `threadsafe_keyset_handler()`  
+`PLAY_DRUMPAD`: Run `play_drumpad()`  
+`NEXT_KEY_INSTR`: Run `change_instrument()`, send `CHANGE_K_INSTR_LABEL` to `GraphicsHandler`   
+`NEXT_DRUM_INSTR`: Run `change_instrument()`, send `CHANGE_D_INSTR_LABEL` to `GraphicsHandler`   
+`PREV_KEY_INSTR`: Run `change_instrument()`, send `CHANGE_K_INSTR_LABEL` to `GraphicsHandler`   
+`PREV_DRUM_INSTR`: Run `change_instrument()`, send `CHANGE_D_INSTR_LABEL` to `GraphicsHandler`   
+`HIDE_DRUMPADS`: No action  
+`UNHIDE_DRUMPADS`: No action  
+`HIDE_INSTRUMENTS`: No action  
+`UNHIDE_INSTRUMENTS`: No action  
+`CHANGE_K_INSTR_LABEL`: No action  
+`CHANGE_D_INSTR_LABEL`: No action  
+`SMF_EVENT_TIMER_EXPIRED`: No action
+##### GraphicsHandler
+Entry: Go to `GraphicsTaskHandler`  
+Exit: No action  
+`MENU_NEXT`: No action  
+`MENU_PREV`: No action  
+`KEYSET_UPDATE`: No action  
+`PLAY_DRUMPAD`: No action  
+`NEXT_KEY_INSTR`: No action  
+`NEXT_DRUM_INSTR`: No action  
+`PREV_KEY_INSTR`: No action  
+`PREV_DRUM_INSTR`: No action  
+`HIDE_DRUMPADS`: Set `HIDDEN` flag in all drumpad objects  
+`UNHIDE_DRUMPADS`: Clear `HIDDEN` flag in all drumpad objects  
+`HIDE_INSTRUMENTS`: Set `HIDDEN` flag in all instrument objects  
+`UNHIDE_INSTRUMENTS`: Clear `HIDDEN` flag in all instrument objects  
+`CHANGE_K_INSTR_LABEL`: Run lv_label_set_text()  
+`CHANGE_D_INSTR_LABEL`: Run lv_label_set_text()  
+`SMF_EVENT_TIMER_EXPIRED`: No action
+##### GraphicsTaskHandler
+Entry: Start timer(`GRAPHICS_PERIOD`)  
+Exit: No action  
+`MENU_NEXT`: No action  
+`MENU_PREV`: No action  
+`KEYSET_UPDATE`: No action  
+`PLAY_DRUMPAD`: No action  
+`NEXT_KEY_INSTR`: No action  
+`NEXT_DRUM_INSTR`: No action  
+`PREV_KEY_INSTR`: No action  
+`PREV_DRUM_INSTR`: No action  
+`HIDE_DRUMPADS`: No action  
+`UNHIDE_DRUMPADS`: No action  
+`HIDE_INSTRUMENTS`: No action  
+`UNHIDE_INSTRUMENTS`: No action  
+`CHANGE_K_INSTR_LABEL`: No action  
+`CHANGE_D_INSTR_LABEL`: No action  
+`SMF_EVENT_TIMER_EXPIRED`: stop timer, run `threadsafe_lv_task_handler()`, start timer(`GRAPHICS_PERIOD`)  
+
+#### HSM Message Passing
 
 #### Button Response
 
