@@ -170,45 +170,45 @@ KEYSET_UPDATE/         take i2c1_semaphore
                    
 PLAY_DRUMPAD/          play_drumpad(obj-&gt;drumpad_index)
 
-INCREMENT_KEY_INSTR/   change_instrument(++Keyboard-&gt;keysets[obj-&gt;keyset_index].instrument,
-                                         Keyboard-&gt;keysets[obj-&gt;keyset_index].channel,
-                                         Keyboard-&gt;keysets[obj-&gt;keyset_index].bank)
+NEXT_KEY_INSTR/   change_instrument(++keysets[obj-&gt;keyset_index].instrument,
+                                   keysets[obj-&gt;keyset_index].channel,
+                                   keysets[obj-&gt;keyset_index].bank)
                        
-                       Send(CHANGE_K_INSTR_LABEL,
-                            GraphicsHandler, 
-                            obj-&gt;keyset_index,
-                            Keyboard-&gt;keysets[obj-&gt;keyset_index].bank
-                            Keyboard-&gt;keysets[obj-&gt;keyset_index].instrument)
+                  Send(CHANGE_K_INSTR_LABEL,
+                      GraphicsHandler, 
+                      obj-&gt;keyset_index,
+                      keysets[obj-&gt;keyset_index].bank
+                      keysets[obj-&gt;keyset_index].instrument)
                             
-INCREMENT_DRUM_INSTR/  change_instrument(++Drumset-&gt;drumpads[obj-&gt;drumpad_index].instrument,
-                                         Drumset-&gt;drumpads[obj-&gt;drumpad_index].channel,
-                                         Drumset-&gt;drumpads[obj-&gt;drumpad_index].bank)
+NEXT_DRUM_INSTR/  change_instrument(++drumpads[obj-&gt;drumpad_index].instrument,
+                                   drumpads[obj-&gt;drumpad_index].channel,
+                                   drumpads[obj-&gt;drumpad_index].bank)
                        
-                       Send(CHANGE_D_INSTR_LABEL,
-                            GraphicsHandler, 
-                            obj-&gt;drumpad_index,
-                            Drumset-&gt;drumpads[obj-&gt;drumpad_index].bank,
-                            Drumset-&gt;drumpads[obj-&gt;drumpad_index].instrument)
+                 Send(CHANGE_D_INSTR_LABEL,
+                      GraphicsHandler, 
+                      obj-&gt;drumpad_index,
+                      drumpads[obj-&gt;drumpad_index].bank,
+                      drumpads[obj-&gt;drumpad_index].instrument)
 
-DECREMENT_KEY_INSTR/   change_instrument(--Keyboard-&gt;keysets[obj-&gt;keyset_index].instrument,
-                                         Keyboard-&gt;keysets[obj-&gt;keyset_index].channel,
-                                         Keyboard-&gt;keysets[obj-&gt;keyset_index].bank)
+PREV_KEY_INSTR/  change_instrument(--Keyboard-&gt;keysets[obj-&gt;keyset_index].instrument,
+                                   Keyboard-&gt;keysets[obj-&gt;keyset_index].channel,
+                                   Keyboard-&gt;keysets[obj-&gt;keyset_index].bank)
                        
-                       Send(CHANGE_K_INSTR_LABEL,
-                            GraphicsHandler, 
-                            obj-&gt;keyset_index,
-                            Keyboard-&gt;keysets[obj-&gt;keyset_index].bank
-                            Keyboard-&gt;keysets[obj-&gt;keyset_index].instrument)
+                 Send(CHANGE_K_INSTR_LABEL,
+                      GraphicsHandler, 
+                      obj-&gt;keyset_index,
+                      keysets[obj-&gt;keyset_index].bank
+                      keysets[obj-&gt;keyset_index].instrument)
                             
-DECREMENT_DRUM_INSTR/  change_instrument(--Drumset-&gt;drumpads[obj-&gt;drumpad_index].instrument,
-                                         Drumset-&gt;drumpads[obj-&gt;drumpad_index].channel,
-                                         Drumset-&gt;drumpads[obj-&gt;drumpad_index].bank)
-                       
-                       Send(CHANGE_D_INSTR_LABEL,
-                            GraphicsHandler, 
-                            obj-&gt;drumpad_index,
-                            Drumset-&gt;drumpads[obj-&gt;drumpad_index].bank,
-                            Drumset-&gt;drumpads[obj-&gt;drumpad_index].instrument)
+PREV_DRUM_INSTR/ change_instrument(--drumpads[obj-&gt;drumpad_index].instrument,
+                                   drumpads[obj-&gt;drumpad_index].channel,
+                                   drumpads[obj-&gt;drumpad_index].bank)
+                      
+                 Send(CHANGE_D_INSTR_LABEL,
+                 GraphicsHandler, 
+                 obj-&gt;drumpad_index,
+                 drumpads[obj-&gt;drumpad_index].bank,
+                 drumpads[obj-&gt;drumpad_index].instrument)
                             
                             
 valign=top
@@ -246,7 +246,7 @@ CHANGE_K_INSTR_LABEL/   bank = obj-&gt;bank
 
 CHANGE_D_INSTR_LABEL/   bank = obj-&gt;bank
                         instrument = obj-&gt;instrument
-                        label_text = instr_labels[bank][instrument]
+                        label_text = find_instr_label(bank, instrument)
                         lv_label_set_text(drum_labels[obj-&gt;drumpad_index].obj, label_text) 
 
 

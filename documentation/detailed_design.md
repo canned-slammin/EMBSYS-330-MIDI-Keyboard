@@ -33,13 +33,13 @@ Exit: Send a `HIDE_INSTRUMENTS` event to the `GraphicsHandler` state.
 
 `PLAY_DRUMPAD`: Look up the note and channel belonging to the specified drumpad and turn the note on.
 
-`INCREMENT_KEY_INSTR`: Increment the instrument of the specified keyset by one in the `Keyboard` structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_K_INSTR_LABEL` event with the keyset index, instrument, and bank and post it to the `GraphicsHandler` queue.
+`NEXT_KEY_INSTR`: Increment the instrument of the specified keyset by one in its data structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_K_INSTR_LABEL` event with the keyset index, instrument, and bank and post it to the `GraphicsHandler` queue.
 
-`INCREMENT_DRUM_INSTR`: Increment the instrument of the specified drumpad by one in the `Drumset` structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_D_INSTR_LABEL`  with the drumpad index, instrument, and bank and post it to the `GraphicsHandler` queue.
+`NEXT_DRUM_INSTR`: Increment the instrument of the specified drumpad by one in its data structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_D_INSTR_LABEL`  with the drumpad index, instrument, and bank and post it to the `GraphicsHandler` queue.
 
-`DECREMENT_KEY_INSTR`: Decrement the instrument of the specified keyset by one in the `Keyboard` structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_K_INSTR_LABEL` event with the keyset index, instrument, and bank and post it to the `GraphicsHandler` queue.
+`PREV_KEY_INSTR`: Decrement the instrument of the specified keyset by one in its data structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_K_INSTR_LABEL` event with the keyset index, instrument, and bank and post it to the `GraphicsHandler` queue.
 
-`DECREMENT_DRUM_INSTR`: Decrement the instrument of the specified drumpad by one in the `Drumset` structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_D_INSTR_LABEL`  with the drumpad index, instrument, and bank and post it to the `GraphicsHandler` queue.
+`PREV_DRUM_INSTR`: Decrement the instrument of the specified drumpad by one in its data structure. Send a MIDI command to update the instrument with the corresponding channel and bank. Create a `CHANGE_D_INSTR_LABEL`  with the drumpad index, instrument, and bank and post it to the `GraphicsHandler` queue.
 
 
 ### GraphicsHandler
@@ -124,6 +124,7 @@ WAIT_TIMER: Stop the timer. Take the I2C1 semaphore. Call lv_task_handler() to h
 
 ### VS1053_MIDI
 
+`int8_t midi_initialize(const struct device *gpio_port, gpio_pin_t pin)`  
 `int8_t midi_set_channel_bank(const struct device *uart_dev, uint8_t chan, uint8_t bank)`  
 `int8_t midi_set_channel_volume(const struct device *uart_dev, uint8_t chan, uint8_t vol)`  
 `int8_t midi_set_instrument(const struct device *uart_dev, uint8_t chan, uint8_t inst)`  
@@ -189,159 +190,206 @@ int8_t uart_send_message(const struct device uart_dev, uint8_t[] msg_buf)
 - Label: "NEXT"
 - On callback:
 - Create Event objects
-- Set Event ID in object to INCREMENT_KEY_INSTR
+- Set Event ID in object to NEXT_KEY_INSTR
 - Set Keyset Index to 0
 ### Previous Keyset0 Instrument Button
 - `lv_obj_t *keyset0_next`
 - Label: "PREV"
 - On callback:
 - Create Event objects
-- Set Event ID in object to DECREMENT_KEY_INSTR
+- Set Event ID in object to PREV_KEY_INSTR
 - Set Keyset Index to 0
 ### Next Keyset1 Instrument Button
 - `lv_obj_t *keyset1_next`
 - Label: "NEXT"
 - On callback:
 - Create Event objects
-- Set Event ID in object to INCREMENT_KEY_INSTR
+- Set Event ID in object to NEXT_KEY_INSTR
 - Set Keyset Index to 1
 ### Previous Keyset1 Instrument Button
 - `lv_obj_t *keyset1_next`
 - Label: "PREV"
 - On callback:
 - Create Event objects
-- Set Event ID in object to DECREMENT_KEY_INSTR
+- Set Event ID in object to PREV_KEY_INSTR
 - Set Keyset Index to 1
 ### Next Keyset2 Instrument Button
 - `lv_obj_t *keyset2_next`
 - Label: "NEXT"
 - On callback:
 - Create Event objects
-- Set Event ID in object to INCREMENT_KEY_INSTR
+- Set Event ID in object to NEXT_KEY_INSTR
 - Set Keyset Index to 2
 ### Previous Keyset2 Instrument Button
 - `lv_obj_t *keyset2_next`
 - Label: "PREV"
 - On callback:
 - Create Event objects
-- Set Event ID in object to DECREMENT_KEY_INSTR
+- Set Event ID in object to PREV_KEY_INSTR
 - Set Keyset Index to 2
 ### Next Keyset3 Instrument Button
 - `lv_obj_t *keyset3_next`
 - Label: "NEXT"
 - On callback:
 - Create Event objects
-- Set Event ID in object to INCREMENT_KEY_INSTR
+- Set Event ID in object to NEXT_KEY_INSTR
 - Set Keyset Index to 3
 ### Previous Keyset3 Instrument Button
 - `lv_obj_t *keyset3_next`
 - Label: "PREV"
 - On callback:
 - Create Event objects
-- Set Event ID in object to DECREMENT_KEY_INSTR
+- Set Event ID in object to PREV_KEY_INSTR
 - Set Keyset Index to 3
 ---
 ### Keyset 0 Instrument Label
 - `lv_obj_t *keyset0_instr`
-- Label: Keyboard->keysets[0].instr_label
+- Label: instr_labels[keysets[0].bank][keysets[0].instrument]
 ### Keyset 1 Instrument Label
 - `lv_obj_t *keyset1_instr`
-- Label: Keyboard->keysets[1].instr_label
+- Label: instr_labels[keysets[1].bank][keysets[1].instrument]
 ### Keyset 2 Instrument Label
 - `lv_obj_t *keyset2_instr`
-- Label: Keyboard->keysets[2].instr_label
+- Label: instr_labels[keysets[2].bank][keysets[2].instrument]
 ### Keyset 3 Instrument Label
 - `lv_obj_t *keyset3_instr`
-- Label: Keyboard->keysets[3].instr_label
+- Label: instr_labels[keysets[3].bank][keysets[3].instrument]
 ---
 ### Next Drumpad 0 Instrument Button 
 - `lv_obj_t *drumpad0_next`
-- Label: Drumset->drumpads[0].instr_label
+- Label: "NEXT"
 - On callback:
 - Create Event objects
-- Set Event ID in object to INCREMENT_DRUM_INSTR
+- Set Event ID in object to NEXT_DRUM_INSTR
 - Set Drumpad Index to 0
 ### Previous Drumpad 0 Instrument Button
 - `lv_obj_t *drumpad0_prev`
-- Label: Drumset->drumpads[0].instr_label
+- Label: "PREV"
 - On callback:
 - Create Event objects
-- Set Event ID in object to DECREMENT_DRUM_INSTR
+- Set Event ID in object to PREV_DRUM_INSTR
 - Set Drumpad Index to 0
 ### Next Drumpad 1 Instrument Button
 - `lv_obj_t *drumpad1_next`
-- Label: Drumset->drumpads[1].instr_label
+- Label: "NEXT"
 - On callback:
 - Create Event objects
-- Set Event ID in object to INCREMENT_DRUM_INSTR
+- Set Event ID in object to NEXT_DRUM_INSTR
 - Set Drumpad Index to 1
 ### Previous Drumpad 1 Instrument Button
 - `lv_obj_t *drumpad1_prev`
-- Label: Drumset->drumpads[1].instr_label
+- Label: "PREV"
 - On callback:
 - Create Event objects
-- Set Event ID in object to DECREMENT_DRUM_INSTR
+- Set Event ID in object to PREV_DRUM_INSTR
 - Set Drumpad Index to 1
 ### Next Drumpad 2 Instrument Button
 - `lv_obj_t *drumpad2_next`
-- Label: Drumset->drumpads[2].instr_label
+- Label: "NEXT"
 - On callback:
 - Create Event objects
-- Set Event ID in object to INCREMENT_DRUM_INSTR
+- Set Event ID in object to NEXT_DRUM_INSTR
 - Set Drumpad Index to 2
 ### Previous Drumpad 2 Instrument Button
 - `lv_obj_t *drumpad2_prev`
-- Label: Drumset->drumpads[2].instr_label
+- Label: "PREV"
 - On callback:
 - Create Event objects
-- Set Event ID in object to DECREMENT_DRUM_INSTR
+- Set Event ID in object to PREV_DRUM_INSTR
 - Set Drumpad Index to 2
 ### Next Drumpad 3 Instrument Button
 - `lv_obj_t *drumpad3_next`
-- Label: Drumset->drumpads[3].instr_label
+- Label: "NEXT"
 - On callback:
 - Create Event objects
-- Set Event ID in object to INCREMENT_DRUM_INSTR
+- Set Event ID in object to NEXT_DRUM_INSTR
 - Set Drumpad Index to 3
 ### Previous Drumpad 3 Instrument Button
 - `lv_obj_t *drumpad3_prev`
-- Label: Drumset->drumpads[3].instr_label
+- Label: "PREV"
 - On callback:
 - Create Event objects
-- Set Event ID in object to DECREMENT_DRUM_INSTR
+- Set Event ID in object to PREV_DRUM_INSTR
 - Set Drumpad Index to 3
 ---
 ### Drumpad 0 Instrument Label
 - `lv_obj_t *drumpad0_instr`
-- Label: Drumset->drumpads[0].instr_label
+- Label: [drumpads[0].bank][drumpads[0].instrument]
 ### Drumpad 1 Instrument Label
 - `lv_obj_t *drumpad1_instr`
-- Label: Drumset->drumpads[1].instr_label
+- Label: [drumpads[1].bank][drumpads[1].instrument]
 ### Drumpad 2 Instrument Label
 - `lv_obj_t *drumpad2_instr`
-- Label: Drumset->drumpads[2].instr_label
+- Label: [drumpads[2].bank][drumpads[2].instrument]
 ### Drumpad 3 Instrument Label
 - `lv_obj_t *drumpad0_instr`
-- Label: Drumset->drumpads[3].instr_label
+- Label: [drumpads[3].bank][drumpads[3].instrument]
 
 ## Data Structures
 
-TODO: state objects (any item in a Send() command in the state chart)
-TODO: button arrays (drum and keyboayd)
-TODO: label arrays (drum and keyboatd)
-TODO: instrument string array
-
 ### States
+
+`STATE_STARTED`  
+`STATE_MENUS`  
+`STATE_DRUMPAD_MENU`  
+`STATE_INSTRUMENT_MENU`  
+`STATE_MIDI_HANDLER`  
+`STATE_GRAPHICS_HANDLER`  
+`STATE_GRAPHICS_TASK_HANDLER`  
 
 ### Events
 
-### Keyboard
+`MENU_NEXT`  
+`MENU_PREV`  
+`KEYSET_UPDATE`  
+`PLAY_DRUMPAD`  
+`NEXT_KEY_INSTR`  
+`NEXT_DRUM_INSTR`  
+`PREV_KEY_INSTR`  
+`PREV_KEY_INSTR`  
+`HIDE_DRUMPADS`  
+`UNHID_DRUMPADS`  
+`HIDE_INSTRUMENTS`  
+`UNHIDE_INSTRUMENTS`  
+`CHANGE_K_INSTR_LABEL`  
+`CHANGE_D_INSTR_LABEL`  
 
-### Keysets
-
-### Drumset
+### Keyset
+`struct device dev_iox`  
+`uint16_t key_state`  
+`uint8_t[16] notes`  
+`uint8_t channel`  
+`uint8_t bank`  
+`uint8_t instrument`  
+`uint8_t volume`  
+`uint8_t velocity`  
 
 ### Drumpad
+`uint8_t note`  
+`uint8_t channel`  
+`uint8_t bank`  
+`uint8_t instrument`  
+`uint8_t volume`  
+`uint8_t velocity`  
+
+### Event Object
+`uint32_t event_id`  
+`uint8_t object_index`  
+`uint8_t bank`  
+`uint8_t instrument`  
+
+### Instrument Graphics
+lv_obj_t next_instr_d_btns[4]
+lv_obj_t prev_instr_d_btns[4]
+lv_obj_t instr_d_labels[4]
+lv_obj_t next_instr_k_btns[4]
+lv_obj_t prev_instr_k_btns[4]
+lv_obj_t instr_k_labels[4]
+
+### Instrument Labels
+
+`uint8_t bank`
+`char* instr_strings[128]`
 
 ## Synchronization Objects
 
