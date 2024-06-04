@@ -212,10 +212,10 @@ NEXT_KEY_INSTR/   change_instrument(++keysets[obj-&gt;keyset_index].instrument,
                                    keysets[obj-&gt;keyset_index].bank)
                        
                   Send(CHANGE_K_INSTR_LABEL,
-                      InstrumentMenu, 
-                      obj-&gt;keyset_index,
-                      keysets[obj-&gt;keyset_index].bank
-                      keysets[obj-&gt;keyset_index].instrument)
+                       InstrumentMenu, 
+                       obj-&gt;keyset_index,
+                       keysets[obj-&gt;keyset_index].bank
+                       keysets[obj-&gt;keyset_index].instrument)
                             
 NEXT_DRUM_INSTR/  change_instrument(++drumpads[obj-&gt;drumpad_index].instrument,
                                    drumpads[obj-&gt;drumpad_index].channel,
@@ -279,14 +279,14 @@ valign=top
     <panel_attributes>InstrumentMenu
 --
 entry/ for label in key_labels:  lv_obj_clear_flag(label, HIDDEN)
-                      for label in drum_labels: lv_obj_clear_flag(label, HIDDEN)
-                      for btn in key_btns:      lv_obj_clear_flag(btn, HIDDEN)
-                      for btn in drum_btns:     lv_obj_clear_flag(btn, HIDDEN)
+       for label in drum_labels: lv_obj_clear_flag(label, HIDDEN)
+       for btn in key_btns:      lv_obj_clear_flag(btn, HIDDEN)
+       for btn in drum_btns:     lv_obj_clear_flag(btn, HIDDEN)
 
 exit/  for label in key_labels:  lv_obj_add_flag(label, HIDDEN)
-                      for label in drum_labels: lv_obj_add_flag(label, HIDDEN)
-                      for btn in key_btns:      lv_obj_add_flag(btn, HIDDEN)
-                      for btn in drum_btns:     lv_obj_add_flag(btn, HIDDEN)
+       for label in drum_labels: lv_obj_add_flag(label, HIDDEN)
+       for btn in key_btns:      lv_obj_add_flag(btn, HIDDEN)
+       for btn in drum_btns:     lv_obj_add_flag(btn, HIDDEN)
                          
 CHANGE_K_INSTR_LABEL/   bank = obj-&gt;bank
                         instrument = obj-&gt;instrument
@@ -370,7 +370,7 @@ style=wordwrap</panel_attributes>
       <h>117</h>
     </coordinates>
     <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;70.0</additional_attributes>
+    <additional_attributes>10.0;70.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
