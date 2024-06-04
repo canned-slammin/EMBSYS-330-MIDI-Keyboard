@@ -31,7 +31,7 @@ fontfamily=Monospaced //possible: SansSerif,Serif,Monospaced
       <x>26</x>
       <y>65</y>
       <w>949</w>
-      <h>1924</h>
+      <h>1703</h>
     </coordinates>
     <panel_attributes>Started
 --
@@ -61,6 +61,38 @@ fontfamily=Monospaced //possible: SansSerif,Serif,Monospaced
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 -.
 
 
@@ -114,8 +146,6 @@ fontfamily=Monospaced //possible: SansSerif,Serif,Monospaced
 
 
 
-
--.
 
 
 
@@ -143,88 +173,19 @@ valign=top
       <x>65</x>
       <y>104</y>
       <w>871</w>
-      <h>364</h>
+      <h>819</h>
     </coordinates>
     <panel_attributes>Menus
 --
 
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>65</x>
-      <y>494</y>
-      <w>871</w>
-      <h>754</h>
-    </coordinates>
-    <panel_attributes>MIDIHandler
---
-KEYSET_UPDATE/         take i2c1_semaphore
-                       read keysets[obj-&gt;keyset_index].io_expander
-                       give i2c1_semaphore
-                       compare io_expander bitfile to keyset bitfield
-                       update keys in keyset that changed
-                   
-PLAY_DRUMPAD/          play_drumpad(obj-&gt;drumpad_index)
+entry/ start timer(GRAPHICS_PERIOD)
 
-NEXT_KEY_INSTR/   change_instrument(++keysets[obj-&gt;keyset_index].instrument,
-                                   keysets[obj-&gt;keyset_index].channel,
-                                   keysets[obj-&gt;keyset_index].bank)
-                       
-                  Send(CHANGE_K_INSTR_LABEL,
-                      GraphicsHandler, 
-                      obj-&gt;keyset_index,
-                      keysets[obj-&gt;keyset_index].bank
-                      keysets[obj-&gt;keyset_index].instrument)
-                            
-NEXT_DRUM_INSTR/  change_instrument(++drumpads[obj-&gt;drumpad_index].instrument,
-                                   drumpads[obj-&gt;drumpad_index].channel,
-                                   drumpads[obj-&gt;drumpad_index].bank)
-                       
-                 Send(CHANGE_D_INSTR_LABEL,
-                      GraphicsHandler, 
-                      obj-&gt;drumpad_index,
-                      drumpads[obj-&gt;drumpad_index].bank,
-                      drumpads[obj-&gt;drumpad_index].instrument)
+WAIT_TIMER / stop timer
+             take i2c1_semaphore
+             lv_task_handler()
+             give i2c1_semaphore
+             start timer(GRAPHICS_PERIOD)
 
-PREV_KEY_INSTR/  change_instrument(--Keyboard-&gt;keysets[obj-&gt;keyset_index].instrument,
-                                   Keyboard-&gt;keysets[obj-&gt;keyset_index].channel,
-                                   Keyboard-&gt;keysets[obj-&gt;keyset_index].bank)
-                       
-                 Send(CHANGE_K_INSTR_LABEL,
-                      GraphicsHandler, 
-                      obj-&gt;keyset_index,
-                      keysets[obj-&gt;keyset_index].bank
-                      keysets[obj-&gt;keyset_index].instrument)
-                            
-PREV_DRUM_INSTR/ change_instrument(--drumpads[obj-&gt;drumpad_index].instrument,
-                                   drumpads[obj-&gt;drumpad_index].channel,
-                                   drumpads[obj-&gt;drumpad_index].bank)
-                      
-                 Send(CHANGE_D_INSTR_LABEL,
-                 GraphicsHandler, 
-                 obj-&gt;drumpad_index,
-                 drumpads[obj-&gt;drumpad_index].bank,
-                 drumpads[obj-&gt;drumpad_index].instrument)
-                            
-                            
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>65</x>
-      <y>1287</y>
-      <w>871</w>
-      <h>663</h>
-    </coordinates>
-    <panel_attributes>GraphicsHandler
---
 HIDE_DRUMPADS/        for drumpad in drumpads: lv_obj_add_flag(drumpad, HIDDEN)
 
 UNHIDE_DRUMPADS/      for drumpad in drumpads: lv_obj_clear_flag(drumpad, HIDDEN)
@@ -257,15 +218,62 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>286</x>
-      <y>221</y>
-      <w>429</w>
-      <h>104</h>
+      <x>65</x>
+      <y>975</y>
+      <w>871</w>
+      <h>754</h>
     </coordinates>
-    <panel_attributes>DrumpadMenu
+    <panel_attributes>MIDIHandler
 --
-entry/ Send(UNHIDE_DRUMPADS, GraphicsHandler)
-exit/  Send(HIDE_DRUMPADS, GraphicsHandler)
+KEYSET_UPDATE/         take i2c1_semaphore
+                       read keysets[obj-&gt;keyset_index].io_expander
+                       give i2c1_semaphore
+                       compare io_expander bitfile to keyset bitfield
+                       update keys in keyset that changed
+                   
+PLAY_DRUMPAD/          play_drumpad(obj-&gt;drumpad_index)
+
+NEXT_KEY_INSTR/   change_instrument(++keysets[obj-&gt;keyset_index].instrument,
+                                   keysets[obj-&gt;keyset_index].channel,
+                                   keysets[obj-&gt;keyset_index].bank)
+                       
+                  Send(CHANGE_K_INSTR_LABEL,
+                      Menus, 
+                      obj-&gt;keyset_index,
+                      keysets[obj-&gt;keyset_index].bank
+                      keysets[obj-&gt;keyset_index].instrument)
+                            
+NEXT_DRUM_INSTR/  change_instrument(++drumpads[obj-&gt;drumpad_index].instrument,
+                                   drumpads[obj-&gt;drumpad_index].channel,
+                                   drumpads[obj-&gt;drumpad_index].bank)
+                       
+                 Send(CHANGE_D_INSTR_LABEL,
+                      Menus, 
+                      obj-&gt;drumpad_index,
+                      drumpads[obj-&gt;drumpad_index].bank,
+                      drumpads[obj-&gt;drumpad_index].instrument)
+
+PREV_KEY_INSTR/  change_instrument(--Keyboard-&gt;keysets[obj-&gt;keyset_index].instrument,
+                                   Keyboard-&gt;keysets[obj-&gt;keyset_index].channel,
+                                   Keyboard-&gt;keysets[obj-&gt;keyset_index].bank)
+                       
+                 Send(CHANGE_K_INSTR_LABEL,
+                      Menus, 
+                      obj-&gt;keyset_index,
+                      keysets[obj-&gt;keyset_index].bank
+                      keysets[obj-&gt;keyset_index].instrument)
+                            
+PREV_DRUM_INSTR/ change_instrument(--drumpads[obj-&gt;drumpad_index].instrument,
+                                   drumpads[obj-&gt;drumpad_index].channel,
+                                   drumpads[obj-&gt;drumpad_index].bank)
+                      
+                 Send(CHANGE_D_INSTR_LABEL,
+                      Menus, 
+                      obj-&gt;drumpad_index,
+                      drumpads[obj-&gt;drumpad_index].bank,
+                      drumpads[obj-&gt;drumpad_index].instrument)
+                            
+                            
 valign=top
 </panel_attributes>
     <additional_attributes/>
@@ -273,15 +281,31 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>286</x>
-      <y>338</y>
+      <x>273</x>
+      <y>689</y>
+      <w>429</w>
+      <h>104</h>
+    </coordinates>
+    <panel_attributes>DrumpadMenu
+--
+entry/ Send(UNHIDE_DRUMPADS, Menus)
+exit/  Send(HIDE_DRUMPADS, Menus)
+valign=top
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>273</x>
+      <y>806</y>
       <w>429</w>
       <h>91</h>
     </coordinates>
     <panel_attributes>InstrumentMenu
 --
-entry/ Send(UNHIDE_INSTRUMENTS, GraphicsHandler)
-exit/  Send(HIDE_INSTRUMENTS, GraphicsHandler)
+entry/ Send(UNHIDE_INSTRUMENTS, Menus)
+exit/  Send(HIDE_INSTRUMENTS, Menus)
 
 valign=top
 </panel_attributes>
@@ -312,8 +336,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>702</x>
-      <y>260</y>
+      <x>689</x>
+      <y>728</y>
       <w>104</w>
       <h>156</h>
     </coordinates>
@@ -323,8 +347,8 @@ valign=top
   <element>
     <id>Text</id>
     <coordinates>
-      <x>780</x>
-      <y>312</y>
+      <x>767</x>
+      <y>780</y>
       <w>156</w>
       <h>39</h>
     </coordinates>
@@ -336,8 +360,8 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>195</x>
-      <y>260</y>
+      <x>182</x>
+      <y>728</y>
       <w>117</w>
       <h>156</h>
     </coordinates>
@@ -347,8 +371,8 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Text</id>
     <coordinates>
-      <x>104</x>
-      <y>312</y>
+      <x>91</x>
+      <y>780</y>
       <w>156</w>
       <h>39</h>
     </coordinates>
@@ -358,32 +382,10 @@ style=wordwrap</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>104</x>
-      <y>1781</y>
-      <w>793</w>
-      <h>143</h>
-    </coordinates>
-    <panel_attributes>GraphicsTaskHandler
---
-entry/ start timer(GRAPHICS_PERIOD)
-
-WAIT_TIMER / stop timer
-             take i2c1_semaphore
-             lv_task_handler()
-             give i2c1_semaphore
-             start timer(GRAPHICS_PERIOD)
-
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
     <id>Relation</id>
     <coordinates>
       <x>416</x>
-      <y>1716</y>
+      <y>624</y>
       <w>104</w>
       <h>91</h>
     </coordinates>
@@ -394,29 +396,7 @@ valign=top
     <id>UMLSpecialState</id>
     <coordinates>
       <x>403</x>
-      <y>1716</y>
-      <w>26</w>
-      <h>26</h>
-    </coordinates>
-    <panel_attributes>type=initial</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>429</x>
-      <y>156</y>
-      <w>104</w>
-      <h>91</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;60.0;10.0;60.0;50.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLSpecialState</id>
-    <coordinates>
-      <x>416</x>
-      <y>156</y>
+      <y>624</y>
       <w>26</w>
       <h>26</h>
     </coordinates>
