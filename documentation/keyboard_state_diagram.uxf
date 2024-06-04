@@ -185,28 +185,6 @@ WAIT_TIMER / stop timer
              lv_task_handler()
              give i2c1_semaphore
              start timer(GRAPHICS_PERIOD)
-             
-HIDE_INSTRUMENTS/     for label in key_labels:  lv_obj_add_flag(label, HIDDEN)
-                      for label in drum_labels: lv_obj_add_flag(label, HIDDEN)
-                      for btn in key_btns:      lv_obj_add_flag(btn, HIDDEN)
-                      for btn in drum_btns:     lv_obj_add_flag(btn, HIDDEN)
-                      
-UNHIDE_INSTRUMENTS/   for label in key_labels:  lv_obj_clear_flag(label, HIDDEN)
-                      for label in drum_labels: lv_obj_clear_flag(label, HIDDEN)
-                      for btn in key_btns:      lv_obj_clear_flag(btn, HIDDEN)
-                      for btn in drum_btns:     lv_obj_clear_flag(btn, HIDDEN)
-
-CHANGE_K_INSTR_LABEL/   bank = obj-&gt;bank
-                        instrument = obj-&gt;instrument
-                        label_text = instr_labels[bank][instrument]
-                        lv_label_set_text(key_labels[obj-&gt;keyset_index].obj, label_text)
-
-CHANGE_D_INSTR_LABEL/   bank = obj-&gt;bank
-                        instrument = obj-&gt;instrument
-                        label_text = find_instr_label(bank, instrument)
-                        lv_label_set_text(drum_labels[obj-&gt;drumpad_index].obj, label_text) 
-
-
 valign=top
 </panel_attributes>
     <additional_attributes/>
@@ -234,7 +212,7 @@ NEXT_KEY_INSTR/   change_instrument(++keysets[obj-&gt;keyset_index].instrument,
                                    keysets[obj-&gt;keyset_index].bank)
                        
                   Send(CHANGE_K_INSTR_LABEL,
-                      Menus, 
+                      InstrumentMenu, 
                       obj-&gt;keyset_index,
                       keysets[obj-&gt;keyset_index].bank
                       keysets[obj-&gt;keyset_index].instrument)
@@ -244,7 +222,7 @@ NEXT_DRUM_INSTR/  change_instrument(++drumpads[obj-&gt;drumpad_index].instrument
                                    drumpads[obj-&gt;drumpad_index].bank)
                        
                  Send(CHANGE_D_INSTR_LABEL,
-                      Menus, 
+                      InstrumentMenu, 
                       obj-&gt;drumpad_index,
                       drumpads[obj-&gt;drumpad_index].bank,
                       drumpads[obj-&gt;drumpad_index].instrument)
@@ -254,7 +232,7 @@ PREV_KEY_INSTR/  change_instrument(--Keyboard-&gt;keysets[obj-&gt;keyset_index].
                                    Keyboard-&gt;keysets[obj-&gt;keyset_index].bank)
                        
                  Send(CHANGE_K_INSTR_LABEL,
-                      Menus, 
+                      InstrumentMenu, 
                       obj-&gt;keyset_index,
                       keysets[obj-&gt;keyset_index].bank
                       keysets[obj-&gt;keyset_index].instrument)
@@ -264,7 +242,7 @@ PREV_DRUM_INSTR/ change_instrument(--drumpads[obj-&gt;drumpad_index].instrument,
                                    drumpads[obj-&gt;drumpad_index].bank)
                       
                  Send(CHANGE_D_INSTR_LABEL,
-                      Menus, 
+                      InstrumentMenu, 
                       obj-&gt;drumpad_index,
                       drumpads[obj-&gt;drumpad_index].bank,
                       drumpads[obj-&gt;drumpad_index].instrument)
@@ -277,9 +255,9 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>273</x>
-      <y>520</y>
-      <w>429</w>
+      <x>78</x>
+      <y>325</y>
+      <w>845</w>
       <h>104</h>
     </coordinates>
     <panel_attributes>DrumpadMenu
@@ -293,10 +271,10 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>273</x>
-      <y>650</y>
-      <w>429</w>
-      <h>247</h>
+      <x>78</x>
+      <y>507</y>
+      <w>845</w>
+      <h>390</h>
     </coordinates>
     <panel_attributes>InstrumentMenu
 --
@@ -309,7 +287,19 @@ exit/  for label in key_labels:  lv_obj_add_flag(label, HIDDEN)
                       for label in drum_labels: lv_obj_add_flag(label, HIDDEN)
                       for btn in key_btns:      lv_obj_add_flag(btn, HIDDEN)
                       for btn in drum_btns:     lv_obj_add_flag(btn, HIDDEN)
-                      
+                         
+CHANGE_K_INSTR_LABEL/   bank = obj-&gt;bank
+                        instrument = obj-&gt;instrument
+                        label_text = instr_labels[bank][instrument]
+                        lv_label_set_text(key_labels[obj-&gt;keyset_index].obj, label_text)
+
+CHANGE_D_INSTR_LABEL/   bank = obj-&gt;bank
+                        instrument = obj-&gt;instrument
+                        label_text = find_instr_label(bank, instrument)
+                        lv_label_set_text(drum_labels[obj-&gt;drumpad_index].obj, label_text) 
+
+
+                     
 valign=top
 </panel_attributes>
     <additional_attributes/>
@@ -337,45 +327,10 @@ valign=top
     <additional_attributes>10.0;10.0;60.0;10.0;60.0;50.0</additional_attributes>
   </element>
   <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>689</x>
-      <y>559</y>
-      <w>104</w>
-      <h>325</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;60.0;10.0;60.0;230.0;10.0;230.0</additional_attributes>
-  </element>
-  <element>
     <id>Text</id>
     <coordinates>
-      <x>767</x>
-      <y>676</y>
-      <w>104</w>
-      <h>39</h>
-    </coordinates>
-    <panel_attributes>MENU_NEXT
-MENU_PREV
-style=wordwrap</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>182</x>
-      <y>559</y>
-      <w>117</w>
-      <h>325</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>70.0;230.0;10.0;230.0;10.0;10.0;70.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Text</id>
-    <coordinates>
-      <x>104</x>
-      <y>689</y>
+      <x>247</x>
+      <y>442</y>
       <w>104</w>
       <h>39</h>
     </coordinates>
@@ -388,7 +343,7 @@ style=wordwrap</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>416</x>
-      <y>455</y>
+      <y>260</y>
       <w>104</w>
       <h>91</h>
     </coordinates>
@@ -399,11 +354,46 @@ style=wordwrap</panel_attributes>
     <id>UMLSpecialState</id>
     <coordinates>
       <x>403</x>
-      <y>455</y>
+      <y>260</y>
       <w>26</w>
       <h>26</h>
     </coordinates>
     <panel_attributes>type=initial</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>234</x>
+      <y>416</y>
+      <w>39</w>
+      <h>117</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;70.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>728</x>
+      <y>416</y>
+      <w>39</w>
+      <h>117</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;70.0</additional_attributes>
+  </element>
+  <element>
+    <id>Text</id>
+    <coordinates>
+      <x>741</x>
+      <y>442</y>
+      <w>104</w>
+      <h>39</h>
+    </coordinates>
+    <panel_attributes>MENU_NEXT
+MENU_PREV
+style=wordwrap</panel_attributes>
     <additional_attributes/>
   </element>
 </diagram>
