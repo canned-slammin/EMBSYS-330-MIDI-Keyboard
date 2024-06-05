@@ -8,6 +8,7 @@ find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(embsys330_final_project_app)
 
 target_sources(app PRIVATE src/counter.c)
+target_sources(app PRIVATE src/uart4.c)
 target_sources(app PRIVATE src/main.c)
 
 # Add custom linker section to relocate framebuffers to SRAM2

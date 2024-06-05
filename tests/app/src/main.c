@@ -6,6 +6,7 @@
 
 #include <zephyr/ztest.h>
 #include <counter.h>
+#include <uart4.h>
 
 
 ZTEST_SUITE(embsys330_fp_tests, NULL, NULL, NULL, NULL, NULL);
@@ -40,4 +41,9 @@ ZTEST(embsys330_fp_tests, test_counter)
 	counter_reset();
 	zassert_equal(0, counter_value());
 	/* test */
+}
+
+ZTEST(embsys330_fp_tests, test_uart4)
+{
+	zassert_not_null(uart4_init_dev());
 }

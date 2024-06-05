@@ -7,4 +7,4 @@ project(embsys330_final_project_tests)
 target_include_directories(app PRIVATE ../../app/src)
 target_sources(app PRIVATE src/main.c)
 target_sources(app PRIVATE ../../app/src/counter.c)
-
+target_sources(app PRIVATE ../../app/src/uart4.c)

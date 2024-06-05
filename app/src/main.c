@@ -16,6 +16,7 @@
 #include <lvgl_input_device.h>
 
 #include "counter.h"
+#include "uart4.h"
 
 #define LOG_LEVEL CONFIG_LOG_MAX_LEVEL
 #include <zephyr/logging/log.h>
