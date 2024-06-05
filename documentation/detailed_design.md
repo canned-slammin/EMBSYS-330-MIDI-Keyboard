@@ -388,8 +388,7 @@ int8_t uart_send_message(const struct device uart_dev, uint8_t[] msg_buf)
 
 ### Instrument Labels
 
-`uint8_t bank`
-`char* instr_strings[128]`
+`char* instr_labels[2][128]`
 
 ## Synchronization Objects
 
