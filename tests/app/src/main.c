@@ -46,10 +46,19 @@ ZTEST(embsys330_fp_tests, test_counter)
 ZTEST(embsys330_fp_tests, test_uart4)
 {
 	uint32_t baud = 31250;
+	uint8_t send_byte = 0xDB;
+	uint8_t recv_byte = 0x00;
 	
 	const struct device *const dev_uart4 = uart4_init_dev();
 	zassert_not_null(dev_uart4);
 
-	zassert_equal(0, uart4_configure_dev(dev_uart4, baud), "Failed to configure UART4");
+	zassert_equal(-1, uart4_configure_dev(NULL, baud), "Configure function failed to detect NULL device"); 
+	zassert_equal(0,  uart4_configure_dev(dev_uart4, baud), "Failed to configure UART4");
+
+	zassert_equal(-1, uart4_send_byte(NULL, send_byte), "Send Byte function failed to detect NULL device"); 
+	zassert_equal(0,  uart4_send_byte(dev_uart4, send_byte), "Failed to send byte");
+
+	zassert_equal(-1, uart4_recv_byte(NULL, &recv_byte), "Receive Byte function failed to detect NULL device");
+	zassert_equal(0, uart4_recv_byte(dev_uart4, &recv_byte), "Failed to receive byte");
 
 }
