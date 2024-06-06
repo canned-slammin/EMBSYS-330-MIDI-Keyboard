@@ -45,5 +45,6 @@ ZTEST(embsys330_fp_tests, test_counter)
 
 ZTEST(embsys330_fp_tests, test_uart4)
 {
-	zassert_not_null(uart4_init_dev());
+	const struct device *const dev_uart4 = uart4_init_dev();
+	zassert_not_null(dev_uart4);
 }
