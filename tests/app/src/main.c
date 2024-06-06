@@ -45,6 +45,11 @@ ZTEST(embsys330_fp_tests, test_counter)
 
 ZTEST(embsys330_fp_tests, test_uart4)
 {
+	uint32_t baud = 31250;
+	
 	const struct device *const dev_uart4 = uart4_init_dev();
 	zassert_not_null(dev_uart4);
+
+	zassert_equal(0, uart4_configure_dev(dev_uart4, baud), "Failed to configure UART4");
+
 }

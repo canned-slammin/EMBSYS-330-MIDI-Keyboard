@@ -74,6 +74,7 @@ int main(void)
 	int ret = 0;
 	char send_buf[64];
 	const struct device *const dev_uart4 = DEVICE_DT_GET(DT_NODELABEL(uart4));
+	ret = uart4_configure_dev(dev_uart4, (int)31250);
 	struct uart_config uart4_cfg = {
 		.baudrate = 31250,
 		.parity = UART_CFG_PARITY_NONE,
