@@ -1,43 +1,39 @@
 /*
-  Multiple Serial test
-
-  Receives from the main serial port, sends to the others.
-  Receives from serial port 1, sends to the main serial (Serial 0).
-
-  This example works only with boards with more than one serial like Arduino Mega, Due, Zero etc.
-
-  The circuit:
-  - any serial device attached to Serial port 1
-  - Serial Monitor open on Serial port 0
-
-  created 30 Dec 2008
-  modified 20 May 2012
+  Shamelessly ripped off of code
   by Tom Igoe & Jed Roach
+  and
   modified 27 Nov 2015
   by Arturo Guadalupi
 
-  This example code is in the public domain.
+  The example code I stole from is in the public domain.
 
   https://www.arduino.cc/en/Tutorial/BuiltInExamples/MultiSerialMega
 */
 
+#define TEST_CHAR ('S')
 
 void setup() {
   // initialize both serial ports:
-  Serial.begin(9600);
-  Serial1.begin(9600);
+  Serial.begin(115200);
+  Serial1.begin(31250);
 }
 
 void loop() {
+
+  Serial.flush();
+  Serial1.flush();
+
+  char in_byte = 0;
+  char out_byte = 0;
+
   // read from port 1, send to port 0:
+  // if it's the test byte, send it on back
   if (Serial1.available()) {
-    int inByte = Serial1.read();
-    Serial.write(inByte);
+    in_byte = Serial1.read();
+    Serial.write(in_byte);
+    if (in_byte == TEST_CHAR) {
+      Serial1.write(in_byte);
+    }
   }
 
-  // read from port 0, send to port 1:
-  if (Serial.available()) {
-    int inByte = Serial.read();
-    Serial1.write(inByte);
-  }
 }
