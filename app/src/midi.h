@@ -12,7 +12,6 @@
 #include "uart4.h"
 
 // static midi_send_byte
-int8_t midi_send_byte(uint8_t byte);
 // static toggle gpio
 // static midi_send_command
 // static midi_set_bank

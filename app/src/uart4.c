@@ -1,6 +1,17 @@
 #include "uart4.h"
 
+/*static construction of uart port to allow for easier wrapping in higher level drivers*/
 static const struct device *uart4_dev = DEVICE_DT_GET(DT_NODELABEL(uart4));
+
+/*
+set up port with specified baudrate
+no support for parity, flow control, stop bits other than 1 and data bits other than 8
+inputs: baudrate (unsigned 32 bit integer)
+outputs: 
+0 for no errors
+-1 for NULL UART device object
+-2 for UART port not ready
+*/
 
 int8_t uart4_configure_dev(uint32_t baudrate) {
     
@@ -26,6 +37,14 @@ int8_t uart4_configure_dev(uint32_t baudrate) {
 
 }
 
+/*
+receive a single byte
+input: byte (pointer to unsigned 8 bit integer)
+outputs:
+0 for no errors
+-1 for NULL UART device object
+all other errors follow uart_poll_in zephyr specification
+*/
 int8_t uart4_recv_byte(uint8_t *byte) {
     if (uart4_dev == NULL)
 	{
@@ -36,6 +55,13 @@ int8_t uart4_recv_byte(uint8_t *byte) {
 	
 }
 
+/*
+send a single byte
+input: byte (unsigned 8 bit integer)
+outputs:
+0 for no errors
+-1 for NULL UART device object
+*/
 int8_t uart4_send_byte(uint8_t byte) {
     if (uart4_dev == NULL)
 	{
