@@ -55,15 +55,15 @@ ZTEST(embsys330_fp_tests, test_uart4)
 	uint8_t send_byte = 0x53;
 	uint8_t recv_byte = 0x00;
 
-	/*test positive and negative cases of configure*/
+	/*test positive case of configure*/
 	zassert_equal(0,  uart4_configure_dev(baud), "Failed to configure UART4");
 
-	/*test positive and negative cases of send byte*/
+	/*test positive case of send byte*/
 	zassert_equal(0,  uart4_send_byte(send_byte), "Failed to send byte");
 
 	k_sleep(K_MSEC(100)); /*pause for message to transmit*/
 
-	/*Test positive and negative cases of receive byte*/
+	/*Test positive case of receive byte*/
 	zassert_equal(0, uart4_recv_byte(&recv_byte), "Failed to receive byte");
 
 	/*Check that sent byte was received*/
@@ -89,7 +89,7 @@ ZTEST(embsys330_fp_tests, test_uart4)
 #ifdef CONFIG_ARD
 ZTEST(embsys330_fp_tests, test_midi)
 {
-	ztest_test_skip();
+	zassert_equal(0, midi_init(), "Failed to initialize MIDI system");
 }
 #else
 ZTEST(embsys330_fp_tests, test_midi)

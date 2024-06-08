@@ -3,19 +3,22 @@
 #ifndef MIDI_H_
 #define MIDI_H_
 
+#include <zephyr/kernel.h>
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>
 #include <zephyr/drivers/uart.h>
+#include <zephyr/drivers/gpio.h>
 #include <stdint.h>
 #include <stdbool.h>
 
 #include "uart4.h"
 
+#define VS1053_RST_PIN ((gpio_pin_t) 15u)
+
 // static midi_send_byte
-// static toggle gpio
 // static midi_send_command
 // static midi_set_bank
-// init MIDI
+int8_t midi_init(void);
 // midi_set_bank_melody
 // midi_set_bank_drums1
 // midi_set_bank_drums2
