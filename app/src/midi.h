@@ -14,11 +14,12 @@
 #include "uart4.h"
 
 #define VS1053_RST_PIN ((gpio_pin_t) 15u)
+#define MIDI_BAUDRATE  (31250u)
 
-// static midi_send_byte
 // static midi_send_command
 // static midi_set_bank
 int8_t midi_init(void);
+int8_t midi_send_byte(uint8_t byte); // TODO this should be static
 // midi_set_bank_melody
 // midi_set_bank_drums1
 // midi_set_bank_drums2

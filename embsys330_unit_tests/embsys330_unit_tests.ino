@@ -9,14 +9,11 @@
 
   https://www.arduino.cc/en/Tutorial/BuiltInExamples/MultiSerialMega
 */
+#include <stdint.h>
 
-#define UART4_TEST_CHAR ('S')
+#define BUF_SIZE        ((size_t) 10)
 
-#define ALL_IO_ON       ('T')
-#define ALL_IO_OFF      ('U')
-#define IO_BEEF         ('V')
-
-
+#define UART4_TEST_BYTE ((uint8_t)  0xEF)
 
 void setup() {
   // initialize both serial ports:
@@ -26,21 +23,38 @@ void setup() {
 
 void loop() {
 
-  Serial.flush();
-  Serial1.flush();
+  bool uart4_pass = false;
 
-  char in_byte = 0;
-  char out_byte = 0;
-  
   if (Serial1.available()) {
+    
+    uint8_t in_buf[BUF_SIZE]  = {0};
+    uint8_t out_buf[BUF_SIZE] = {0};
+    int bytes_read = 0;
 
-    // read from port 1, send to port 0:
-    in_byte = Serial1.read();
-    Serial.write(in_byte);
+    // read chunk of bytes and print out how many
+    bytes_read = Serial1.readBytes(in_buf, BUF_SIZE);
+    Serial.print("Number of bytes read:");
+    Serial.println(bytes_read);
+    
+    // Show me the bytes you read
+    // if you found a special byte, flag it
+    for (int index = 0; index < bytes_read; index++) {
 
-    // if it's the uart4 test character, send it on back
-    if (in_byte == UART4_TEST_CHAR) {
-      Serial1.write(in_byte);
+      uint8_t byte = (uint8_t) in_buf[index];
+
+      if (byte == UART4_TEST_BYTE) {
+        uart4_pass = true;
+      }
+
+      Serial.println(byte, HEX);
+    }
+
+    // if the UART4 character was found, send the same character back to confirm test passed
+    if (uart4_pass) {
+      Serial.println("Sending UART4 byte back");
+      int bytes_written = Serial1.write(UART4_TEST_BYTE);
+      Serial.print("Bytes written:");
+      Serial.println(bytes_written);
     }
 
     // if it's a MIDI test character, guess what? send it back
@@ -53,5 +67,7 @@ void loop() {
 
 
   }
+
+  delay(10);
 
 }

@@ -4,6 +4,9 @@
 const struct device *const dev_gpioa = DEVICE_DT_GET(DT_NODELABEL(gpioa));
 int8_t midi_init(void) {
 
+    /*Initialize UART port*/
+    uart4_configure_dev(MIDI_BAUDRATE);
+
     /*set up XRESET pin*/
     if (dev_gpioa == NULL) {
         return -1;
@@ -36,3 +39,8 @@ int8_t midi_init(void) {
 }
 
 /*Wrapper for platform-specific UART implementation*/
+int8_t midi_send_byte(uint8_t byte) {
+
+    return uart4_send_byte(byte);
+
+}

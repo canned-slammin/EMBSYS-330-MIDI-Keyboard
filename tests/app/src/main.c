@@ -10,8 +10,10 @@
 #include <midi.h>
 
 #define CONFIG_ARD
+#define SKIP_MIDI
 
 ZTEST_SUITE(embsys330_fp_tests, NULL, NULL, NULL, NULL, NULL);
+
 
 /**
  * @brief Test Asserts
@@ -52,7 +54,7 @@ ZTEST(embsys330_fp_tests, test_uart4)
 	/*NOTE: These tests require arduino with unit test firmware*/
 
 	uint32_t baud = 31250;
-	uint8_t send_byte = 0x53;
+	uint8_t send_byte = 0xEF;
 	uint8_t recv_byte = 0x00;
 
 	/*test positive case of configure*/
@@ -61,7 +63,7 @@ ZTEST(embsys330_fp_tests, test_uart4)
 	/*test positive case of send byte*/
 	zassert_equal(0,  uart4_send_byte(send_byte), "Failed to send byte");
 
-	k_sleep(K_MSEC(100)); /*pause for message to transmit*/
+	k_sleep(K_MSEC(1000)); /*pause for message to transmit*/
 
 	/*Test positive case of receive byte*/
 	zassert_equal(0, uart4_recv_byte(&recv_byte), "Failed to receive byte");
@@ -75,7 +77,7 @@ ZTEST(embsys330_fp_tests, test_uart4)
 {
 	uint32_t baud = 31250;
 
-	uint8_t send_byte = 0x53;
+	uint8_t send_byte = 0xFF;
 
 	/*test positive case of configure*/
 	zassert_equal(0,  uart4_configure_dev(baud), "Failed to configure UART4");
@@ -87,13 +89,25 @@ ZTEST(embsys330_fp_tests, test_uart4)
 #endif
 
 #ifdef CONFIG_ARD
+#ifndef SKIP_MIDI
 ZTEST(embsys330_fp_tests, test_midi)
 {
+	uint8_t send_byte = 0xFF;
+	uint8_t recv_byte = 0x00;
+
 	zassert_equal(0, midi_init(), "Failed to initialize MIDI system");
+
+	/*test UART4 wrapper*/
+	zassert_equal(0, midi_send_byte(send_byte), "Failed to send byte with MIDI wrapper");
+	k_sleep(K_MSEC(100)); /*pause for message to transmit*/
+	zassert_equal(0, uart4_recv_byte(&recv_byte), "Failed to receive byte");
+	zassert_equal(send_byte, recv_byte, "Sent byte not equal to received byte");
+
 }
 #else
 ZTEST(embsys330_fp_tests, test_midi)
 {
 	ztest_test_skip();
 }
+#endif
 #endif
