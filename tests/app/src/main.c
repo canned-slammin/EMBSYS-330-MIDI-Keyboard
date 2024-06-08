@@ -5,6 +5,7 @@
  */
 
 #include <zephyr/ztest.h>
+#include <zephyr/kernel.h>
 #include <counter.h>
 #include <uart4.h>
 #include <midi.h>
@@ -12,8 +13,8 @@
 #define CONFIG_ARD
 #define SKIP_MIDI
 
-ZTEST_SUITE(embsys330_fp_tests, NULL, NULL, NULL, NULL, NULL);
 
+ZTEST_SUITE(embsys330_fp_tests, NULL, NULL, NULL, NULL, NULL);
 
 /**
  * @brief Test Asserts
@@ -54,8 +55,10 @@ ZTEST(embsys330_fp_tests, test_uart4)
 	/*NOTE: These tests require arduino with unit test firmware*/
 
 	uint32_t baud = 31250;
+	uint32_t timeout_ms = 10000;
 	uint8_t send_byte = 0xEF;
 	uint8_t recv_byte = 0x00;
+	int8_t ret = 0;
 
 	/*test positive case of configure*/
 	zassert_equal(0,  uart4_configure_dev(baud), "Failed to configure UART4");
@@ -63,10 +66,19 @@ ZTEST(embsys330_fp_tests, test_uart4)
 	/*test positive case of send byte*/
 	zassert_equal(0,  uart4_send_byte(send_byte), "Failed to send byte");
 
-	k_sleep(K_MSEC(1000)); /*pause for message to transmit*/
+	/*wait for response*/
+	for (int delay = 0; delay < timeout_ms; delay++) {
+		ret = uart4_recv_byte(&recv_byte);
+		if (ret != 0) {
+			k_sleep(K_MSEC(1));
+		}
+		else {
+			break;
+		}
+	}
 
 	/*Test positive case of receive byte*/
-	zassert_equal(0, uart4_recv_byte(&recv_byte), "Failed to receive byte");
+	zassert_equal(0, ret, "Failed to receive byte: %d", ret);
 
 	/*Check that sent byte was received*/
 	zassert_equal(send_byte, recv_byte, "Sent byte not equal to received byte");

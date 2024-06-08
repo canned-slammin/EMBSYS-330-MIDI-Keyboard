@@ -14,6 +14,8 @@
 #define BUF_SIZE        ((size_t) 10)
 
 #define UART4_TEST_BYTE ((uint8_t)  0xEF)
+#define GPIO_TX_FLAG    (15)
+#define GPIO_RX_FLAG    (14)
 
 void setup() {
   // initialize both serial ports:
@@ -24,11 +26,12 @@ void setup() {
 void loop() {
 
   bool uart4_pass = false;
+  uint8_t out_byte = 0;
 
+  // handle serial input
   if (Serial1.available()) {
     
     uint8_t in_buf[BUF_SIZE]  = {0};
-    uint8_t out_buf[BUF_SIZE] = {0};
     int bytes_read = 0;
 
     // read chunk of bytes and print out how many
@@ -43,29 +46,24 @@ void loop() {
       uint8_t byte = (uint8_t) in_buf[index];
 
       if (byte == UART4_TEST_BYTE) {
+        out_byte = byte;
         uart4_pass = true;
+        // turn on GPIO
       }
 
       Serial.println(byte, HEX);
     }
 
-    // if the UART4 character was found, send the same character back to confirm test passed
-    if (uart4_pass) {
-      Serial.println("Sending UART4 byte back");
-      int bytes_written = Serial1.write(UART4_TEST_BYTE);
-      Serial.print("Bytes written:");
-      Serial.println(bytes_written);
-    }
+  }
 
-    // if it's a MIDI test character, guess what? send it back
+  // handle returning bytes
 
-    // if it's a request to turn off all the IO, turn off all the IO
-
-    // if it's a request to turn on all the IO, turn on all the IO
-
-    // if it's a request to write 0xBEEF with the IO, write 0xBEEF with the IO
-
-
+  // if the UART4 character was found, send the same character back to confirm test passed
+  if (uart4_pass) {
+    Serial.println("Sending UART4 byte back");
+    int bytes_written = Serial1.write(out_byte);
+    Serial.print("Bytes written:");
+    Serial.println(bytes_written);
   }
 
   delay(10);

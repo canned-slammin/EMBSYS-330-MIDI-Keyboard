@@ -48,7 +48,7 @@ all other errors follow uart_poll_in zephyr specification
 int8_t uart4_recv_byte(uint8_t *byte) {
     if (uart4_dev == NULL)
 	{
-		return -1;
+		return -69;
 	}
 
 	return uart_poll_in(uart4_dev, byte);
@@ -65,7 +65,7 @@ outputs:
 int8_t uart4_send_byte(uint8_t byte) {
     if (uart4_dev == NULL)
 	{
-		return -1;
+		return -69;
 	}
 
 	uart_poll_out(uart4_dev, byte);
