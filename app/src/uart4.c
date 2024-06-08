@@ -38,10 +38,6 @@ int8_t uart4_recv_byte(const struct device *const uart, uint8_t *byte) {
 	
 }
 
-int8_t uart4_recv_buf(const struct device *const uart, char *str) {
-    return -1;
-}
-
 int8_t uart4_send_byte(const struct device *const uart, uint8_t byte) {
     if (uart == NULL)
 	{
@@ -52,8 +48,3 @@ int8_t uart4_send_byte(const struct device *const uart, uint8_t byte) {
 
 	return 0;
 }
-
-int8_t uart4_send_buf(const struct device *const uart, char *str) {
-    return -1;
-}
-
