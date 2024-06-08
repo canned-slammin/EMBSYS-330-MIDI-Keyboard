@@ -1,17 +1,15 @@
 #include "uart4.h"
 
-const struct device *uart4_init_dev(void) {
-    return DEVICE_DT_GET(DT_NODELABEL(uart4));
-}
+static const struct device *uart4_dev = DEVICE_DT_GET(DT_NODELABEL(uart4));
 
-int8_t uart4_configure_dev(const struct device *const uart, uint32_t baudrate) {
+int8_t uart4_configure_dev(uint32_t baudrate) {
     
-    if (uart == NULL)
+    if (uart4_dev == NULL)
 	{
 		return -1;
 	}
 
-	if (!device_is_ready(uart))
+	if (!device_is_ready(uart4_dev))
 	{
 		return -2;
 	}
@@ -24,27 +22,27 @@ int8_t uart4_configure_dev(const struct device *const uart, uint32_t baudrate) {
 		.data_bits = UART_CFG_DATA_BITS_8,
 	};
 
-    return uart_configure(uart, &uart4_cfg);
+    return uart_configure(uart4_dev, &uart4_cfg);
 
 }
 
-int8_t uart4_recv_byte(const struct device *const uart, uint8_t *byte) {
-    if (uart == NULL)
+int8_t uart4_recv_byte(uint8_t *byte) {
+    if (uart4_dev == NULL)
 	{
 		return -1;
 	}
 
-	return uart_poll_in(uart, byte);
+	return uart_poll_in(uart4_dev, byte);
 	
 }
 
-int8_t uart4_send_byte(const struct device *const uart, uint8_t byte) {
-    if (uart == NULL)
+int8_t uart4_send_byte(uint8_t byte) {
+    if (uart4_dev == NULL)
 	{
 		return -1;
 	}
 
-	uart_poll_out(uart, byte);
+	uart_poll_out(uart4_dev, byte);
 
 	return 0;
 }
