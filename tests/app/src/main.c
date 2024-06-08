@@ -11,8 +11,6 @@
 #include <midi.h>
 
 #define CONFIG_ARD
-#define SKIP_MIDI
-
 
 ZTEST_SUITE(embsys330_fp_tests, NULL, NULL, NULL, NULL, NULL);
 
@@ -104,15 +102,28 @@ ZTEST(embsys330_fp_tests, test_uart4)
 #ifndef SKIP_MIDI
 ZTEST(embsys330_fp_tests, test_midi)
 {
-	uint8_t send_byte = 0xFF;
+	uint32_t timeout_ms = 10000;
+	uint8_t send_byte = 0xEF;
 	uint8_t recv_byte = 0x00;
+	int8_t ret = 0;
 
 	zassert_equal(0, midi_init(), "Failed to initialize MIDI system");
 
 	/*test UART4 wrapper*/
 	zassert_equal(0, midi_send_byte(send_byte), "Failed to send byte with MIDI wrapper");
-	k_sleep(K_MSEC(100)); /*pause for message to transmit*/
-	zassert_equal(0, uart4_recv_byte(&recv_byte), "Failed to receive byte");
+
+	/*wait for response*/
+	for (int delay = 0; delay < timeout_ms; delay++) {
+		ret = uart4_recv_byte(&recv_byte);
+		if (ret != 0) {
+			k_sleep(K_MSEC(1));
+		}
+		else {
+			break;
+		}
+	}
+
+	zassert_equal(0, ret, "Failed to receive byte: %d", ret);
 	zassert_equal(send_byte, recv_byte, "Sent byte not equal to received byte");
 
 }
