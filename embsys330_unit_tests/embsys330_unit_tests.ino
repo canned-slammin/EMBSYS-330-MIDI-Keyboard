@@ -10,7 +10,13 @@
   https://www.arduino.cc/en/Tutorial/BuiltInExamples/MultiSerialMega
 */
 
-#define TEST_CHAR ('S')
+#define UART4_TEST_CHAR ('S')
+
+#define ALL_IO_ON       ('T')
+#define ALL_IO_OFF      ('U')
+#define IO_BEEF         ('V')
+
+
 
 void setup() {
   // initialize both serial ports:
@@ -25,15 +31,27 @@ void loop() {
 
   char in_byte = 0;
   char out_byte = 0;
-
-  // read from port 1, send to port 0:
-  // if it's the test byte, send it on back
+  
   if (Serial1.available()) {
+
+    // read from port 1, send to port 0:
     in_byte = Serial1.read();
     Serial.write(in_byte);
-    if (in_byte == TEST_CHAR) {
+
+    // if it's the uart4 test character, send it on back
+    if (in_byte == UART4_TEST_CHAR) {
       Serial1.write(in_byte);
     }
+
+    // if it's a MIDI test character, guess what? send it back
+
+    // if it's a request to turn off all the IO, turn off all the IO
+
+    // if it's a request to turn on all the IO, turn on all the IO
+
+    // if it's a request to write 0xBEEF with the IO, write 0xBEEF with the IO
+
+
   }
 
 }

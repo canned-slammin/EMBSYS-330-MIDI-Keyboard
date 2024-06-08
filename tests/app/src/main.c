@@ -8,7 +8,7 @@
 #include <counter.h>
 #include <uart4.h>
 
-#define CONFIG_ARDUINO
+#define CONFIG_UART4_ARD
 
 ZTEST_SUITE(embsys330_fp_tests, NULL, NULL, NULL, NULL, NULL);
 
@@ -44,11 +44,12 @@ ZTEST(embsys330_fp_tests, test_counter)
 	/* test */
 }
 
+#ifndef CONFIG_UART4_ARD
 ZTEST(embsys330_fp_tests, test_uart4)
 {
 	uint32_t baud = 31250;
 
-	uint8_t send_byte = 0xDB;
+	uint8_t send_byte = 0x53;
 	uint8_t recv_byte = 0x00;
 
 	/*Test creation of uart 4 device object*/
@@ -69,6 +70,7 @@ ZTEST(embsys330_fp_tests, test_uart4)
 	zassert_equal(-1, uart4_recv_byte(NULL, &recv_byte), "Receive Byte function failed to detect NULL device");
 
 }
+#endif
 
 #ifdef CONFIG_RXTX
 ZTEST(embsys330_fp_tests, test_uart4_txrx)
@@ -108,7 +110,7 @@ ZTEST(embsys330_fp_tests, test_uart4_txrx)
 }
 #endif
 
-#ifdef CONFIG_ARDUINO
+#ifdef CONFIG_UART4_ARD
 ZTEST(embsys330_fp_tests, test_uart4_ard)
 {
 	/*NOTE: These tests require arduino with unit test firmware*/
