@@ -1,6 +1,8 @@
 #include "pcf8575.h"
 
-int32_t i2c_configure_dev(const struct device *i2c1_dev) {
+static const struct device *i2c1_dev = DEVICE_DT_GET(DT_NODELABEL(i2c1));
+
+static int32_t i2c_configure_dev(void) {
 
 	uint32_t i2c1_cfg = I2C_SPEED_SET(I2C_SPEED_FAST) | I2C_MODE_CONTROLLER;
 
@@ -25,8 +27,7 @@ int32_t i2c_send_byte(uint8_t byte) {
 }
 
 int32_t pcf8575_init(void) {
-	return -1;
-	//return i2c_configure_dev();
+	return i2c_configure_dev();
 }
 
 int32_t pcf8575_read(uint8_t address, uint16_t *port_data) {

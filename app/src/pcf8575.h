@@ -9,7 +9,6 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-int32_t i2c_configure_dev(const struct device *i2c1_dev); // TODO this should be static
 int32_t i2c_recv_byte(uint8_t *byte); // TODO this should be static
 int32_t i2c_send_byte(uint8_t byte); // TODO this should be static
 int32_t pcf8575_init(void);

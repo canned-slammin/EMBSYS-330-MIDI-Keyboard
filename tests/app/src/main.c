@@ -289,10 +289,8 @@ ZTEST(embsys330_fp_tests, test_midi)
 #endif
 
 ZTEST(embsys330_fp_tests, test_iox) {
-	
-	static const struct device *i2c1_test_dev = DEVICE_DT_GET(DT_NODELABEL(i2c1));
 
-	int32_t ret = i2c_configure_dev(i2c1_test_dev);
+	int32_t ret = pcf8575_init();
 	zassert_ok(ret, "Failed to init I2C1 bus: %d", ret);
 
 }
