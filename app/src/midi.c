@@ -39,7 +39,7 @@ int8_t midi_init(void) {
 }
 
 /*Wrapper for platform-specific UART implementation*/
-int8_t midi_send_byte(uint8_t byte) {
+static int8_t midi_send_byte(uint8_t byte) {
 
     return uart4_send_byte(byte);
 
@@ -51,7 +51,7 @@ patch-change and channel-pressure (C0 - DF) only use one data byte
 inputs: 
 command byte (unsigned byte)
 data byte 1 (unsigned byte)
-data byte 2 (unsigned byte) - Set to NULL if not used
+data byte 2 (unsigned byte) - set to 0x00 if not used, will be ignored for C/D instructions
 
 outputs:
 0 if command is sent
