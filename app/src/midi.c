@@ -155,9 +155,27 @@ on: 0x00 (off) or 0x01 (on)
 outputs:
 0 if OK
 */
-int8_t midi_set_note(uint8_t channel, uint8_t note, uint8_t on)
+int8_t midi_set_note(uint8_t channel, uint8_t note, uint8_t velocity, uint8_t on)
 {
-	return -1;
+
+	/* error if outside channel range*/
+	if ((0 > channel) || (channel > 15)) {
+		return -63;
+	}
+
+	/*error if note out of range*/
+	if ((0 > note) || (note > 127)) {
+		return -61;
+	}
+
+    /*error if on command not 0x00 or 0x01*/
+    if (!((on == 0x00) || (on == 0x01))) {
+        return -60;
+    }
+
+    uint8_t command = (MIDI_NOTEOFF | (on << 4u));
+
+    return midi_send_command((command | channel), note, velocity);
 }
 
 /*

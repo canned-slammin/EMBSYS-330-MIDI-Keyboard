@@ -20,10 +20,12 @@
 #define UART4_TEST_BYTE ((uint8_t) 0xEF)
 #define BUF_SIZE        ((size_t) 10)
 
-const uint8_t test_cmd1[] = {0x80, 0x01, 0x02};
-const uint8_t test_cmd2[] = {0xC0, 0x30};
-const uint8_t set_bank[]  = {0xB1, 0x00, 0x79};
-const uint8_t instr_cmd[] = {0xC2, 0x45};
+const uint8_t test_cmd1[]   = {0x80, 0x01, 0x02};
+const uint8_t test_cmd2[]   = {0xC0, 0x30};
+const uint8_t set_bank[]    = {0xB1, 0x00, 0x79};
+const uint8_t instr_cmd[]   = {0xC2, 0x45};
+const uint8_t noteon_cmd[]  = {0x93, 0x18, 0x0A};
+const uint8_t noteoff_cmd[] = {0x84, 0x19, 0x0B};
 
 void setup() {
   // initialize both serial ports:
@@ -39,6 +41,8 @@ void loop() {
   uint8_t test_cmd2_result = 0;
   uint8_t set_bank_result = 0;
   uint8_t set_instr_result = 0;
+  uint8_t noteon_result = 0;
+  uint8_t noteoff_result = 0;
 
   // handle serial input
   if (Serial1.available()) {
@@ -76,6 +80,14 @@ void loop() {
 
       if (byte == instr_cmd[index]) {
         set_instr_result |= bit(index);
+      }
+
+      if (byte == noteon_cmd[index]) {
+        noteon_result |= bit(index);
+      }
+
+      if (byte == noteoff_cmd[index]) {
+        noteoff_result |= bit(index);
       }
 
     }
@@ -121,6 +133,22 @@ void loop() {
     Serial.println("Set instrument command received");
     Serial.println("Sending DATA1_PASS byte back");
     int bytes_written = Serial1.write(DATA1_PASS);
+    Serial.print("Number of bytes written: ");
+    Serial.println(bytes_written);
+  }
+
+  if (noteon_result == DATA2_PASS) {
+    Serial.println("Note on command received");
+    Serial.println("Sending DATA2_PASS byte back");
+    int bytes_written = Serial1.write(DATA2_PASS);
+    Serial.print("Number of bytes written: ");
+    Serial.println(bytes_written);
+  }
+
+  if (noteoff_result == DATA2_PASS) {
+    Serial.println("Note on command received");
+    Serial.println("Sending DATA2_PASS byte back");
+    int bytes_written = Serial1.write(DATA2_PASS);
     Serial.print("Number of bytes written: ");
     Serial.println(bytes_written);
   }
