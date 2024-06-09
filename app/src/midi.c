@@ -109,11 +109,11 @@ int8_t midi_set_bank(uint8_t channel, uint8_t bank)
 	}
 
 	/* error if bank invalid*/
-	if (!((bank == MIDI_DEFAULT_BANK) || (bank = MIDI_DRUMS_BANK) || (MIDI_MELODY_BANK))) {
+	if (!((bank == MIDI_DEFAULT_BANK) || (bank == MIDI_DRUMS_BANK) || (bank == MIDI_MELODY_BANK))) {
         return -62;
 	}
 
-    return midi_send_command((MIDI_BANK_SELECT|channel), bank, 0x00);
+    return midi_send_command((MIDI_CTRLCHANGE | channel), MIDI_BANK_SELECT, bank);
 }
 
 /*

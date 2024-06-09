@@ -15,11 +15,14 @@
 #define CMD2_LEN        ((int) 2u)
 #define DATA1_PASS      ((uint8_t) 0x03)
 #define DATA2_PASS      ((uint8_t) 0x07)
-#define BUF_SIZE        ((size_t) 10)
+
 #define UART4_TEST_BYTE ((uint8_t) 0xEF)
+
+#define BUF_SIZE        ((size_t) 3)
 
 const uint8_t test_cmd1[] = {0x80, 0x01, 0x02};
 const uint8_t test_cmd2[] = {0xC0, 0x30};
+const uint8_t set_bank[] = {0xB1, 0x00, 0x79};
 
 void setup() {
   // initialize both serial ports:
@@ -32,6 +35,7 @@ void loop() {
   bool uart4_pass = false;
   uint8_t test_cmd1_result = 0;
   uint8_t test_cmd2_result = 0;
+  uint8_t set_bank_result = 0;
 
   // handle serial input
   if (Serial1.available()) {
@@ -60,6 +64,10 @@ void loop() {
 
       if (byte == test_cmd2[index]) {
         test_cmd2_result |= bit(index);
+      }
+
+      if (byte == set_bank[index]) {
+        set_bank_result |= bit(index);
       }
 
       Serial.println(byte, HEX);
@@ -91,7 +99,15 @@ void loop() {
     Serial.println("Sending DATA1_PASS byte back");
     int bytes_written = Serial1.write(DATA1_PASS);
     Serial.print("Number of bytes written: ");
-    Serial.println("bytes_written");
+    Serial.println(bytes_written);
+  }
+
+  if (set_bank_result == DATA2_PASS) {
+    Serial.println("Set bank command received!");
+    Serial.println("Sending DATA2_PASS byte back");
+    int bytes_written = Serial1.write(DATA2_PASS);
+    Serial.print("Number of bytes written: ");
+    Serial.println(bytes_written);
   }
 
   delay(10);

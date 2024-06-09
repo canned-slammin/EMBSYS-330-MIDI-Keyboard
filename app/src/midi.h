@@ -17,14 +17,14 @@
 #define VS1053_RST_PIN ((gpio_pin_t)15u)
 
 /*command nibbles*/
-#define MIDI_NOTEOFF     ((0x8) << (4u))
-#define MIDI_NOTEON      ((0x9) << (4u))
-#define MIDI_AFTERTOUCH  ((0xA) << (4u))
-#define MIDI_CTRLCHANGE  ((0xB) << (4u))
-#define MIDI_PATCHCHANGE ((0xC) << (4u))
-#define MIDI_CHNPRESSURE ((0xD) << (4u))
-#define MIDI_PITCHBEND   ((0xE) << (4u))
-#define MIDI_SYSMSG      ((0xF) << (4u))
+#define MIDI_NOTEOFF     (0x80)
+#define MIDI_NOTEON      (0x90)
+#define MIDI_AFTERTOUCH  (0xA0)
+#define MIDI_CTRLCHANGE  (0xB0)
+#define MIDI_PATCHCHANGE (0xC0)
+#define MIDI_CHNPRESSURE (0xD0)
+#define MIDI_PITCHBEND   (0xE0)
+#define MIDI_SYSMSG      (0xF0)
 
 /*parameter bytes*/
 #define MIDI_BANK_SELECT (0x00)

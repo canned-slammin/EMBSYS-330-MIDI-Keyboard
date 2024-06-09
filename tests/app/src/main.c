@@ -107,9 +107,8 @@ ZTEST(embsys330_fp_tests, test_midi)
 	const uint8_t test_cmd2[] = {0xC0, 0x30};
 	const uint8_t data1_pass = 0x03;
 
-	//const uint8_t bank = 0x79;
-	//const uint8_t channel = 0x00;
-	//const uint8_t set_bank_pass = 0x10;
+	const uint8_t bank = 0x79;
+	const uint8_t channel = 0x01;
 
 	/*test initialization process*/
 	zassert_equal(0, midi_init(), "Failed to initialize MIDI system");
@@ -162,6 +161,23 @@ ZTEST(embsys330_fp_tests, test_midi)
 	zassert_not_ok(midi_set_bank(0, 0x01), "Invalid bank parameter: bank");
 
 	/*test positive case of set_bank*/
+	ret = midi_set_bank(channel, bank);
+	zassert_ok(ret, "Failed to set channel %d bank to %#04x error: %d", channel, bank, ret);
+
+	/*wait for response*/
+	for (int delay = 0; delay < timeout_ms; delay++) {
+		ret = uart4_recv_byte(&recv_byte);
+		if (ret != 0) {
+			k_sleep(K_MSEC(1));
+		} else {
+			break;
+		}
+	}
+
+	/*check if command was received successfully by test arduino*/
+	zassert_equal(0, ret, "Failed to receive data2_pass byte for set_bank: %d", ret);
+	zassert_equal(data2_pass, recv_byte, "Set Bank MIDI command failed");
+
 }
 #else
 ZTEST(embsys330_fp_tests, test_midi)
