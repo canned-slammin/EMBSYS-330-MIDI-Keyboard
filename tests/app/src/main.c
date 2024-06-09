@@ -107,13 +107,17 @@ ZTEST(embsys330_fp_tests, test_midi)
 	const uint8_t test_cmd2[] = {0xC0, 0x30};
 	const uint8_t data1_pass = 0x03;
 
+	//const uint8_t bank = 0x79;
+	//const uint8_t channel = 0x00;
+	//const uint8_t set_bank_pass = 0x10;
+
 	/*test initialization process*/
 	zassert_equal(0, midi_init(), "Failed to initialize MIDI system");
 
 	/*try to send command with invalid data*/
-	zassert_not_ok(midi_send_command(0x7F, 0x7F, 0x7F));
-	zassert_not_ok(midi_send_command(0x80, 0x80, 0x01));
-	zassert_not_ok(midi_send_command(0x80, 0x01, 0x80));
+	zassert_not_ok(midi_send_command(0x7F, 0x7F, 0x7F), "invalid byte: command");
+	zassert_not_ok(midi_send_command(0x80, 0x80, 0x01), "invalid byte: data1");
+	zassert_not_ok(midi_send_command(0x80, 0x01, 0x80), "invalid byte: data2");
 
 	/*send command with three data bytes*/
 	ret = midi_send_command(test_cmd1[0], test_cmd1[1], test_cmd1[2]);
@@ -152,6 +156,12 @@ ZTEST(embsys330_fp_tests, test_midi)
 	/*check if command was received successfully by test arduino*/
 	zassert_equal(0, ret, "Failed to receive data1_pass byte: %d", ret);
 	zassert_equal(data1_pass, recv_byte, "One data MIDI command failed");
+
+	/*test invalid data guards on set bank*/
+	zassert_not_ok(midi_set_bank(16, 0x00), "Invalid bank parameter: channel");
+	zassert_not_ok(midi_set_bank(0, 0x01), "Invalid bank parameter: bank");
+
+	/*test positive case of set_bank*/
 }
 #else
 ZTEST(embsys330_fp_tests, test_midi)
