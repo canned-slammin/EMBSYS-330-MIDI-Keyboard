@@ -11,6 +11,8 @@
 */
 #include <stdint.h>
 
+#define CMD1_LEN        ((int) 3u)
+#define CMD2_LEN        ((int) 2u)
 #define DATA1_PASS      ((uint8_t) 0x03)
 #define DATA2_PASS      ((uint8_t) 0x07)
 #define BUF_SIZE        ((size_t) 10)

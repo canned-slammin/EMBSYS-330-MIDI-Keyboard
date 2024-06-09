@@ -18,14 +18,14 @@
 #define VS1053_RST_PIN   ((gpio_pin_t) 15u)
 
 /*CMD nibbles*/
-#define MIDI_NOTEOFF_CMD     ((0x8) << (1u))
-#define MIDI_NOTEON_CMD      ((0x9) << (1u))
-#define MIDI_AFTERTOUCH_CMD  ((0xA) << (1u))
-#define MIDI_CTRLCHANGE_CMD  ((0xB) << (1u))
-#define MIDI_PATCHCHANGE_CMD ((0xC) << (1u))
-#define MIDI_CHNPRESSURE_CMD ((0xD) << (1u))
-#define MIDI_PITCHBEND_CMD   ((0xE) << (1u))
-#define MIDI_SYSMSG_CMD      ((0xF) << (1u))
+#define MIDI_NOTEOFF_CMD     ((0x8) << (4u))
+#define MIDI_NOTEON_CMD      ((0x9) << (4u))
+#define MIDI_AFTERTOUCH_CMD  ((0xA) << (4u))
+#define MIDI_CTRLCHANGE_CMD  ((0xB) << (4u))
+#define MIDI_PATCHCHANGE_CMD ((0xC) << (4u))
+#define MIDI_CHNPRESSURE_CMD ((0xD) << (4u))
+#define MIDI_PITCHBEND_CMD   ((0xE) << (4u))
+#define MIDI_SYSMSG_CMD      ((0xF) << (4u))
 
 int8_t midi_send_command(uint8_t cmd_byte, uint8_t data_byte1, uint8_t data_byte2); // TODO this could be static
 // static midi_set_bank

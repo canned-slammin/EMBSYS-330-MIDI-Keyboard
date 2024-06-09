@@ -107,7 +107,13 @@ ZTEST(embsys330_fp_tests, test_midi)
 	const uint8_t test_cmd2[] = {0xC0, 0x30};
 	const uint8_t data1_pass = 0x03;
 
+	/*test initialization process*/
 	zassert_equal(0, midi_init(), "Failed to initialize MIDI system");
+
+	/*try to send command with invalid data*/
+	zassert_not_ok(midi_send_command(0x7F, 0x7F, 0x7F));
+	zassert_not_ok(midi_send_command(0x80, 0x80, 0x01));
+	zassert_not_ok(midi_send_command(0x80, 0x01, 0x80));
 
 	/*send command with three data bytes*/
 	ret = midi_send_command(test_cmd1[0], test_cmd1[1], test_cmd1[2]);
