@@ -129,7 +129,35 @@ outputs:
 */
 int8_t midi_set_instrument(uint8_t channel, uint8_t bank, uint8_t instrument)
 {
-	return -1;
+
+	/* error if outside channel range*/
+	if ((0 > channel) || (channel > 15)) {
+		return -63;
+	}
+
+	/* error if bank invalid*/
+	if (!((bank == MIDI_DEFAULT_BANK) || (bank == MIDI_DRUMS_BANK) || (bank == MIDI_MELODY_BANK))) {
+        return -62;
+	}
+
+    /*error if instrument out of range*/
+    if ((bank == MIDI_DEFAULT_BANK) || (bank == MIDI_MELODY_BANK)) {
+        if ((1 > instrument) || ( instrument > 127)) {
+            return -61;
+        }
+    }
+    if (bank == MIDI_DRUMS_BANK) {
+        if ((27 > instrument) || (instrument > 87)) {
+            return -60;
+        }
+    }
+
+    int8_t ret = midi_set_bank(channel, bank);
+    if (ret != 0) {
+        return ret;
+    }
+
+	return midi_send_command((MIDI_PATCHCHANGE | channel), instrument, 0x00);
 }
 
 /*

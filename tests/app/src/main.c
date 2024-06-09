@@ -178,6 +178,11 @@ ZTEST(embsys330_fp_tests, test_midi)
 	zassert_equal(0, ret, "Failed to receive data2_pass byte for set_bank: %d", ret);
 	zassert_equal(data2_pass, recv_byte, "Set Bank MIDI command failed");
 
+	/*test invalid data guards on set instrument*/
+	zassert_not_ok(midi_set_instrument(16, 0x00, 1), "Invalid instrument parameter: channel");
+	zassert_not_ok(midi_set_instrument(0, 0x01, 1), "Invalid instrument parameter: bank");
+	zassert_not_ok(midi_set_instrument(0, 0x00, 128), "Invalid instrument parameter: instrument");
+
 }
 #else
 ZTEST(embsys330_fp_tests, test_midi)
