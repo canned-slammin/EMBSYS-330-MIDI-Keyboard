@@ -109,11 +109,12 @@ int8_t midi_set_bank(uint8_t channel, uint8_t bank)
 	}
 
 	/* error if bank invalid*/
-	if (!((bank == MIDI_DEFAULT_BANK) || (bank == MIDI_DRUMS_BANK) || (bank == MIDI_MELODY_BANK))) {
-        return -62;
+	if (!((bank == MIDI_DEFAULT_BANK) || (bank == MIDI_DRUMS_BANK) ||
+	      (bank == MIDI_MELODY_BANK))) {
+		return -62;
 	}
 
-    return midi_send_command((MIDI_CTRLCHANGE | channel), MIDI_BANK_SELECT, bank);
+	return midi_send_command((MIDI_CTRLCHANGE | channel), MIDI_BANK_SELECT, bank);
 }
 
 /*
@@ -127,7 +128,7 @@ instrument: 1-127 for 0x00 or 0x79, 27-87 for 0x78
 outputs:
 0 if OK
 */
-int8_t midi_set_instrument(uint8_t channel, uint8_t bank, uint8_t instrument)
+int8_t midi_set_instrument(uint8_t channel, uint8_t instrument)
 {
 
 	/* error if outside channel range*/
@@ -135,27 +136,10 @@ int8_t midi_set_instrument(uint8_t channel, uint8_t bank, uint8_t instrument)
 		return -63;
 	}
 
-	/* error if bank invalid*/
-	if (!((bank == MIDI_DEFAULT_BANK) || (bank == MIDI_DRUMS_BANK) || (bank == MIDI_MELODY_BANK))) {
-        return -62;
+	/*error if instrument out of range*/
+	if ((1 > instrument) || (instrument > 127)) {
+		return -62;
 	}
-
-    /*error if instrument out of range*/
-    if ((bank == MIDI_DEFAULT_BANK) || (bank == MIDI_MELODY_BANK)) {
-        if ((1 > instrument) || ( instrument > 127)) {
-            return -61;
-        }
-    }
-    if (bank == MIDI_DRUMS_BANK) {
-        if ((27 > instrument) || (instrument > 87)) {
-            return -60;
-        }
-    }
-
-    int8_t ret = midi_set_bank(channel, bank);
-    if (ret != 0) {
-        return ret;
-    }
 
 	return midi_send_command((MIDI_PATCHCHANGE | channel), instrument, 0x00);
 }

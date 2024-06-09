@@ -110,7 +110,7 @@ ZTEST(embsys330_fp_tests, test_midi)
 	const uint8_t bank = 0x79;
 	const uint8_t channel = 0x01;
 
-	const uint8_t instr_args[] = {0x02, 0x78, 0x45};
+	const uint8_t instr_args[] = {0x02, 0x45};
 
 	/*test initialization process*/
 	zassert_equal(0, midi_init(), "Failed to initialize MIDI system");
@@ -181,15 +181,13 @@ ZTEST(embsys330_fp_tests, test_midi)
 	zassert_equal(data2_pass, recv_byte, "Set Bank MIDI command failed");
 
 	/*test invalid data guards on set instrument*/
-	zassert_not_ok(midi_set_instrument(16, 0x00, 1), "Invalid instrument parameter: channel");
-	zassert_not_ok(midi_set_instrument(0, 0x01, 1), "Invalid instrument parameter: bank");
-	zassert_not_ok(midi_set_instrument(0, 0x00, 128),
-		       "Invalid instrument parameter: instrument");
+	zassert_not_ok(midi_set_instrument(16, 1), "Invalid instrument parameter: channel");
+	zassert_not_ok(midi_set_instrument(0, 128), "Invalid instrument parameter: instrument");
 
 	/*test positive case of set_instrument*/
-	ret = midi_set_instrument(instr_args[0], instr_args[1], instr_args[2]);
+	ret = midi_set_instrument(instr_args[0], instr_args[1]);
 	zassert_ok(ret, "Failed to send set channel %d bank %#04x instrument %#04x error: %d",
-		   instr_args[0], instr_args[1], instr_args[2], ret);
+		   instr_args[0], instr_args[1], ret);
 
 	/*wait for set_instrument response*/
 	for (int delay = 0; delay < timeout_ms; delay++) {

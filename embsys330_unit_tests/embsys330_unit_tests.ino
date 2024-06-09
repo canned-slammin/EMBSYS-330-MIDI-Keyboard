@@ -17,14 +17,13 @@
 #define CMD2_LEN        ((int) 2u)
 #define DATA1_PASS      ((uint8_t) 0x03)
 #define DATA2_PASS      ((uint8_t) 0x07)
-#define INSTR_PASS      ((uint8_t) 0x1F)
 #define UART4_TEST_BYTE ((uint8_t) 0xEF)
 #define BUF_SIZE        ((size_t) 10)
 
 const uint8_t test_cmd1[] = {0x80, 0x01, 0x02};
 const uint8_t test_cmd2[] = {0xC0, 0x30};
 const uint8_t set_bank[]  = {0xB1, 0x00, 0x79};
-const uint8_t instr_cmd[] = {0xB2, 0x00, 0x78, 0xC2, 0x45};
+const uint8_t instr_cmd[] = {0xC2, 0x45};
 
 void setup() {
   // initialize both serial ports:
@@ -76,11 +75,7 @@ void loop() {
       }
 
       if (byte == instr_cmd[index]) {
-        set_instr_result |= bit(index);  
-        // TODO debug
-        Serial.print("set_instr_result = ");
-        Serial.println(set_instr_result, HEX);
-        debug_flag = true;
+        set_instr_result |= bit(index);
       }
 
     }
@@ -122,19 +117,12 @@ void loop() {
     Serial.println(bytes_written);
   }
 
-  if (set_instr_result == INSTR_PASS) {
+  if (set_instr_result == DATA1_PASS) {
     Serial.println("Set instrument command received");
-    Serial.println("Sending INSTR_PASS byte back");
-    int bytes_written = Serial1.write(INSTR_PASS);
+    Serial.println("Sending DATA1_PASS byte back");
+    int bytes_written = Serial1.write(DATA1_PASS);
     Serial.print("Number of bytes written: ");
     Serial.println(bytes_written);
-  }
-  else if (debug_flag) {
-    Serial.print("set instr result: (");
-    Serial.print(set_instr_result, BIN);
-    Serial.print(") is not equal to (");
-    Serial.print(INSTR_PASS, BIN);
-    Serial.println(")");
   }
 
   delay(10);
