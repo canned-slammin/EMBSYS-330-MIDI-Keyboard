@@ -17,6 +17,7 @@
 
 #include "counter.h"
 #include "uart4.h"
+#include "pcf8575.h"
 
 #define LOG_LEVEL CONFIG_LOG_MAX_LEVEL
 #include <zephyr/logging/log.h>
@@ -26,6 +27,13 @@ LOG_MODULE_REGISTER(app);
 static struct gpio_dt_spec button_gpio = GPIO_DT_SPEC_GET_OR(
 	DT_ALIAS(sw0), gpios, {0});
 static struct gpio_callback button_callback;
+
+/*I2C1 START*/
+
+static const struct device *i2c1_test_dev = DEVICE_DT_GET(DT_NODELABEL(i2c1));
+uint32_t i2c1_test_cfg = I2C_SPEED_SET(I2C_SPEED_FAST) | I2C_MODE_CONTROLLER;
+
+/*I2C1 END*/
 
 /* UART4 START */
 /* UART4 functions */
@@ -68,6 +76,18 @@ int main(void)
 	const struct device *display_dev;
 	lv_obj_t *hello_world_label;
 	lv_obj_t *count_label;
+
+	/*I2C1 START*/
+
+	if (i2c1_test_dev == NULL) {
+		LOG_ERR("I2C1 device is NULL");
+	}
+
+	if (!device_is_ready(i2c1_test_dev)) {
+		LOG_ERR("I2C1 device not ready");
+	}
+
+	/*I2C1 END*/
 
 	/* UART4 START */
 	/* get UART4 object for MIDI control */

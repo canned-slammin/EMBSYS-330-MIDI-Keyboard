@@ -9,3 +9,5 @@ target_sources(app PRIVATE src/main.c)
 target_sources(app PRIVATE ../../app/src/counter.c)
 target_sources(app PRIVATE ../../app/src/uart4.c)
 target_sources(app PRIVATE ../../app/src/midi.c)
+target_sources(app PRIVATE ../../app/src/pcf8575.c)
+

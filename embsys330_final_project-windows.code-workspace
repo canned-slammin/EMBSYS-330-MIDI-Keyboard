@@ -46,7 +46,10 @@
 			"uart.h": "c",
 			"device.h": "c",
 			"gpio.h": "c",
-			"devicetree.h": "c"
+			"devicetree.h": "c",
+			"stdbool.h": "c",
+			"stdint.h": "c",
+			"i2c.h": "c"
 		},
 
 		"stm32-for-vscode.makePath": false

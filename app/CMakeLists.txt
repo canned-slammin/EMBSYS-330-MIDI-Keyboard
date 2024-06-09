@@ -10,7 +10,9 @@ project(embsys330_final_project_app)
 target_sources(app PRIVATE src/counter.c)
 target_sources(app PRIVATE src/uart4.c)
 target_sources(app PRIVATE src/midi.c)
+target_sources(app PRIVATE src/pcf8575.c)
 target_sources(app PRIVATE src/main.c)
+
 
 # Add custom linker section to relocate framebuffers to SRAM2
 zephyr_linker_sources_ifdef(CONFIG_LV_Z_VBD_CUSTOM_SECTION
