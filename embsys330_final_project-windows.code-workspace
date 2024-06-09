@@ -45,7 +45,8 @@
 			"kernel.h": "c",
 			"uart.h": "c",
 			"device.h": "c",
-			"gpio.h": "c"
+			"gpio.h": "c",
+			"devicetree.h": "c"
 		},
 
 		"stm32-for-vscode.makePath": false

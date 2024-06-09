@@ -14,20 +14,29 @@
 #include "uart4.h"
 
 #define MIDI_BAUDRATE    (31250u)
-#define MIDI_MIN_CMD_VAL (0x80) 
 #define VS1053_RST_PIN   ((gpio_pin_t) 15u)
 
-/*CMD nibbles*/
-#define MIDI_NOTEOFF_CMD     ((0x8) << (4u))
-#define MIDI_NOTEON_CMD      ((0x9) << (4u))
-#define MIDI_AFTERTOUCH_CMD  ((0xA) << (4u))
-#define MIDI_CTRLCHANGE_CMD  ((0xB) << (4u))
-#define MIDI_PATCHCHANGE_CMD ((0xC) << (4u))
-#define MIDI_CHNPRESSURE_CMD ((0xD) << (4u))
-#define MIDI_PITCHBEND_CMD   ((0xE) << (4u))
-#define MIDI_SYSMSG_CMD      ((0xF) << (4u))
+/*command nibbles*/
+#define MIDI_NOTEOFF     ((0x8) << (4u))
+#define MIDI_NOTEON      ((0x9) << (4u))
+#define MIDI_AFTERTOUCH  ((0xA) << (4u))
+#define MIDI_CTRLCHANGE  ((0xB) << (4u))
+#define MIDI_PATCHCHANGE ((0xC) << (4u))
+#define MIDI_CHNPRESSURE ((0xD) << (4u))
+#define MIDI_PITCHBEND   ((0xE) << (4u))
+#define MIDI_SYSMSG      ((0xF) << (4u))
 
-int8_t midi_send_command(uint8_t cmd_byte, uint8_t data_byte1, uint8_t data_byte2); // TODO this could be static
+/*parameter bytes*/
+#define MIDI_BANK_SELECT (0x00)
+#define MIDI_CHAN_VOLUME (0x07)
+
+/*data bytes*/
+#define MIDI_DEFAULT_BANK (0x00)
+#define MIDI_DRUMS1_BANK  (0x78)
+#define MIDI_DRUMS2_BANK  (0x7F)
+#define MIDI_MELODY_BANK  (0x79)
+
+int8_t midi_send_command(uint8_t cmd_byte, uint8_t data_byte1, uint8_t data_byte2);
 // static midi_set_bank
 int8_t midi_init(void);
 // midi_set_bank_melody

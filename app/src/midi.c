@@ -62,12 +62,12 @@ int8_t midi_send_command(uint8_t cmd_byte, uint8_t data_byte1, uint8_t data_byte
     int8_t ret = 0;
 
     /* error if command byte is data format */
-    if (cmd_byte < MIDI_MIN_CMD_VAL) {
+    if (cmd_byte < MIDI_NOTEOFF) {
         return -127;
     }
 
     /* error if either data byte is command format */
-    if ((data_byte1 >= MIDI_MIN_CMD_VAL) || (data_byte2 >= MIDI_MIN_CMD_VAL)) {
+    if ((data_byte1 >= MIDI_NOTEOFF) || (data_byte2 >= MIDI_NOTEOFF)) {
         return -126;
     }
     
@@ -82,7 +82,7 @@ int8_t midi_send_command(uint8_t cmd_byte, uint8_t data_byte1, uint8_t data_byte
     }
 
     /* only send second data value if command is in valid 2-data-byte range */
-    if ((MIDI_SYSMSG_CMD > cmd_byte) && (cmd_byte >= MIDI_PATCHCHANGE_CMD)) {
+    if ((MIDI_SYSMSG > cmd_byte) && (cmd_byte >= MIDI_PATCHCHANGE)) {
         return 0;
     }
     else {
