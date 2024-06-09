@@ -26,6 +26,7 @@ const uint8_t set_bank[]    = {0xB1, 0x00, 0x79};
 const uint8_t instr_cmd[]   = {0xC2, 0x45};
 const uint8_t noteon_cmd[]  = {0x93, 0x18, 0x0A};
 const uint8_t noteoff_cmd[] = {0x84, 0x19, 0x0B};
+const uint8_t volume_cmd[]  = {0xB5, 0x07, 0x0C};
 
 void setup() {
   // initialize both serial ports:
@@ -43,6 +44,7 @@ void loop() {
   uint8_t set_instr_result = 0;
   uint8_t noteon_result = 0;
   uint8_t noteoff_result = 0;
+  uint8_t volume_result = 0;
 
   // handle serial input
   if (Serial1.available()) {
@@ -88,6 +90,10 @@ void loop() {
 
       if (byte == noteoff_cmd[index]) {
         noteoff_result |= bit(index);
+      }
+
+      if (byte == volume_cmd[index]) {
+        volume_result |= bit(index);
       }
 
     }
@@ -146,7 +152,15 @@ void loop() {
   }
 
   if (noteoff_result == DATA2_PASS) {
-    Serial.println("Note on command received");
+    Serial.println("Note off command received");
+    Serial.println("Sending DATA2_PASS byte back");
+    int bytes_written = Serial1.write(DATA2_PASS);
+    Serial.print("Number of bytes written: ");
+    Serial.println(bytes_written);
+  }
+
+  if (volume_result == DATA2_PASS) {
+    Serial.println("Set volume command received");
     Serial.println("Sending DATA2_PASS byte back");
     int bytes_written = Serial1.write(DATA2_PASS);
     Serial.print("Number of bytes written: ");

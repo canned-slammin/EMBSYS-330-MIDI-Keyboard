@@ -115,6 +115,8 @@ ZTEST(embsys330_fp_tests, test_midi)
 	const uint8_t noteon_args[] = {3, 0x18, 0x0A, 1};
 	const uint8_t noteoff_args[] = {4, 0x19, 0x0B, 0};
 
+	const uint8_t set_volume_args[] = {0x05, 0x0C};
+
 	/*test initialization process*/
 	zassert_equal(0, midi_init(), "Failed to initialize MIDI system");
 
@@ -257,8 +259,25 @@ ZTEST(embsys330_fp_tests, test_midi)
 
 	/* test input validation on set_volume*/
 	zassert_not_ok(midi_set_volume(16, 55), "Invalid set_volume parameter: channel");
-	
 
+	/*test positive case of set_volume*/
+	ret = midi_set_volume(set_volume_args[0], set_volume_args[1]);
+	zassert_ok(ret, "Failed to send set volume to %d on channel %d error: %d",
+		   set_volume_args[0], set_volume_args[1], ret);
+
+	/*wait for set_volume response*/
+	for (int delay = 0; delay < timeout_ms; delay++) {
+		ret = uart4_recv_byte(&recv_byte);
+		if (ret != 0) {
+			k_sleep(K_MSEC(1));
+		} else {
+			break;
+		}
+	}
+
+	/*check if set_bank command was received successfully by test arduino*/
+	zassert_equal(0, ret, "Failed to receive data2_pass byte for set_volume: %d", ret);
+	zassert_equal(data2_pass, recv_byte, "Set Volume MIDI command failed");
 }
 #else
 ZTEST(embsys330_fp_tests, test_midi)
