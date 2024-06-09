@@ -113,7 +113,7 @@ ZTEST(embsys330_fp_tests, test_midi)
 	const uint8_t instr_args[] = {0x02, 0x45};
 
 	const uint8_t noteon_args[] = {3, 0x18, 0x0A, 1};
-	// const uint8_t noteoff_args[] = {4, 0x19, 0x0B, 0};
+	const uint8_t noteoff_args[] = {4, 0x19, 0x0B, 0};
 
 	/*test initialization process*/
 	zassert_equal(0, midi_init(), "Failed to initialize MIDI system");
@@ -232,6 +232,28 @@ ZTEST(embsys330_fp_tests, test_midi)
 	/*check if note_on command was received successfully by test arduino*/
 	zassert_equal(0, ret, "Failed to receive data2_pass byte for note_on: %d", ret);
 	zassert_equal(data2_pass, recv_byte, "Note On command failed: %#04x", recv_byte);
+
+	/* test positive case of note off */
+	ret = midi_set_note(noteoff_args[0], noteoff_args[1], noteoff_args[2], noteoff_args[3]);
+
+	zassert_ok(ret,
+		   "Failed to send note off command - chan: %d note: %d velocity: %d on: %d "
+		   "err: %d",
+		   noteoff_args[0], noteoff_args[1], noteoff_args[2], noteoff_args[3], ret);
+
+	/*wait for note_off response*/
+	for (int delay = 0; delay < timeout_ms; delay++) {
+		ret = uart4_recv_byte(&recv_byte);
+		if (ret != 0) {
+			k_sleep(K_MSEC(1));
+		} else {
+			break;
+		}
+	}
+
+	/*check if note_off command was received successfully by test arduino*/
+	zassert_equal(0, ret, "Failed to receive data2_pass byte for note_off: %d", ret);
+	zassert_equal(data2_pass, recv_byte, "Note Off command failed: %#04x", recv_byte);
 }
 #else
 ZTEST(embsys330_fp_tests, test_midi)
