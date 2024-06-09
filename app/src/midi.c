@@ -190,5 +190,11 @@ outputs:
 */
 int8_t midi_set_volume(uint8_t channel, uint8_t volume)
 {
-	return -1;
+
+	/* error if outside channel range*/
+	if ((0 > channel) || (channel > 15)) {
+		return -63;
+	}
+
+    return midi_send_command ((MIDI_CTRLCHANGE | channel), MIDI_CHAN_VOLUME, volume);
 }

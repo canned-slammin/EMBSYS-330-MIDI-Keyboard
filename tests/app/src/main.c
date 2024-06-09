@@ -254,6 +254,11 @@ ZTEST(embsys330_fp_tests, test_midi)
 	/*check if note_off command was received successfully by test arduino*/
 	zassert_equal(0, ret, "Failed to receive data2_pass byte for note_off: %d", ret);
 	zassert_equal(data2_pass, recv_byte, "Note Off command failed: %#04x", recv_byte);
+
+	/* test input validation on set_volume*/
+	zassert_not_ok(midi_set_volume(16, 55), "Invalid set_volume parameter: channel");
+	
+
 }
 #else
 ZTEST(embsys330_fp_tests, test_midi)
