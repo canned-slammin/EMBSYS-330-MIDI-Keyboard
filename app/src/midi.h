@@ -16,7 +16,8 @@
 #define VS1053_RST_PIN ((gpio_pin_t) 15u)
 #define MIDI_BAUDRATE  (31250u)
 
-// static midi_send_command
+
+int8_t midi_send_command(uint8_t cmd_byte, uint8_t data_byte1, uint8_t data_byte2); // TODO this could be static
 // static midi_set_bank
 int8_t midi_init(void);
 int8_t midi_send_byte(uint8_t byte); // TODO this should be static

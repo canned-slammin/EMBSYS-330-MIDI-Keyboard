@@ -44,3 +44,37 @@ int8_t midi_send_byte(uint8_t byte) {
     return uart4_send_byte(byte);
 
 }
+
+/*
+send the command byte followed by 1 or 2 data bytes
+patch-change and channel-pressure (C0 - DF) only use one data byte
+inputs: 
+command byte (unsigned byte)
+data byte 1 (unsigned byte)
+data byte 2 (unsigned byte) - Set to NULL if not used
+
+outputs:
+0 if command is sent
+error returned is derived from midi_send_byte
+*/
+int8_t midi_send_command(uint8_t cmd_byte, uint8_t data_byte1, uint8_t data_byte2) {
+    
+    int8_t ret = 0;
+    
+    ret = midi_send_byte(cmd_byte);
+    if (ret != 0) {
+        return ret;
+    }
+
+    ret = midi_send_byte(data_byte1);
+    if (ret != 0) {
+        return ret;
+    }
+
+    if ((0xDF < cmd_byte) || (cmd_byte < 0xC0)) {
+        return midi_send_byte(data_byte2);
+    }
+    else {
+        return 0;
+    }
+}

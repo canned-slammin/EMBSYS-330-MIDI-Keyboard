@@ -46,7 +46,6 @@ ZTEST(embsys330_fp_tests, test_counter)
 	/* test */
 }
 
-
 #ifdef CONFIG_ARD
 ZTEST(embsys330_fp_tests, test_uart4)
 {
@@ -59,18 +58,17 @@ ZTEST(embsys330_fp_tests, test_uart4)
 	int8_t ret = 0;
 
 	/*test positive case of configure*/
-	zassert_equal(0,  uart4_configure_dev(baud), "Failed to configure UART4");
+	zassert_equal(0, uart4_configure_dev(baud), "Failed to configure UART4");
 
 	/*test positive case of send byte*/
-	zassert_equal(0,  uart4_send_byte(send_byte), "Failed to send byte");
+	zassert_equal(0, uart4_send_byte(send_byte), "Failed to send byte");
 
 	/*wait for response*/
 	for (int delay = 0; delay < timeout_ms; delay++) {
 		ret = uart4_recv_byte(&recv_byte);
 		if (ret != 0) {
 			k_sleep(K_MSEC(1));
-		}
-		else {
+		} else {
 			break;
 		}
 	}
@@ -80,7 +78,6 @@ ZTEST(embsys330_fp_tests, test_uart4)
 
 	/*Check that sent byte was received*/
 	zassert_equal(send_byte, recv_byte, "Sent byte not equal to received byte");
-
 }
 #else
 ZTEST(embsys330_fp_tests, test_uart4)
@@ -90,11 +87,10 @@ ZTEST(embsys330_fp_tests, test_uart4)
 	uint8_t send_byte = 0xFF;
 
 	/*test positive case of configure*/
-	zassert_equal(0,  uart4_configure_dev(baud), "Failed to configure UART4");
+	zassert_equal(0, uart4_configure_dev(baud), "Failed to configure UART4");
 
 	/*test positive case of send byte*/
-	zassert_equal(0,  uart4_send_byte(send_byte), "Failed to send byte");
-
+	zassert_equal(0, uart4_send_byte(send_byte), "Failed to send byte");
 }
 #endif
 
@@ -107,6 +103,10 @@ ZTEST(embsys330_fp_tests, test_midi)
 	uint8_t recv_byte = 0x00;
 	int8_t ret = 0;
 
+	const uint8_t test_cmd1[] = {0x80, 0x01, 0x02};
+	const uint8_t data2_pass = 0x07;
+	//const uint8_t test_cmd2[] = {0xC0, 0x30};
+
 	zassert_equal(0, midi_init(), "Failed to initialize MIDI system");
 
 	/*test UART4 wrapper*/
@@ -117,14 +117,32 @@ ZTEST(embsys330_fp_tests, test_midi)
 		ret = uart4_recv_byte(&recv_byte);
 		if (ret != 0) {
 			k_sleep(K_MSEC(1));
-		}
-		else {
+		} else {
 			break;
 		}
 	}
 
 	zassert_equal(0, ret, "Failed to receive byte: %d", ret);
 	zassert_equal(send_byte, recv_byte, "Sent byte not equal to received byte");
+
+	/*send command with three data bytes*/
+	zassert_equal(0, midi_send_command(test_cmd1[0], test_cmd1[1], test_cmd1[2]),
+		      "Failed to send command: %#04X%#04X%#04X", test_cmd1[0], test_cmd1[1],
+		      test_cmd1[2]);
+
+	/*wait for response*/
+	for (int delay = 0; delay < timeout_ms; delay++) {
+		ret = uart4_recv_byte(&recv_byte);
+		if (ret != 0) {
+			k_sleep(K_MSEC(1));
+		} else {
+			break;
+		}
+	}
+
+	/*check if command was received successfully by test arduino*/
+	zassert_equal(0, ret, "Failed to receive byte: %d", ret);
+	zassert_equal(data2_pass, recv_byte, "Two data MIDI command failed");
 
 }
 #else
