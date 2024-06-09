@@ -60,6 +60,16 @@ error returned is derived from midi_send_byte
 int8_t midi_send_command(uint8_t cmd_byte, uint8_t data_byte1, uint8_t data_byte2) {
     
     int8_t ret = 0;
+
+    /* error if command byte is data format */
+    if (cmd_byte < MIDI_MIN_CMD_VAL) {
+        return -127;
+    }
+
+    /* error if either data byte is command format */
+    if ((data_byte1 >= MIDI_MIN_CMD_VAL) || (data_byte2 >= MIDI_MIN_CMD_VAL)) {
+        return -126;
+    }
     
     ret = midi_send_byte(cmd_byte);
     if (ret != 0) {
@@ -71,10 +81,11 @@ int8_t midi_send_command(uint8_t cmd_byte, uint8_t data_byte1, uint8_t data_byte
         return ret;
     }
 
-    if ((0xDF < cmd_byte) || (cmd_byte < 0xC0)) {
-        return midi_send_byte(data_byte2);
+    /* only send second data value if command is in valid 2-data-byte range */
+    if ((MIDI_SYSMSG_CMD > cmd_byte) && (cmd_byte >= MIDI_PATCHCHANGE_CMD)) {
+        return 0;
     }
     else {
-        return 0;
+        return midi_send_byte(data_byte2);
     }
 }

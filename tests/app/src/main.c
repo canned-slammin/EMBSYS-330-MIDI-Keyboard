@@ -110,9 +110,9 @@ ZTEST(embsys330_fp_tests, test_midi)
 	zassert_equal(0, midi_init(), "Failed to initialize MIDI system");
 
 	/*send command with three data bytes*/
-	zassert_equal(0, midi_send_command(test_cmd1[0], test_cmd1[1], test_cmd1[2]),
-		      "Failed to send command: %#04X%#04X%#04X", test_cmd1[0], test_cmd1[1],
-		      test_cmd1[2]);
+	ret = midi_send_command(test_cmd1[0], test_cmd1[1], test_cmd1[2]);
+	zassert_equal(0, ret, "Failed to send command: %#04X %#04X %#04X error: %d", test_cmd1[0],
+		      test_cmd1[1], test_cmd1[2], ret);
 
 	/*wait for response*/
 	for (int delay = 0; delay < timeout_ms; delay++) {
@@ -129,8 +129,9 @@ ZTEST(embsys330_fp_tests, test_midi)
 	zassert_equal(data2_pass, recv_byte, "Two data MIDI command failed");
 
 	/*send command with two data bytes*/
-	zassert_equal(0, midi_send_command(test_cmd2[0], test_cmd2[1], 0x00),
-		      "Failed to send command: %#04X%#04X", test_cmd2[0], test_cmd2[1]);
+	ret = midi_send_command(test_cmd2[0], test_cmd2[1], 0x00);
+	zassert_equal(0, ret, "Failed to send command: %#04X %#04X error: %d", test_cmd2[0],
+		      test_cmd2[1], ret);
 
 	/*wait for response*/
 	for (int delay = 0; delay < timeout_ms; delay++) {
