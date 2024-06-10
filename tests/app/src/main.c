@@ -292,9 +292,8 @@ ZTEST(embsys330_fp_tests, test_iox)
 {
 
 	const uint8_t num_iox = 4;
-	//const uint16_t debug_val = 0x8001;
+	const uint16_t debug_val = 0x8001;
 	uint16_t data = 0;
-	uint8_t buffer[] = {0, 0};
 
 	/* test IO expander initialization */
 	int32_t ret = pcf8575_init();
@@ -307,12 +306,11 @@ ZTEST(embsys330_fp_tests, test_iox)
 	/* read bits off of each IOX */
 	for (uint8_t index = 0; index < num_iox; index++) {
 		/*clear data for each run*/
-		// data = 0;
+		data = 0;
 		uint8_t addr = index + 0x20; 
-		//ret = pcf8575_read(addr, &data);
-		ret = i2c2_read(buffer, 2, addr);
+		ret = pcf8575_read(addr, &data);
 		zassert_ok(ret, "Error during iox read at addr %#04x: %d", addr, ret);
-		// zassert_equal(debug_val, data, "Incorrect value read: %#06x Should be: %#06x", data,
-		//	      debug_val);
+		zassert_equal(debug_val, data, "Incorrect value read: %#06x Should be: %#06x", data,
+			      debug_val);
 	}
 }
