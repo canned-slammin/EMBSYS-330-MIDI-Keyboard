@@ -290,7 +290,15 @@ ZTEST(embsys330_fp_tests, test_midi)
 
 ZTEST(embsys330_fp_tests, test_iox) {
 
+	//const uint8_t num_iox = 4;
+	uint16_t data = 0;
+
+	/* test IO expander initialization */
 	int32_t ret = pcf8575_init();
 	zassert_ok(ret, "Failed to init I2C1 bus: %d", ret);
+
+	/* test input validation on read function*/
+	zassert_not_ok(pcf8575_read(0x28, &data), "Invalid read parameter: address");
+	zassert_not_ok(pcf8575_read(PCF_ADDR_20, NULL), "Invalid read parameter: NULL pointer");
 
 }
