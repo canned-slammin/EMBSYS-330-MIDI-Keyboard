@@ -288,10 +288,13 @@ ZTEST(embsys330_fp_tests, test_midi)
 #endif
 #endif
 
-ZTEST(embsys330_fp_tests, test_iox) {
+ZTEST(embsys330_fp_tests, test_iox)
+{
 
-	//const uint8_t num_iox = 4;
+	const uint8_t num_iox = 4;
+	//const uint16_t debug_val = 0x8001;
 	uint16_t data = 0;
+	uint8_t buffer[] = {0, 0};
 
 	/* test IO expander initialization */
 	int32_t ret = pcf8575_init();
@@ -301,4 +304,16 @@ ZTEST(embsys330_fp_tests, test_iox) {
 	zassert_not_ok(pcf8575_read(0x28, &data), "Invalid read parameter: address");
 	zassert_not_ok(pcf8575_read(PCF_ADDR_20, NULL), "Invalid read parameter: NULL pointer");
 
+	/* read bits off of each IOX */
+	for (uint8_t index = 0; index < num_iox; index++) {
+		/*clear data for each run*/
+		// data = 0;
+		uint8_t addr = index + 0x20; 
+		uint8_t r_addr = PCF_R_ADDR(addr);
+		//ret = pcf8575_read(addr, &data);
+		ret = i2c1_read(buffer, 2, r_addr);
+		zassert_ok(ret, "Error during iox read at addr %#04x: %d", r_addr, ret);
+		// zassert_equal(debug_val, data, "Incorrect value read: %#06x Should be: %#06x", data,
+		//	      debug_val);
+	}
 }
