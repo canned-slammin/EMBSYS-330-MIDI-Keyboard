@@ -309,10 +309,9 @@ ZTEST(embsys330_fp_tests, test_iox)
 		/*clear data for each run*/
 		// data = 0;
 		uint8_t addr = index + 0x20; 
-		uint8_t r_addr = PCF_R_ADDR(addr);
 		//ret = pcf8575_read(addr, &data);
-		ret = i2c1_read(buffer, 2, r_addr);
-		zassert_ok(ret, "Error during iox read at addr %#04x: %d", r_addr, ret);
+		ret = i2c2_read(buffer, 2, addr);
+		zassert_ok(ret, "Error during iox read at addr %#04x: %d", addr, ret);
 		// zassert_equal(debug_val, data, "Incorrect value read: %#06x Should be: %#06x", data,
 		//	      debug_val);
 	}
