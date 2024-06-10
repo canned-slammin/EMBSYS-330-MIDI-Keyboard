@@ -18,7 +18,11 @@
 #define DATA1_PASS      ((uint8_t) 0x03)
 #define DATA2_PASS      ((uint8_t) 0x07)
 #define UART4_TEST_BYTE ((uint8_t) 0xEF)
+#define LOW_CMD         ((uint8_t) 0x7A)
+#define HIGH_CMD        ((uint8_t) 0x61)
+#define BEEF_CMD        ((uint8_t) 0x62)
 #define BUF_SIZE        ((size_t) 10)
+#define NUM_OUTPUTS     (16u)
 
 const uint8_t test_cmd1[]   = {0x80, 0x01, 0x02};
 const uint8_t test_cmd2[]   = {0xC0, 0x30};
@@ -28,13 +32,36 @@ const uint8_t noteon_cmd[]  = {0x93, 0x18, 0x0A};
 const uint8_t noteoff_cmd[] = {0x84, 0x19, 0x0B};
 const uint8_t volume_cmd[]  = {0xB5, 0x07, 0x0C};
 
+const uint8_t low_array[]  = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const uint8_t high_array[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+const uint8_t beef_array[] = {1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1};
+const uint8_t pin_array[]  = {23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53};
+
+int8_t turn_on_outputs(const uint8_t array[]) {
+  
+  for (int index = 0; index < NUM_OUTPUTS; index++) {
+    digitalWrite(pin_array[index], array[index]);
+  }
+  
+  return 0;
+}
+
 void setup() {
   // initialize both serial ports:
   Serial.begin(115200);
   Serial1.begin(31250);
+
+  // initialize outputs
+  for (int index = 0; index < NUM_OUTPUTS; index++) {
+      pinMode(pin_array[index], OUTPUT);    
+  }
 }
 
 void loop() {
+
+  bool low_flag = false;
+  bool high_flag = false;
+  bool beef_flag = false;
 
   bool debug_flag = false;
   bool uart4_pass = false;
@@ -94,6 +121,18 @@ void loop() {
 
       if (byte == volume_cmd[index]) {
         volume_result |= bit(index);
+      }
+
+      if (byte == LOW_CMD) {
+        low_flag = true;
+      }
+
+      if (byte == HIGH_CMD) {
+        high_flag = true;
+      }
+
+      if (byte == BEEF_CMD) {
+        beef_flag = true;
       }
 
     }
@@ -165,6 +204,30 @@ void loop() {
     int bytes_written = Serial1.write(DATA2_PASS);
     Serial.print("Number of bytes written: ");
     Serial.println(bytes_written);
+  }
+
+  if (low_flag) {
+    Serial.println("Received Low Output command");
+    Serial.println("Setting all outputs low");
+    turn_on_outputs(low_array);
+    Serial.println("Outputs configured, sending ACK");
+    Serial1.write(LOW_CMD);    
+  }
+
+  if (high_flag) {
+    Serial.println("Received High Output command");
+    Serial.println("Setting all outputs high");
+    turn_on_outputs(high_array);
+    Serial.println("Outputs configured, sending ACK");
+    Serial1.write(HIGH_CMD);
+  }
+
+  if (beef_flag) {
+    Serial.println("Received beef command");
+    Serial.println("Setting beef");
+    turn_on_outputs(beef_array);
+    Serial.println("Outputs configured, sending ACK");
+    Serial1.write(BEEF_CMD);
   }
 
   delay(10);

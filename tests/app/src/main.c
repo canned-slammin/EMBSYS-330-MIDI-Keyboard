@@ -290,10 +290,22 @@ ZTEST(embsys330_fp_tests, test_midi)
 
 ZTEST(embsys330_fp_tests, test_iox)
 {
-
+	const uint32_t timeout_ms = 5000;
 	const uint8_t num_iox = 4;
-	const uint16_t debug_val = 0x8001;
+	const uint16_t low_val = 0x0000;
+	const uint16_t high_val = 0xFFFF;
+	const uint16_t beef = 0xBEEF;
+
+	const uint8_t low_cmd = 0x7A;
+	const uint8_t high_cmd = 0x61;
+	const uint8_t beef_cmd = 0x62;
+
+	uint32_t baud = 31250;
+
 	uint16_t data = 0;
+	uint8_t recv_byte = 0x00;
+
+	zassert_equal(0, uart4_configure_dev(baud), "Failed to configure UART4");
 
 	/* test IO expander initialization */
 	int32_t ret = pcf8575_init();
@@ -303,14 +315,90 @@ ZTEST(embsys330_fp_tests, test_iox)
 	zassert_not_ok(pcf8575_read(0x28, &data), "Invalid read parameter: address");
 	zassert_not_ok(pcf8575_read(PCF_ADDR_20, NULL), "Invalid read parameter: NULL pointer");
 
-	/* read bits off of each IOX */
+	/*send command to turn all inputs off*/
+	zassert_equal(0, uart4_send_byte(low_cmd), "Failed to send byte");
+
+	/*wait for response*/
+	for (int delay = 0; delay < timeout_ms; delay++) {
+		ret = uart4_recv_byte(&recv_byte);
+		if (ret != 0) {
+			k_sleep(K_MSEC(1));
+		} else {
+			break;
+		}
+	}
+
+	/*check if low command was received successfully by test arduino*/
+	zassert_equal(0, ret, "Failed to receive low_cmd byte for low_cmd: %d", ret);
+	zassert_equal(low_cmd, recv_byte, "Low command failed: %#04x", recv_byte);
+
+	/* read all inputs low */
 	for (uint8_t index = 0; index < num_iox; index++) {
 		/*clear data for each run*/
 		data = 0;
-		uint8_t addr = index + 0x20; 
+		uint8_t addr = index + 0x20;
 		ret = pcf8575_read(addr, &data);
-		zassert_ok(ret, "Error during iox read at addr %#04x: %d", addr, ret);
-		zassert_equal(debug_val, data, "Incorrect value read: %#06x Should be: %#06x", data,
-			      debug_val);
+		zassert_ok(ret, "Error during iox read low at addr %#04x: %d", addr, ret);
+		zassert_equal(low_val, data,
+			      "Incorrect value read at addr %#04x: %#06x Should be: %#06x", addr,
+			      data, low_val);
+	}
+
+	/*send command to turn all inputs on*/
+	zassert_equal(0, uart4_send_byte(high_cmd), "Failed to send high cmd byte");
+
+	/*wait for response*/
+	for (int delay = 0; delay < timeout_ms; delay++) {
+		ret = uart4_recv_byte(&recv_byte);
+		if (ret != 0) {
+			k_sleep(K_MSEC(1));
+		} else {
+			break;
+		}
+	}
+
+	/*check if high command was received successfully by test arduino*/
+	zassert_equal(0, ret, "Failed to receive high_cmd byte for high_cmd: %d", ret);
+	zassert_equal(high_cmd, recv_byte, "High command failed: %#04x", recv_byte);
+
+	/* read all inputs high */
+	for (uint8_t index = 0; index < num_iox; index++) {
+		/*clear data for each run*/
+		data = 0;
+		uint8_t addr = index + 0x20;
+		ret = pcf8575_read(addr, &data);
+		zassert_ok(ret, "Error during iox read high at addr %#04x: %d", addr, ret);
+		zassert_equal(high_val, data,
+			      "Incorrect value read at addr %#04x: %#06x Should be: %#06x", data,
+			      high_val);
+	}
+
+	/*send command to beef*/
+	zassert_equal(0, uart4_send_byte(beef_cmd), "Failed to send beef cmd byte");
+
+	/*wait for response*/
+	for (int delay = 0; delay < timeout_ms; delay++) {
+		ret = uart4_recv_byte(&recv_byte);
+		if (ret != 0) {
+			k_sleep(K_MSEC(1));
+		} else {
+			break;
+		}
+	}
+
+	/*check if beef command was received successfully by test arduino*/
+	zassert_equal(0, ret, "Failed to receive beef_cmd byte for beef_cmd: %d", ret);
+	zassert_equal(beef_cmd, recv_byte, "didn't beef: %#04x", recv_byte);
+
+	/* read 'em and beef */
+	for (uint8_t index = 0; index < num_iox; index++) {
+		/*clear data for each run*/
+		data = 0;
+		uint8_t addr = index + 0x20;
+		ret = pcf8575_read(addr, &data);
+		zassert_ok(ret, "Error during iox read beef at addr %#04x: %d", addr, ret);
+		zassert_equal(beef, data,
+			      "Incorrect value read at addr %#04x: %#06x Should be: %#06x", addr,
+			      data, beef);
 	}
 }
