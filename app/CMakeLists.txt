@@ -11,6 +11,10 @@ target_sources(app PRIVATE src/counter.c)
 target_sources(app PRIVATE src/uart4.c)
 target_sources(app PRIVATE src/midi.c)
 target_sources(app PRIVATE src/pcf8575.c)
+target_sources(app PRIVATE src/midi_handler.c)
+target_sources(app PRIVATE src/smf_defer.c)
+target_sources(app PRIVATE src/smf_event.c)
+target_sources(app PRIVATE src/smf_timer.c)
 target_sources(app PRIVATE src/main.c)
 
 

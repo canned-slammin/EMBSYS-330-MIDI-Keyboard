@@ -13,5 +13,6 @@ int main(void)
 {
 	printk("EMBSYS 330 Final Project: MIDI Keyboard\r\n");
 	printk("Sam Burner - June 2024\r\n");
+	midi_thread_run();
 	return 0;
 }

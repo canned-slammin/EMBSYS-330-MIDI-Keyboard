@@ -26,7 +26,5 @@ enum midi_events {
 
 /* event queue to post messages to */
 extern struct smf_event_queue midi_thread_event_queue;
-/* timer for this thread */
-extern struct smf_timer midi_thread_reminder_timer;
 
-void traffic_thread_run(void);
+void midi_thread_run(void);
