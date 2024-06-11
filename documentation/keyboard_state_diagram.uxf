@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <diagram program="umlet" version="15.1">
   <help_text>// Uncomment the following line to change the fontsize and font:
-fontsize=11
-fontfamily=Monospaced //possible: SansSerif,Serif,Monospaced
+fontsize=10
+// fontfamily=SansSerif //possible: SansSerif,Serif,Monospaced
 
 
 //////////////////////////////////////////////////////////////////////////////////////////////
@@ -35,6 +35,10 @@ fontfamily=Monospaced //possible: SansSerif,Serif,Monospaced
     </coordinates>
     <panel_attributes>Started
 --
+
+
+
+
 
 
 
