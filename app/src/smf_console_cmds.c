@@ -8,6 +8,7 @@
 #include <zephyr/shell/shell.h>
 #include "smf_event.h"
 #include "midi_handler.h"
+#include "menus.h"
 #include "smf_timer.h"
 #include <stdlib.h>
 #include <ctype.h>
@@ -33,6 +34,16 @@ static int cmd_smf_event(const struct shell *sh, size_t argc, char **argv)
 		event.event_id = PREV_KEY_INSTR;
 	} else if (strcmp(argv[1], "prevdrum") == 0) {
 		event.event_id = PREV_DRUM_INSTR;
+	} else if (strcmp(argv[1], "timer") == 0) {
+		event.event_id = SMF_EVENT_TIMER_EXPIRED;
+	} else if (strcmp(argv[1], "label_key") == 0) {
+		event.event_id = CHANGE_K_INSTR_LABEL;
+	} else if (strcmp(argv[1], "label_drum") == 0) {
+		event.event_id = CHANGE_D_INSTR_LABEL;
+	} else if (strcmp(argv[1], "nextmenu") == 0) {
+		event.event_id = MENU_NEXT;
+	} else if (strcmp(argv[1], "prevmenu") == 0) {
+		event.event_id = MENU_PREV;
 	} else {
 		shell_error(sh, "Invalid argument %s", argv[1]);
 		return -1;

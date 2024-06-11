@@ -1,5 +1,6 @@
 
 #include "midi_handler.h"
+#include "menus.h"
 #include <zephyr/kernel.h>
 #include <zephyr/smf.h>
 #include <stdbool.h>

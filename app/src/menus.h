@@ -1,0 +1,28 @@
+/*
+ * Re-used code that is originally:
+ * Copyright (c) 2024 Glenn Andrews
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#pragma once
+
+#include "smf_event.h"
+
+#define MENUS_THREAD_STACK_SIZE          1024
+#define MENUS_THREAD_PRIORITY            7
+#define MENUS_THREAD_EVENT_QUEUE_SIZE    10
+#define MENUS_THREAD_REMINDER_QUEUE_SIZE 10
+#define MENUS_THREAD_DEFER_QUEUE_SIZE    5
+
+enum menus_events {
+	CHANGE_K_INSTR_LABEL,
+	CHANGE_D_INSTR_LABEL,
+    MENU_NEXT,
+    MENU_PREV,
+};
+
+/* event queue to post messages to */
+extern struct smf_event_queue menus_thread_event_queue;
+
+void menus_thread_run(void);
