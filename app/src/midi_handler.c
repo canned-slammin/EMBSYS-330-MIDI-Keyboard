@@ -24,15 +24,45 @@ static const struct smf_state midi_states[];
 struct smf_event_queue midi_thread_event_queue;
 
 /********* 	STATE_MIDI_HANDLER*********/
-static void midi_handler_entry(void *o) {
+static void midi_handler_entry(void *o)
+{
 	LOG_INF("midi_handler_entry");
 }
 
-static void midi_handler_run(void *o) {
+static void midi_handler_run(void *o)
+{
 	LOG_INF("midi_handler_run");
+	struct midi_s_object *obj = (struct midi_s_object *)o;
+	switch (obj->event.event_id) {
+	case KEYSET_UPDATE:
+		LOG_INF("midi_handler received KEYSET_UPDATE");
+		smf_set_handled(SMF_CTX(obj));
+		break;
+	case PLAY_DRUMPAD:
+		LOG_INF("midi_handler received PLAY_DRUMPAD");
+		smf_set_handled(SMF_CTX(obj));
+		break;
+	case NEXT_KEY_INSTR:
+		LOG_INF("midi_handler received NEXT_KEY_INSTR");
+		smf_set_handled(SMF_CTX(obj));
+		break;
+	case NEXT_DRUM_INSTR:
+		LOG_INF("midi_handler received NEXT_DRUM_INSTR");
+		smf_set_handled(SMF_CTX(obj));
+		break;
+	case PREV_KEY_INSTR:
+		LOG_INF("midi_handler received PREV_KEY_INSTR");
+		smf_set_handled(SMF_CTX(obj));
+		break;
+	case PREV_DRUM_INSTR:
+		LOG_INF("midi_handler received PREV_DRUM_INSTR");
+		smf_set_handled(SMF_CTX(obj));
+		break;
+	}
 }
 
-static void midi_handler_exit(void *o) {
+static void midi_handler_exit(void *o)
+{
 	LOG_INF("midi_handler_exit");
 }
 
