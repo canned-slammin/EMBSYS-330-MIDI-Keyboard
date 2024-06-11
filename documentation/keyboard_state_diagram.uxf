@@ -2,7 +2,7 @@
 <diagram program="umlet" version="15.1">
   <help_text>// Uncomment the following line to change the fontsize and font:
 fontsize=10
-// fontfamily=SansSerif //possible: SansSerif,Serif,Monospaced
+fontfamily=Monospaced //possible: SansSerif,Serif,Monospaced
 
 
 //////////////////////////////////////////////////////////////////////////////////////////////
@@ -203,9 +203,7 @@ valign=top
     </coordinates>
     <panel_attributes>MIDIHandler
 --
-KEYSET_UPDATE/         take i2c1_semaphore
-                       read keysets[obj-&gt;keyset_index].io_expander
-                       give i2c1_semaphore
+KEYSET_UPDATE/         read keysets[obj-&gt;keyset_index].io_expander
                        compare io_expander bitfile to keyset bitfield
                        update keys in keyset that changed
                    
@@ -225,7 +223,7 @@ NEXT_DRUM_INSTR/  change_instrument(++drumpads[obj-&gt;drumpad_index].instrument
                                    drumpads[obj-&gt;drumpad_index].channel,
                                    drumpads[obj-&gt;drumpad_index].bank)
                        
-                 Send(CHANGE_D_INSTR_LABEL,
+                  Send(CHANGE_D_INSTR_LABEL,
                       InstrumentMenu, 
                       obj-&gt;drumpad_index,
                       drumpads[obj-&gt;drumpad_index].bank,

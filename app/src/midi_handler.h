@@ -16,7 +16,7 @@
 #define MIDI_THREAD_DEFER_QUEUE_SIZE    5
 
 enum midi_events {
-	KEYSET_UPDATE,
+	KEYSET_UPDATE, // TODO did that thing you deleted actually need to be here?
 	PLAY_DRUMPAD,
 	NEXT_KEY_INSTR,
 	NEXT_DRUM_INSTR,
