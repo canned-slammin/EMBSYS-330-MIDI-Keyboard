@@ -185,9 +185,7 @@ valign=top
 entry/ start timer(GRAPHICS_PERIOD)
 
 WAIT_TIMER / stop timer
-             take i2c1_semaphore
              lv_task_handler()
-             give i2c1_semaphore
              start timer(GRAPHICS_PERIOD)
 valign=top
 </panel_attributes>

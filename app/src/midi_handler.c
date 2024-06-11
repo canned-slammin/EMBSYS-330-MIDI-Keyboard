@@ -45,18 +45,22 @@ static void midi_handler_run(void *o)
 		break;
 	case NEXT_KEY_INSTR:
 		LOG_INF("midi_handler received NEXT_KEY_INSTR");
+		// TODO Send change request to Menus
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case NEXT_DRUM_INSTR:
 		LOG_INF("midi_handler received NEXT_DRUM_INSTR");
+		// TODO Send change request to Menus
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case PREV_KEY_INSTR:
 		LOG_INF("midi_handler received PREV_KEY_INSTR");
+		// TODO Send change request to Menus
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case PREV_DRUM_INSTR:
 		LOG_INF("midi_handler received PREV_DRUM_INSTR");
+		// TODO Send change request to Menus
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	}

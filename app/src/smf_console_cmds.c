@@ -17,6 +17,8 @@
 static int cmd_smf_event(const struct shell *sh, size_t argc, char **argv)
 {
 	struct smf_event event;
+	bool menus_q = false;
+	int rc = 0;
 
 	for (int i = 0; argv[1][i]; i++) {
 		argv[1][i] = tolower(argv[1][i]);
@@ -36,25 +38,40 @@ static int cmd_smf_event(const struct shell *sh, size_t argc, char **argv)
 		event.event_id = PREV_DRUM_INSTR;
 	} else if (strcmp(argv[1], "timer") == 0) {
 		event.event_id = SMF_EVENT_TIMER_EXPIRED;
+		menus_q = true;
 	} else if (strcmp(argv[1], "label_key") == 0) {
 		event.event_id = CHANGE_K_INSTR_LABEL;
+		menus_q = true;
 	} else if (strcmp(argv[1], "label_drum") == 0) {
 		event.event_id = CHANGE_D_INSTR_LABEL;
+		menus_q = true;
 	} else if (strcmp(argv[1], "nextmenu") == 0) {
 		event.event_id = MENU_NEXT;
+		menus_q = true;
 	} else if (strcmp(argv[1], "prevmenu") == 0) {
 		event.event_id = MENU_PREV;
+		menus_q = true;
 	} else {
 		shell_error(sh, "Invalid argument %s", argv[1]);
 		return -1;
 	}
 
-	int rc = smf_event_post_external_event(&midi_thread_event_queue, &event);
-	if (0 == rc) {
-		shell_print(sh, "Event %s posted", argv[1]);
+	if (menus_q) {
+		rc = smf_event_post_external_event(&menus_thread_event_queue, &event);
+		if (0 == rc) {
+			shell_print(sh, "Event %s posted", argv[1]);
+		} else {
+			shell_error(sh, "error posting event: %d", rc);
+		}
 	} else {
-		shell_error(sh, "error posting event: %d", rc);
+		rc = smf_event_post_external_event(&midi_thread_event_queue, &event);
+		if (0 == rc) {
+			shell_print(sh, "Event %s posted", argv[1]);
+		} else {
+			shell_error(sh, "error posting event: %d", rc);
+		}
 	}
+
 	return rc;
 }
 
