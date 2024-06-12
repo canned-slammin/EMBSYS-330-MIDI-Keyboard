@@ -26,6 +26,7 @@ static int cmd_smf_event(const struct shell *sh, size_t argc, char **argv)
 
 	if (strcmp(argv[1], "keyset") == 0) {
 		event.event_id = KEYSET_UPDATE;
+		event.instr_index = 0x02;
 	} else if (strcmp(argv[1], "drumpad") == 0) {
 		event.event_id = PLAY_DRUMPAD;
 	} else if (strcmp(argv[1], "nextkey") == 0) {

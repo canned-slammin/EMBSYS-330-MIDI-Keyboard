@@ -6,6 +6,7 @@
 #include <stdbool.h>
 #include <zephyr/logging/log.h>
 #include "midi.h"
+#include "pcf8575.h"
 
 LOG_MODULE_REGISTER(midi_handler);
 
@@ -71,8 +72,6 @@ int8_t keyset_init_to_default(struct Keyset *keyset, uint8_t iox_addr, uint8_t c
 	return 0;
 }
 
-// TODO init drumpads
-
 int8_t send_instr_change(struct midi_s_object *obj, enum menus_events event_id,
 			 struct smf_event_queue *event_queue)
 {
@@ -99,6 +98,8 @@ static void midi_handler_run(void *o)
 	switch (obj->event.event_id) {
 	case KEYSET_UPDATE:
 		LOG_INF("midi_handler received KEYSET_UPDATE");
+		// TODO read keyset[obj->index]
+		// TODO compare bitfields and update keys
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case PLAY_DRUMPAD:
@@ -167,10 +168,27 @@ void midi_thread(void *arg1, void *arg2, void *arg3)
 		LOG_ERR("Could not initialize event queue");
 	}
 
-	for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
+	int err = pcf8575_init();
+	if (err) {
+		LOG_ERR("Failed to initialize IO Expanders: %d", err);
+	}
+	err = uart4_configure_dev(MIDI_BAUDRATE);
+	if (err) {
+		LOG_ERR("Failed to configure UART4 port: %d", err);
 	}
 
-	/* initialize drumpad structures */
+	/* initialize keyset structures */
+	for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
+		err = keyset_init_to_default(&keysets[index], (PCF_ADDR_20 + index), index,
+					     keyset_notes[index]);
+		if (err) {
+			LOG_ERR("Error while initializing keyset index %d: %d", index, err);
+		} else {
+			LOG_INF("Configured keyset %d to iox %#04x", index, keysets[index].iox_addr);
+		}
+	}
+
+	/* TODO initialize drumpad structures */
 
 	smf_set_initial(SMF_CTX(&midi_s_object), &midi_states[STATE_MIDI_HANDLER]);
 	while (1) {
