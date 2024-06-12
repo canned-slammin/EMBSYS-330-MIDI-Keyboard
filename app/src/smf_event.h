@@ -19,6 +19,9 @@ struct smf_event_queue {
 
 struct smf_event {
 	uint32_t event_id;
+	uint8_t instr_index;
+	uint8_t instrument;
+	uint8_t bank;
 } __attribute__((aligned(4)));
 
 enum smf_event_default_events {

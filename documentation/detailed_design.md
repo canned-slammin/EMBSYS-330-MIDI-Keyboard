@@ -354,15 +354,17 @@ int8_t uart_send_message(const struct device uart_dev, uint8_t[] msg_buf)
 `CHANGE_K_INSTR_LABEL`  
 `CHANGE_D_INSTR_LABEL`  
 
-### Keyset
-`struct device dev_iox`  
-`uint16_t key_state`  
-`uint8_t[16] notes`  
-`uint8_t channel`  
-`uint8_t bank`  
-`uint8_t instrument`  
-`uint8_t volume`  
-`uint8_t velocity`  
+### Keyset 
+typedef struct keyset {
+	uint16_t key_states;
+	uint8_t notes[16];
+	uint8_t iox_add;
+	uint8_t channel;
+	uint8_t bank;
+	uint8_t instrument;
+	uint8_t volume;
+	uint8_t velocity;
+};
 
 ### Drumpad
 `uint8_t note`  

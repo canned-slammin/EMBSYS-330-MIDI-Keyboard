@@ -5,24 +5,71 @@
 #include <zephyr/smf.h>
 #include <stdbool.h>
 #include <zephyr/logging/log.h>
+#include "midi.h"
 
 LOG_MODULE_REGISTER(midi_handler);
 
 struct midi_s_object {
 	struct smf_ctx ctx;
 	struct smf_event event;
-	uint8_t drumpad_index;
-	uint8_t keyset_index;
-	uint8_t bank;
-	uint8_t instrument;
 } midi_s_object;
 
 enum midi_states {
 	STATE_MIDI_HANDLER,
 };
 
+/*TODO verify against actual keyboard*/
+uint8_t keyset_notes[4][16] = {
+	{20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35},
+	{35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50},
+	{51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66},
+	{67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82},
+};
+
+/* forward declarations */
 static const struct smf_state midi_states[];
+Keyset keysets[NUM_OF_KEYSETS];
+Drumpad drumpads[NUM_OF_DRUMPADS];
+
+/* declare event queue */
 struct smf_event_queue midi_thread_event_queue;
+
+/* helpful functions */
+int8_t keyset_init_to_default(struct Keyset *keyset, uint8_t iox_addr, uint8_t channel,
+			      uint8_t notes[])
+{
+
+	int8_t ret = 0;
+
+	keyset->bank = MIDI_MELODY_BANK;
+	keyset->channel = channel;
+	keyset->instrument = DEFAULT_MIDI_INSTRUMENT;
+	keyset->iox_addr = iox_addr;
+	keyset->key_states = 0x0000;
+	keyset->velocity = DEFAULT_MIDI_VELOCITY;
+	keyset->volume = DEFAULT_MIDI_VOLUME;
+
+	for (uint8_t index = 0; index < NUM_OF_KEYSET_NOTES; index++) {
+		keyset->notes[index] = notes[index];
+	}
+
+	ret = midi_set_bank(keyset->channel, keyset->bank);
+	if (ret) {
+		return ret;
+	}
+
+	ret = midi_set_instrument(keyset->channel, keyset->instrument);
+	if (ret) {
+		return ret;
+	}
+
+	ret = midi_set_volume(keyset->channel, keyset->volume);
+	if (ret) {
+		return ret;
+	}
+
+	return 0;
+}
 
 /********* 	STATE_MIDI_HANDLER*********/
 static void midi_handler_entry(void *o)
@@ -45,7 +92,13 @@ static void midi_handler_run(void *o)
 		break;
 	case NEXT_KEY_INSTR:
 		LOG_INF("midi_handler received NEXT_KEY_INSTR");
-		// TODO Send change request to Menus
+		LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.bank,
+			obj->event.instr_index, obj->event.instrument);
+		struct smf_event event = {.event_id = CHANGE_K_INSTR_LABEL,
+					  .bank = obj->event.bank,
+					  .instr_index = obj->event.instr_index,
+					  .instrument = obj->event.instrument};
+		smf_event_post_external_event(&menus_thread_event_queue, &event);
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case NEXT_DRUM_INSTR:
@@ -92,6 +145,11 @@ void midi_thread(void *arg1, void *arg2, void *arg3)
 				 MIDI_THREAD_REMINDER_QUEUE_SIZE)) {
 		LOG_ERR("Could not initialize event queue");
 	}
+
+	for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
+	}
+
+	/* initialize drumpad structures */
 
 	smf_set_initial(SMF_CTX(&midi_s_object), &midi_states[STATE_MIDI_HANDLER]);
 	while (1) {

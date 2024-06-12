@@ -30,6 +30,9 @@ static int cmd_smf_event(const struct shell *sh, size_t argc, char **argv)
 		event.event_id = PLAY_DRUMPAD;
 	} else if (strcmp(argv[1], "nextkey") == 0) {
 		event.event_id = NEXT_KEY_INSTR;
+		event.bank = 0x79;
+		event.instr_index = 0x02;
+		event.instrument = 0x03;
 	} else if (strcmp(argv[1], "nextdrum") == 0) {
 		event.event_id = NEXT_DRUM_INSTR;
 	} else if (strcmp(argv[1], "prevkey") == 0) {

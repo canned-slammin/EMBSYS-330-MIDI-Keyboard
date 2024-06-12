@@ -171,6 +171,7 @@ typedef struct {
 	uint8_t index;
 } Instrument;
 
+
 int8_t midi_init(void);
 int8_t midi_send_command(uint8_t cmd_byte, uint8_t data_byte1, uint8_t data_byte2);
 int8_t midi_set_bank(uint8_t channel, uint8_t bank);

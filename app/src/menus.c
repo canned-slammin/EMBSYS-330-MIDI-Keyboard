@@ -11,10 +11,6 @@ LOG_MODULE_REGISTER(menus);
 struct menus_s_object {
 	struct smf_ctx ctx;
 	struct smf_event event;
-	uint8_t drumpad_index;
-	uint8_t keyset_index;
-	uint8_t bank;
-	uint8_t instrument;
 } menus_s_object;
 
 enum menus_states {
