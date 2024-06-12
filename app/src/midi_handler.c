@@ -92,28 +92,47 @@ static void midi_handler_run(void *o)
 		break;
 	case NEXT_KEY_INSTR:
 		LOG_INF("midi_handler received NEXT_KEY_INSTR");
+		// TODO D.R.Y.
 		LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.bank,
 			obj->event.instr_index, obj->event.instrument);
-		struct smf_event event = {.event_id = CHANGE_K_INSTR_LABEL,
+		struct smf_event nkevent = {.event_id = CHANGE_K_INSTR_LABEL,
 					  .bank = obj->event.bank,
 					  .instr_index = obj->event.instr_index,
 					  .instrument = obj->event.instrument};
-		smf_event_post_external_event(&menus_thread_event_queue, &event);
+		smf_event_post_external_event(&menus_thread_event_queue, &nkevent);
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case NEXT_DRUM_INSTR:
 		LOG_INF("midi_handler received NEXT_DRUM_INSTR");
-		// TODO Send change request to Menus
+		LOG_INF("Instrument: %#04x bank: %#04x, drumpad index: %#04x", obj->event.bank,
+			obj->event.instr_index, obj->event.instrument);
+		struct smf_event ndevent = {.event_id = CHANGE_D_INSTR_LABEL,
+					  .bank = obj->event.bank,
+					  .instr_index = obj->event.instr_index,
+					  .instrument = obj->event.instrument};
+		smf_event_post_external_event(&menus_thread_event_queue, &ndevent);
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case PREV_KEY_INSTR:
 		LOG_INF("midi_handler received PREV_KEY_INSTR");
-		// TODO Send change request to Menus
+		LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.bank,
+			obj->event.instr_index, obj->event.instrument);
+		struct smf_event pkevent = {.event_id = CHANGE_K_INSTR_LABEL,
+					  .bank = obj->event.bank,
+					  .instr_index = obj->event.instr_index,
+					  .instrument = obj->event.instrument};
+		smf_event_post_external_event(&menus_thread_event_queue, &pkevent);
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case PREV_DRUM_INSTR:
 		LOG_INF("midi_handler received PREV_DRUM_INSTR");
-		// TODO Send change request to Menus
+		LOG_INF("Instrument: %#04x bank: %#04x, drumpad index: %#04x", obj->event.bank,
+			obj->event.instr_index, obj->event.instrument);
+		struct smf_event pdevent = {.event_id = CHANGE_D_INSTR_LABEL,
+					  .bank = obj->event.bank,
+					  .instr_index = obj->event.instr_index,
+					  .instrument = obj->event.instrument};
+		smf_event_post_external_event(&menus_thread_event_queue, &pdevent);
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	}
