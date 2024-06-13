@@ -84,6 +84,39 @@ int8_t send_instr_change(struct midi_s_object *obj, enum menus_events event_id,
 	return smf_event_post_external_event(event_queue, &event);
 }
 
+int8_t update_keyset(struct Keyset *keyset)
+{
+
+	/*get current key status bitfield*/
+	uint16_t key_data = 0;
+	int32_t err = pcf8575_read(keyset->iox_addr, &key_data);
+	if (err) {
+		return err;
+	}
+
+	/*create bitfield comparison of new states and previous states*/
+	uint16_t update = key_data ^ keyset->key_states;
+
+	LOG_INF("Read key states: %#06x", key_data);
+	LOG_INF("Prev key states: %#06x", keyset->key_states);
+	LOG_INF("Bits to update:  %#06x", update);
+
+	/*if there was a change in state, send MIDI command to turn on/off corresponding note*/
+	for (int index = 0; index < NUM_OF_KEYSET_NOTES; index++) {
+		uint16_t update_bit = update & BIT(index);
+		uint16_t on_bit = (key_data & BIT(index)) >> index;
+		if (update_bit) {
+			midi_set_note(keyset->channel, keyset->notes[index], keyset->velocity,
+				      on_bit);
+		}
+	}
+
+	/*update states*/
+	keyset->key_states = key_data;
+
+	return 0;
+}
+
 /********* 	STATE_MIDI_HANDLER*********/
 static void midi_handler_entry(void *o)
 {
@@ -98,8 +131,7 @@ static void midi_handler_run(void *o)
 	switch (obj->event.event_id) {
 	case KEYSET_UPDATE:
 		LOG_INF("midi_handler received KEYSET_UPDATE");
-		// TODO read keyset[obj->index]
-		// TODO compare bitfields and update keys
+		update_keyset(&keysets[obj->event.instr_index]);
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case PLAY_DRUMPAD:
@@ -184,7 +216,8 @@ void midi_thread(void *arg1, void *arg2, void *arg3)
 		if (err) {
 			LOG_ERR("Error while initializing keyset index %d: %d", index, err);
 		} else {
-			LOG_INF("Configured keyset %d to iox %#04x", index, keysets[index].iox_addr);
+			LOG_INF("Configured keyset %d to iox %#04x", index,
+				keysets[index].iox_addr);
 		}
 	}
 
