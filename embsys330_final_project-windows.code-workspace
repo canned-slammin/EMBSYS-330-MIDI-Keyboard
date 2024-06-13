@@ -50,7 +50,8 @@
 			"stdbool.h": "c",
 			"stdint.h": "c",
 			"i2c.h": "c",
-			"uart4.h": "c"
+			"uart4.h": "c",
+			"xiosbase": "c"
 		},
 
 		"stm32-for-vscode.makePath": false,

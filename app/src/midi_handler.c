@@ -29,7 +29,7 @@ uint8_t keyset_notes[4][16] = {
 
 /*keyset interrupt callback declarations*/
 const struct device *const dev_gpioc = DEVICE_DT_GET(DT_NODELABEL(gpioc));
-//static struct gpio_callback keyset_0_int; // TODO can these be in an array?
+static struct gpio_callback keyset_1_interrupt; // TODO can these be in an array?
 
 /* forward declarations */
 static const struct smf_state midi_states[];
@@ -40,13 +40,17 @@ Drumpad drumpads[NUM_OF_DRUMPADS];
 struct smf_event_queue midi_thread_event_queue;
 
 /*keyset interrupt callbacks*/
-void keyset_0_callback(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
+void keyset_1_callback(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
 {
-	// TODO enqeue a keyset event
+	struct smf_event event = {
+		.event_id = KEYSET_UPDATE,
+		.instr_index = 0x01
+	};
+	smf_event_post_reminder(&midi_thread_event_queue, &event);
 }
 
 /* helpful functions */
-int8_t gpio_init_interrupts(void) {
+int gpio_init_interrupts(void) {
 
 	if (dev_gpioc == NULL) {
 		LOG_ERR("GPIOC device is NULL");
@@ -56,6 +60,15 @@ int8_t gpio_init_interrupts(void) {
 		LOG_ERR("GPIOC device not ready");
 		return -2;
 	}
+
+	/* register keyset 1 callback*/
+	int err = gpio_pin_configure(dev_gpioc, GPIO_PIN_1, GPIO_INT_EDGE_FALLING);
+	if (err) {
+		return err;
+	}
+
+	gpio_init_callback(&keyset_1_interrupt, keyset_1_callback, GPIO_PIN_1);
+	gpio_add_callback(dev_gpioc, &keyset_1_interrupt);
 
 	return 0;
 
