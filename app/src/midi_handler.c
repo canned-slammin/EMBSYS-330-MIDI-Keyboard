@@ -62,12 +62,12 @@ int gpio_init_interrupts(void) {
 	}
 
 	/* register keyset 1 callback*/
-	int err = gpio_pin_configure(dev_gpioc, GPIO_PIN_1, GPIO_INT_EDGE_FALLING);
+	int err = gpio_pin_configure(dev_gpioc, GPIO_PIN_4, GPIO_INT_EDGE_TO_INACTIVE);
 	if (err) {
 		return err;
 	}
 
-	gpio_init_callback(&keyset_1_interrupt, keyset_1_callback, GPIO_PIN_1);
+	gpio_init_callback(&keyset_1_interrupt, keyset_1_callback, GPIO_PIN_4);
 	gpio_add_callback(dev_gpioc, &keyset_1_interrupt);
 
 	return 0;
