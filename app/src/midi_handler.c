@@ -27,6 +27,10 @@ uint8_t keyset_notes[4][16] = {
 	{67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82},
 };
 
+/*keyset interrupt callback declarations*/
+const struct device *const dev_gpioc = DEVICE_DT_GET(DT_NODELABEL(gpioc));
+//static struct gpio_callback keyset_0_int; // TODO can these be in an array?
+
 /* forward declarations */
 static const struct smf_state midi_states[];
 Keyset keysets[NUM_OF_KEYSETS];
@@ -35,7 +39,28 @@ Drumpad drumpads[NUM_OF_DRUMPADS];
 /* declare event queue */
 struct smf_event_queue midi_thread_event_queue;
 
+/*keyset interrupt callbacks*/
+void keyset_0_callback(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
+{
+	// TODO enqeue a keyset event
+}
+
 /* helpful functions */
+int8_t gpio_init_interrupts(void) {
+
+	if (dev_gpioc == NULL) {
+		LOG_ERR("GPIOC device is NULL");
+		return -1;
+	}
+	if (!device_is_ready(dev_gpioc)) {
+		LOG_ERR("GPIOC device not ready");
+		return -2;
+	}
+
+	return 0;
+
+} 
+
 int8_t keyset_init_to_default(struct Keyset *keyset, uint8_t iox_addr, uint8_t channel,
 			      uint8_t notes[])
 {
@@ -208,6 +233,14 @@ void midi_thread(void *arg1, void *arg2, void *arg3)
 	if (err) {
 		LOG_ERR("Failed to configure UART4 port: %d", err);
 	}
+	
+	/* initialize GPIO interrupts */
+	if (gpio_init_interrupts()) {
+		LOG_ERR("Failed to initialize GPIO interrupts");
+	}
+	else {
+		LOG_INF("GPIO interrupts initialized");
+	}
 
 	/* initialize keyset structures */
 	for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
@@ -220,6 +253,7 @@ void midi_thread(void *arg1, void *arg2, void *arg3)
 				keysets[index].iox_addr);
 		}
 	}
+
 
 	/* TODO initialize drumpad structures */
 
