@@ -3,8 +3,9 @@
 #include "menus.h"
 #include <zephyr/kernel.h>
 #include <zephyr/smf.h>
-#include <stdbool.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/drivers/gpio.h>
+#include <stdbool.h>
 #include "midi.h"
 #include "pcf8575.h"
 
@@ -42,15 +43,13 @@ struct smf_event_queue midi_thread_event_queue;
 /*keyset interrupt callbacks*/
 void keyset_1_callback(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
 {
-	struct smf_event event = {
-		.event_id = KEYSET_UPDATE,
-		.instr_index = 0x01
-	};
+	struct smf_event event = {.event_id = KEYSET_UPDATE, .instr_index = 0x01};
 	smf_event_post_reminder(&midi_thread_event_queue, &event);
 }
 
 /* helpful functions */
-int gpio_init_interrupts(void) {
+int gpio_init_interrupts(void)
+{
 
 	if (dev_gpioc == NULL) {
 		LOG_ERR("GPIOC device is NULL");
@@ -62,17 +61,22 @@ int gpio_init_interrupts(void) {
 	}
 
 	/* register keyset 1 callback*/
-	int err = gpio_pin_configure(dev_gpioc, GPIO_PIN_4, GPIO_INT_EDGE_TO_INACTIVE);
+	int err = gpio_pin_configure(dev_gpioc, GPIO_PIN_4, GPIO_INPUT);
 	if (err) {
+		LOG_ERR("Failed to configure PC4 as an input: %d", err);
+		return err;
+	}
+	err = gpio_pin_interrupt_configure(dev_gpioc, GPIO_PIN_4, GPIO_INT_EDGE_TO_INACTIVE);
+	if (err) {
+		LOG_ERR("Failed to configure interrupt on PC4: %d", err);
 		return err;
 	}
 
-	gpio_init_callback(&keyset_1_interrupt, keyset_1_callback, GPIO_PIN_4);
+	gpio_init_callback(&keyset_1_interrupt, keyset_1_callback, BIT(GPIO_PIN_4));
 	gpio_add_callback(dev_gpioc, &keyset_1_interrupt);
 
 	return 0;
-
-} 
+}
 
 int8_t keyset_init_to_default(struct Keyset *keyset, uint8_t iox_addr, uint8_t channel,
 			      uint8_t notes[])
@@ -168,8 +172,14 @@ static void midi_handler_run(void *o)
 	int ret = 0;
 	switch (obj->event.event_id) {
 	case KEYSET_UPDATE:
-		LOG_INF("midi_handler received KEYSET_UPDATE");
-		update_keyset(&keysets[obj->event.instr_index]);
+		LOG_INF("midi_handler received KEYSET_UPDATE addr: %#04x",
+			keysets[obj->event.instr_index].iox_addr);
+		ret = update_keyset(&keysets[obj->event.instr_index]);
+		if (ret) {
+			LOG_ERR("Error updating keyset index: %d addr: %#04x err: %d",
+				obj->event.instr_index, keysets[obj->event.instr_index].iox_addr,
+				ret);
+		}
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case PLAY_DRUMPAD:
@@ -246,12 +256,11 @@ void midi_thread(void *arg1, void *arg2, void *arg3)
 	if (err) {
 		LOG_ERR("Failed to configure UART4 port: %d", err);
 	}
-	
+
 	/* initialize GPIO interrupts */
 	if (gpio_init_interrupts()) {
 		LOG_ERR("Failed to initialize GPIO interrupts");
-	}
-	else {
+	} else {
 		LOG_INF("GPIO interrupts initialized");
 	}
 
@@ -266,7 +275,6 @@ void midi_thread(void *arg1, void *arg2, void *arg3)
 				keysets[index].iox_addr);
 		}
 	}
-
 
 	/* TODO initialize drumpad structures */
 
