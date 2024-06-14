@@ -22,7 +22,10 @@
 #define DEFAULT_MIDI_VELOCITY   (120u)
 #define DEFAULT_MIDI_VOLUME     (120u)
 
+#define GPIO_EXTI2_PIN        ((gpio_pin_t) 2u)
+#define GPIO_EXTI3_PIN        ((gpio_pin_t) 3u)
 #define GPIO_EXTI4_PIN        ((gpio_pin_t) 4u)
+#define GPIO_EXTI5_PIN        ((gpio_pin_t) 5u)
 
 enum midi_events {
 	KEYSET_UPDATE = SMF_EVENTS_USER_EVENTS,

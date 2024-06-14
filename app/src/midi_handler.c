@@ -30,7 +30,10 @@ uint8_t keyset_notes[4][16] = {
 
 /*keyset interrupt callback declarations*/
 const struct device *const dev_gpioc = DEVICE_DT_GET(DT_NODELABEL(gpioc));
-static struct gpio_callback keyset_1_interrupt; // TODO can these be in an array?
+static struct gpio_callback keyset_0_interrupt; // TODO can these be in an array?
+static struct gpio_callback keyset_1_interrupt;
+//static struct gpio_callback keyset_2_interrupt;
+//static struct gpio_callback keyset_3_interrupt;
 
 /* forward declarations */
 static const struct smf_state midi_states[];
@@ -41,6 +44,12 @@ Drumpad drumpads[NUM_OF_DRUMPADS];
 struct smf_event_queue midi_thread_event_queue;
 
 /*keyset interrupt callbacks*/
+void keyset_0_callback(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
+{
+	struct smf_event event = {.event_id = KEYSET_UPDATE, .instr_index = 0x00};
+	smf_event_post_reminder(&midi_thread_event_queue, &event);
+}
+
 void keyset_1_callback(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
 {
 	struct smf_event event = {.event_id = KEYSET_UPDATE, .instr_index = 0x01};
@@ -60,8 +69,22 @@ int gpio_init_interrupts(void)
 		return -2;
 	}
 
+	/* register keyset 0 callback*/
+	int err = gpio_pin_configure(dev_gpioc, GPIO_EXTI5_PIN, GPIO_INPUT);
+	if (err) {
+		LOG_ERR("Failed to configure PC5 as an input: %d", err);
+		return err;
+	}
+	err = gpio_pin_interrupt_configure(dev_gpioc, GPIO_EXTI5_PIN, GPIO_INT_EDGE_TO_INACTIVE);
+	if (err) {
+		LOG_ERR("Failed to configure interrupt on PC5: %d", err);
+		return err;
+	}
+	gpio_init_callback(&keyset_0_interrupt, keyset_0_callback, BIT(GPIO_EXTI5_PIN));
+	gpio_add_callback(dev_gpioc, &keyset_0_interrupt);
+
 	/* register keyset 1 callback*/
-	int err = gpio_pin_configure(dev_gpioc, GPIO_EXTI4_PIN, GPIO_INPUT);
+	err = gpio_pin_configure(dev_gpioc, GPIO_EXTI4_PIN, GPIO_INPUT);
 	if (err) {
 		LOG_ERR("Failed to configure PC4 as an input: %d", err);
 		return err;
@@ -71,7 +94,6 @@ int gpio_init_interrupts(void)
 		LOG_ERR("Failed to configure interrupt on PC4: %d", err);
 		return err;
 	}
-
 	gpio_init_callback(&keyset_1_interrupt, keyset_1_callback, BIT(GPIO_EXTI4_PIN));
 	gpio_add_callback(dev_gpioc, &keyset_1_interrupt);
 
