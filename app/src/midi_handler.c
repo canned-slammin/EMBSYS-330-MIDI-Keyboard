@@ -32,7 +32,7 @@ uint8_t keyset_notes[4][16] = {
 const struct device *const dev_gpioc = DEVICE_DT_GET(DT_NODELABEL(gpioc));
 static struct gpio_callback keyset_0_interrupt; // TODO can these be in an array?
 static struct gpio_callback keyset_1_interrupt;
-//static struct gpio_callback keyset_2_interrupt;
+static struct gpio_callback keyset_2_interrupt;
 //static struct gpio_callback keyset_3_interrupt;
 
 /* forward declarations */
@@ -55,6 +55,13 @@ void keyset_1_callback(const struct device *dev, struct gpio_callback *cb, uint3
 	struct smf_event event = {.event_id = KEYSET_UPDATE, .instr_index = 0x01};
 	smf_event_post_reminder(&midi_thread_event_queue, &event);
 }
+
+void keyset_2_callback(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
+{
+	struct smf_event event = {.event_id = KEYSET_UPDATE, .instr_index = 0x02};
+	smf_event_post_reminder(&midi_thread_event_queue, &event);
+}
+
 
 /* helpful functions */
 int gpio_init_interrupts(void)
@@ -96,6 +103,20 @@ int gpio_init_interrupts(void)
 	}
 	gpio_init_callback(&keyset_1_interrupt, keyset_1_callback, BIT(GPIO_EXTI4_PIN));
 	gpio_add_callback(dev_gpioc, &keyset_1_interrupt);
+
+	/* register keyset 2 callback*/
+	err = gpio_pin_configure(dev_gpioc, GPIO_EXTI3_PIN, GPIO_INPUT);
+	if (err) {
+		LOG_ERR("Failed to configure PC3 as an input: %d", err);
+		return err;
+	}
+	err = gpio_pin_interrupt_configure(dev_gpioc, GPIO_EXTI3_PIN, GPIO_INT_EDGE_TO_INACTIVE);
+	if (err) {
+		LOG_ERR("Failed to configure interrupt on PC3: %d", err);
+		return err;
+	}
+	gpio_init_callback(&keyset_2_interrupt, keyset_2_callback, BIT(GPIO_EXTI3_PIN));
+	gpio_add_callback(dev_gpioc, &keyset_2_interrupt);
 
 	return 0;
 }
