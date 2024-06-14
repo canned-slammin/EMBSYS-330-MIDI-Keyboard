@@ -61,18 +61,18 @@ int gpio_init_interrupts(void)
 	}
 
 	/* register keyset 1 callback*/
-	int err = gpio_pin_configure(dev_gpioc, GPIO_PIN_4, GPIO_INPUT);
+	int err = gpio_pin_configure(dev_gpioc, GPIO_EXTI4_PIN, GPIO_INPUT);
 	if (err) {
 		LOG_ERR("Failed to configure PC4 as an input: %d", err);
 		return err;
 	}
-	err = gpio_pin_interrupt_configure(dev_gpioc, GPIO_PIN_4, GPIO_INT_EDGE_TO_INACTIVE);
+	err = gpio_pin_interrupt_configure(dev_gpioc, GPIO_EXTI4_PIN, GPIO_INT_EDGE_TO_INACTIVE);
 	if (err) {
 		LOG_ERR("Failed to configure interrupt on PC4: %d", err);
 		return err;
 	}
 
-	gpio_init_callback(&keyset_1_interrupt, keyset_1_callback, BIT(GPIO_PIN_4));
+	gpio_init_callback(&keyset_1_interrupt, keyset_1_callback, BIT(GPIO_EXTI4_PIN));
 	gpio_add_callback(dev_gpioc, &keyset_1_interrupt);
 
 	return 0;
