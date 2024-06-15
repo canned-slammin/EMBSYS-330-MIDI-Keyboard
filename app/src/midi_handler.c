@@ -247,6 +247,7 @@ static void midi_handler_run(void *o)
 		break;
 	case PLAY_DRUMPAD:
 		LOG_INF("midi_handler received PLAY_DRUMPAD");
+		/*TODO send play note command to correspondng drumpad*/
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case NEXT_KEY_INSTR:
@@ -336,6 +337,14 @@ void midi_thread(void *arg1, void *arg2, void *arg3)
 		} else {
 			LOG_INF("Configured keyset %d to iox %#04x", index,
 				keysets[index].iox_addr);
+		}
+	}
+
+	/*TODO this is a bodge*/
+	for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
+		int8_t ret = update_keyset(&keysets[index]);
+		if (ret) {
+			LOG_ERR("Error while updating keyset %d: %d", index, ret);
 		}
 	}
 

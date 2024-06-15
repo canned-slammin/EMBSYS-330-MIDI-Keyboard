@@ -26,7 +26,7 @@ static int cmd_smf_event(const struct shell *sh, size_t argc, char **argv)
 
 	if (strcmp(argv[1], "keyset") == 0) {
 		event.event_id = KEYSET_UPDATE;
-		event.instr_index = 0x01;
+		event.instr_index = (uint8_t) atoi(argv[2]);
 	} else if (strcmp(argv[1], "drumpad") == 0) {
 		event.event_id = PLAY_DRUMPAD;
 	} else if (strcmp(argv[1], "nextkey") == 0) {
@@ -91,7 +91,7 @@ static int cmd_smf_event(const struct shell *sh, size_t argc, char **argv)
 /* Creating subcommands (level 1 command) array for command "demo". */
 SHELL_STATIC_SUBCMD_SET_CREATE(sub_smf,
 			       SHELL_CMD_ARG(event, NULL, "Send event to State Machine",
-					     cmd_smf_event, 2, 0),
+					     cmd_smf_event, 2, 3),
 			       SHELL_SUBCMD_SET_END);
 
 /* Creating root (level 0) command "demo" */
