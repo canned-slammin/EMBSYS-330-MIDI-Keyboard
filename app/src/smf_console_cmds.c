@@ -30,26 +30,16 @@ static int cmd_smf_event(const struct shell *sh, size_t argc, char **argv)
 	} else if (strcmp(argv[1], "drumpad") == 0) {
 		event.event_id = PLAY_DRUMPAD;
 		event.instr_index = (uint8_t) atoi(argv[2]);
-	} else if (strcmp(argv[1], "nextkey") == 0) {
-		event.event_id = NEXT_KEY_INSTR; // TODO update to Change Instr
+	} else if (strcmp(argv[1], "changekey") == 0) {
+		event.event_id = CHANGE_KEY_INSTR;
 		event.instr_index = (uint8_t) atoi(argv[2]);
 		event.bank = (uint8_t) atoi(argv[3]);
 		event.instrument = (uint8_t) atoi(argv[4]);
-	} else if (strcmp(argv[1], "nextdrum") == 0) {
-		event.event_id = NEXT_DRUM_INSTR; // TODO update to Change Instr
-		event.bank = 0x7F;
-		event.instr_index = 0x03;
-		event.instrument = 0x04;
-	} else if (strcmp(argv[1], "prevkey") == 0) {
-		event.event_id = PREV_KEY_INSTR;
-		event.bank = 0x79;
-		event.instr_index = 0x04;
-		event.instrument = 0x05;
-	} else if (strcmp(argv[1], "prevdrum") == 0) {
-		event.event_id = PREV_DRUM_INSTR;
-		event.bank = 0x7F;
-		event.instr_index = 0x05;
-		event.instrument = 0x06;
+	} else if (strcmp(argv[1], "changedrum") == 0) {
+		event.event_id = CHANGE_DRUM_INSTR;
+		event.instr_index = (uint8_t) atoi(argv[2]);
+		event.bank = (uint8_t) atoi(argv[3]);
+		event.instrument = (uint8_t) atoi(argv[4]);
 	} else if (strcmp(argv[1], "timer") == 0) {
 		event.event_id = SMF_EVENT_TIMER_EXPIRED;
 		menus_q = true;

@@ -208,8 +208,8 @@ KEYSET_UPDATE/         read keysets[obj-&gt;keyset_index].io_expander
 PLAY_DRUMPAD/          play_drumpad(obj-&gt;drumpad_index)
 
 CHANGE_KEY_INSTR/      change_instrument(keysets[obj-&gt;keyset_index].instrument,
-                                        keysets[obj-&gt;keyset_index].channel,
-                                        keysets[obj-&gt;keyset_index].bank)
+                                         keysets[obj-&gt;keyset_index].channel,
+                                         keysets[obj-&gt;keyset_index].bank)
                        
                        Send(CHANGE_K_INSTR_LABEL,
                             InstrumentMenu, 
@@ -218,8 +218,8 @@ CHANGE_KEY_INSTR/      change_instrument(keysets[obj-&gt;keyset_index].instrumen
                             keysets[obj-&gt;keyset_index].instrument)
                             
 CHANGE_DRUM_INSTR/     change_instrument(drumpads[obj-&gt;drumpad_index].instrument,
-                                        drumpads[obj-&gt;drumpad_index].channel,
-                                        drumpads[obj-&gt;drumpad_index].bank)
+                                         drumpads[obj-&gt;drumpad_index].channel,
+                                         drumpads[obj-&gt;drumpad_index].bank)
                        
                        Send(CHANGE_D_INSTR_LABEL,
                            InstrumentMenu, 

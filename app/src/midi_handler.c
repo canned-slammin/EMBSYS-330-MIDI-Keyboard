@@ -20,7 +20,7 @@ enum midi_states {
 	STATE_MIDI_HANDLER,
 };
 
-/*TODO verify against actual keyboard*/
+/*TODO change to pentatonics*/
 uint8_t keyset_notes[4][16] = {
 	{20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35},
 	{35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50},
@@ -67,7 +67,6 @@ void keyset_3_callback(const struct device *dev, struct gpio_callback *cb, uint3
 	struct smf_event event = {.event_id = KEYSET_UPDATE, .instr_index = 0x03};
 	smf_event_post_reminder(&midi_thread_event_queue, &event);
 }
-
 
 /* helpful functions */
 int gpio_init_interrupts(void)
@@ -180,8 +179,8 @@ int8_t keyset_init_to_default(struct Keyset *keyset, uint8_t iox_addr, uint8_t c
 int8_t send_instr_change(struct midi_s_object *obj, enum menus_events event_id,
 			 struct smf_event_queue *event_queue)
 {
-	LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.bank,
-		obj->event.instr_index, obj->event.instrument);
+	LOG_INF("Instrument: %#04x bank: %#04x, index: %#04x", obj->event.instrument,
+		obj->event.bank, obj->event.instr_index);
 	struct smf_event event = {.event_id = event_id,
 				  .bank = obj->event.bank,
 				  .instr_index = obj->event.instr_index,
@@ -250,35 +249,27 @@ static void midi_handler_run(void *o)
 		/*TODO send play note command to correspondng drumpad*/
 		smf_set_handled(SMF_CTX(obj));
 		break;
-	case NEXT_KEY_INSTR: // TODO update to Change Instr
-		LOG_INF("midi_handler received NEXT_KEY_INSTR");
+	case CHANGE_KEY_INSTR:
+		LOG_INF("midi_handler received CHANGE_KEY_INSTR");
+		LOG_INF("index: %#04x instrument: %d bank: %#04x", obj->event.instr_index,
+			obj->event.instrument, obj->event.bank);
+		midi_set_bank(keysets[obj->event.instr_index].channel, obj->event.bank);
+		midi_set_instrument(keysets[obj->event.event_id].channel, obj->event.instrument);
 		ret = send_instr_change(obj, CHANGE_K_INSTR_LABEL, &menus_thread_event_queue);
 		if (ret) {
 			LOG_ERR("NEXT_KEY_INSTR failed to send CHANGE_K_INSTR_LABEL: %d", ret);
 		}
 		smf_set_handled(SMF_CTX(obj));
 		break;
-	case NEXT_DRUM_INSTR: // TODO update to Change Instr
+	case CHANGE_DRUM_INSTR:
 		LOG_INF("midi_handler received NEXT_DRUM_INSTR");
+		LOG_INF("index: %#04x instrument: %d bank: %#04x", obj->event.instr_index,
+			obj->event.instrument, obj->event.bank);
+		midi_set_bank(keysets[obj->event.instr_index].channel, obj->event.bank);
+		midi_set_instrument(keysets[obj->event.event_id].channel, obj->event.instrument);
 		ret = send_instr_change(obj, CHANGE_D_INSTR_LABEL, &menus_thread_event_queue);
 		if (ret) {
 			LOG_ERR("NEXT_DRUM_INSTR failed to send CHANGE_D_INSTR_LABEL: %d", ret);
-		}
-		smf_set_handled(SMF_CTX(obj));
-		break;
-	case PREV_KEY_INSTR: // TODO update to Change Instr
-		LOG_INF("midi_handler received PREV_KEY_INSTR");
-		ret = send_instr_change(obj, CHANGE_K_INSTR_LABEL, &menus_thread_event_queue);
-		if (ret) {
-			LOG_ERR("PREV_KEY_INSTR failed to send CHANGE_K_INSTR_LABEL: %d", ret);
-		}
-		smf_set_handled(SMF_CTX(obj));
-		break;
-	case PREV_DRUM_INSTR: // TODO update to Change Instr
-		LOG_INF("midi_handler received PREV_DRUM_INSTR");
-		ret = send_instr_change(obj, CHANGE_D_INSTR_LABEL, &menus_thread_event_queue);
-		if (ret) {
-			LOG_ERR("PREV_DRUM_INSTR failed to send CHANGE_D_INSTR_LABEL: %d", ret);
 		}
 		smf_set_handled(SMF_CTX(obj));
 		break;
