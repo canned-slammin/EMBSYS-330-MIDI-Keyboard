@@ -250,7 +250,7 @@ static void midi_handler_run(void *o)
 		/*TODO send play note command to correspondng drumpad*/
 		smf_set_handled(SMF_CTX(obj));
 		break;
-	case NEXT_KEY_INSTR:
+	case NEXT_KEY_INSTR: // TODO update to Change Instr
 		LOG_INF("midi_handler received NEXT_KEY_INSTR");
 		ret = send_instr_change(obj, CHANGE_K_INSTR_LABEL, &menus_thread_event_queue);
 		if (ret) {
@@ -258,7 +258,7 @@ static void midi_handler_run(void *o)
 		}
 		smf_set_handled(SMF_CTX(obj));
 		break;
-	case NEXT_DRUM_INSTR:
+	case NEXT_DRUM_INSTR: // TODO update to Change Instr
 		LOG_INF("midi_handler received NEXT_DRUM_INSTR");
 		ret = send_instr_change(obj, CHANGE_D_INSTR_LABEL, &menus_thread_event_queue);
 		if (ret) {
@@ -266,7 +266,7 @@ static void midi_handler_run(void *o)
 		}
 		smf_set_handled(SMF_CTX(obj));
 		break;
-	case PREV_KEY_INSTR:
+	case PREV_KEY_INSTR: // TODO update to Change Instr
 		LOG_INF("midi_handler received PREV_KEY_INSTR");
 		ret = send_instr_change(obj, CHANGE_K_INSTR_LABEL, &menus_thread_event_queue);
 		if (ret) {
@@ -274,7 +274,7 @@ static void midi_handler_run(void *o)
 		}
 		smf_set_handled(SMF_CTX(obj));
 		break;
-	case PREV_DRUM_INSTR:
+	case PREV_DRUM_INSTR: // TODO update to Change Instr
 		LOG_INF("midi_handler received PREV_DRUM_INSTR");
 		ret = send_instr_change(obj, CHANGE_D_INSTR_LABEL, &menus_thread_event_queue);
 		if (ret) {

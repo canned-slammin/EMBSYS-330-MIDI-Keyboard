@@ -92,14 +92,14 @@ static void instrument_menu_run(void *o)
         break;
     case CHANGE_K_INSTR_LABEL:
         LOG_INF("instrument_menu_run received CHANGE_K_INSTR_LABEL");
-		LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.bank,
-			obj->event.instr_index, obj->event.instrument);
+		LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.instrument,
+			obj->event.bank, obj->event.instr_index);
         smf_set_handled(SMF_CTX(obj));
         break;
     case CHANGE_D_INSTR_LABEL:
         LOG_INF("instrument_menu_run received CHANGE_D_INSTR_LABEL");
-		LOG_INF("Instrument: %#04x bank: %#04x, drumpad index: %#04x", obj->event.bank,
-			obj->event.instr_index, obj->event.instrument);
+		LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.instrument,
+			obj->event.bank, obj->event.instr_index);
         smf_set_handled(SMF_CTX(obj));
         break;
     }

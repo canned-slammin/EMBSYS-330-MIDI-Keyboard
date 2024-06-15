@@ -29,13 +29,14 @@ static int cmd_smf_event(const struct shell *sh, size_t argc, char **argv)
 		event.instr_index = (uint8_t) atoi(argv[2]);
 	} else if (strcmp(argv[1], "drumpad") == 0) {
 		event.event_id = PLAY_DRUMPAD;
+		event.instr_index = (uint8_t) atoi(argv[2]);
 	} else if (strcmp(argv[1], "nextkey") == 0) {
-		event.event_id = NEXT_KEY_INSTR;
-		event.bank = 0x79;
-		event.instr_index = 0x02;
-		event.instrument = 0x03;
+		event.event_id = NEXT_KEY_INSTR; // TODO update to Change Instr
+		event.instr_index = (uint8_t) atoi(argv[2]);
+		event.bank = (uint8_t) atoi(argv[3]);
+		event.instrument = (uint8_t) atoi(argv[4]);
 	} else if (strcmp(argv[1], "nextdrum") == 0) {
-		event.event_id = NEXT_DRUM_INSTR;
+		event.event_id = NEXT_DRUM_INSTR; // TODO update to Change Instr
 		event.bank = 0x7F;
 		event.instr_index = 0x03;
 		event.instrument = 0x04;
