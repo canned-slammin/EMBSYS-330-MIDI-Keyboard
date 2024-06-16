@@ -138,6 +138,10 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 		LOG_ERR("Could not initialize event queue");
 	}
 
+	// TODO debug
+	uint8_t test_instrument = keysets[0].instrument;
+	LOG_INF("Test instrument: %d", test_instrument);
+
 	smf_set_initial(SMF_CTX(&menus_s_object), &menus_states[STATE_MENUS]);
 	while (1) {
 		int rc = smf_event_wait_for_event(&menus_thread_event_queue, &menus_s_object.event,

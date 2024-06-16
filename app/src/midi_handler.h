@@ -57,5 +57,6 @@ typedef struct Drumpad {
 
 /* event queue to post messages to */
 extern struct smf_event_queue midi_thread_event_queue;
+extern Keyset keysets[NUM_OF_KEYSETS];
 
 void midi_thread_run(void);
