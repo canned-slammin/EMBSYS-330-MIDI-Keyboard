@@ -21,7 +21,7 @@
 #define NUM_OF_KEYSET_NOTES     (16u)
 #define DEFAULT_MIDI_INSTRUMENT (1u)
 #define DEFAULT_MIDI_VELOCITY   (120u)
-#define DEFAULT_MIDI_VOLUME     (120u)
+#define DEFAULT_MIDI_VOLUME     (90u)
 
 #define GPIO_EXTI2_PIN        ((gpio_pin_t) 2u)
 #define GPIO_EXTI3_PIN        ((gpio_pin_t) 3u)
