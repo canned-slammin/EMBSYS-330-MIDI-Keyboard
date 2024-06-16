@@ -15,6 +15,7 @@
 
 #define MIDI_BAUDRATE  (31250u)
 #define VS1053_RST_PIN ((gpio_pin_t)15u)
+#define NUM_OF_KEY_INSTRUMENTS  (128u)
 
 /*command nibbles*/
 #define MIDI_NOTEOFF     (0x80)
@@ -166,10 +167,10 @@
 #define MIDI_NOTE_8180KHZ  (0)
 
 /*instruments*/
-typedef struct {
-	char *name;
-	uint8_t index;
-} Instrument;
+#define MIDI_INSTRUMENT_WARM_PAD  (90u)
+#define MIDI_INSTRUMENT_POLYSYNTH (91u)
+#define MIDI_INSTRUMENT_HALO      (95u)
+#define MIDI_INSTRUMENT_SWEEP     (96u)
 
 
 int8_t midi_init(void);

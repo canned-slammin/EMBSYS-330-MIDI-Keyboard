@@ -6,7 +6,6 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/drivers/gpio.h>
 #include <stdbool.h>
-#include "midi.h"
 #include "pcf8575.h"
 
 LOG_MODULE_REGISTER(midi_handler);
@@ -20,12 +19,18 @@ enum midi_states {
 	STATE_MIDI_HANDLER,
 };
 
-/*TODO change to pentatonics*/
-uint8_t keyset_notes[4][16] = {
-	{20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35},
-	{35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50},
-	{51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66},
-	{67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82},
+/* keyboard settings */
+uint8_t pentatonic_scale[] = {
+	MIDI_NOTE_C3, MIDI_NOTE_D3, MIDI_NOTE_E3, MIDI_NOTE_G3, MIDI_NOTE_A3, MIDI_NOTE_C4,
+	MIDI_NOTE_D4, MIDI_NOTE_E4, MIDI_NOTE_G4, MIDI_NOTE_A4, MIDI_NOTE_C5, MIDI_NOTE_D5,
+	MIDI_NOTE_E5, MIDI_NOTE_F5, MIDI_NOTE_G5, MIDI_NOTE_A5,
+};
+
+uint8_t default_keyboard_instruments[NUM_OF_KEYSETS] = {
+	MIDI_INSTRUMENT_WARM_PAD,
+	MIDI_INSTRUMENT_POLYSYNTH,
+	MIDI_INSTRUMENT_HALO,
+	MIDI_INSTRUMENT_SWEEP,
 };
 
 /*keyset interrupt callback declarations*/
@@ -141,21 +146,21 @@ int gpio_init_interrupts(void)
 }
 
 int8_t keyset_init_to_default(struct Keyset *keyset, uint8_t iox_addr, uint8_t channel,
-			      uint8_t notes[])
+			      uint8_t notes[], uint8_t instrument)
 {
 
 	int8_t ret = 0;
 
 	keyset->bank = MIDI_MELODY_BANK;
 	keyset->channel = channel;
-	keyset->instrument = DEFAULT_MIDI_INSTRUMENT;
+	keyset->instrument = instrument;
 	keyset->iox_addr = iox_addr;
 	keyset->key_states = 0x0000;
 	keyset->velocity = DEFAULT_MIDI_VELOCITY;
 	keyset->volume = DEFAULT_MIDI_VOLUME;
 
 	for (uint8_t index = 0; index < NUM_OF_KEYSET_NOTES; index++) {
-		keyset->notes[index] = notes[index];
+		keyset->notes[index] = pentatonic_scale[index];
 	}
 
 	ret = midi_set_bank(keyset->channel, keyset->bank);
@@ -322,7 +327,7 @@ void midi_thread(void *arg1, void *arg2, void *arg3)
 	/* initialize keyset structures */
 	for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
 		err = keyset_init_to_default(&keysets[index], (PCF_ADDR_20 + index), index,
-					     keyset_notes[index]);
+					     pentatonic_scale, default_keyboard_instruments[index]);
 		if (err) {
 			LOG_ERR("Error while initializing keyset index %d: %d", index, err);
 		} else {

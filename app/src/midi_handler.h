@@ -8,6 +8,7 @@
 #pragma once
 
 #include "smf_event.h"
+#include "midi.h"
 
 #define MIDI_THREAD_STACK_SIZE          (1024)
 #define MIDI_THREAD_PRIORITY            (7)
