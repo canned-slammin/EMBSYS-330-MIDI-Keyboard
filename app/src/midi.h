@@ -13,9 +13,9 @@
 
 #include "uart4.h"
 
-#define MIDI_BAUDRATE  (31250u)
-#define VS1053_RST_PIN ((gpio_pin_t)15u)
-#define NUM_OF_KEY_INSTRUMENTS  (128u)
+#define MIDI_BAUDRATE          (31250u)
+#define VS1053_RST_PIN         ((gpio_pin_t)15u)
+#define NUM_OF_KEY_INSTRUMENTS (128u)
 
 /*command nibbles*/
 #define MIDI_NOTEOFF     (0x80)
@@ -171,7 +171,6 @@
 #define MIDI_INSTRUMENT_POLYSYNTH (91u)
 #define MIDI_INSTRUMENT_HALO      (95u)
 #define MIDI_INSTRUMENT_SWEEP     (96u)
-
 
 int8_t midi_init(void);
 int8_t midi_send_command(uint8_t cmd_byte, uint8_t data_byte1, uint8_t data_byte2);

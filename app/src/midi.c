@@ -168,14 +168,14 @@ int8_t midi_set_note(uint8_t channel, uint8_t note, uint8_t velocity, uint8_t on
 		return -61;
 	}
 
-    /*error if on command not 0x00 or 0x01*/
-    if (!((on == 0x00) || (on == 0x01))) {
-        return -60;
-    }
+	/*error if on command not 0x00 or 0x01*/
+	if (!((on == 0x00) || (on == 0x01))) {
+		return -60;
+	}
 
-    uint8_t command = (MIDI_NOTEOFF | (on << 4u));
+	uint8_t command = (MIDI_NOTEOFF | (on << 4u));
 
-    return midi_send_command((command | channel), note, velocity);
+	return midi_send_command((command | channel), note, velocity);
 }
 
 /*
@@ -196,5 +196,5 @@ int8_t midi_set_volume(uint8_t channel, uint8_t volume)
 		return -63;
 	}
 
-    return midi_send_command ((MIDI_CTRLCHANGE | channel), MIDI_CHAN_VOLUME, volume);
+	return midi_send_command((MIDI_CTRLCHANGE | channel), MIDI_CHAN_VOLUME, volume);
 }

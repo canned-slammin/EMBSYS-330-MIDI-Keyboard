@@ -16,12 +16,10 @@ int smf_defer(struct smf_defer_queue *defer_queue, struct smf_event *event)
 	return k_msgq_put(&defer_queue->queue, event, K_NO_WAIT);
 }
 
-void smf_recall_to_external(struct smf_defer_queue *defer_queue,
-			    struct smf_event_queue *queue)
+void smf_recall_to_external(struct smf_defer_queue *defer_queue, struct smf_event_queue *queue)
 {
 	struct smf_event event;
-	while (k_msgq_get(&defer_queue->queue, &event, K_NO_WAIT) == 0)
-	{
+	while (k_msgq_get(&defer_queue->queue, &event, K_NO_WAIT) == 0) {
 		smf_event_post_external_event(queue, &event);
 	}
 }
@@ -29,8 +27,7 @@ void smf_recall_to_external(struct smf_defer_queue *defer_queue,
 void smf_recall_to_reminder(struct smf_defer_queue *defer_queue, struct smf_event_queue *queue)
 {
 	struct smf_event event;
-        while (k_msgq_get(&defer_queue->queue, &event, K_NO_WAIT) == 0)
-	{
+	while (k_msgq_get(&defer_queue->queue, &event, K_NO_WAIT) == 0) {
 		smf_event_post_reminder(queue, &event);
 	}
 }

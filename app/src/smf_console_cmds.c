@@ -26,20 +26,20 @@ static int cmd_smf_event(const struct shell *sh, size_t argc, char **argv)
 
 	if (strcmp(argv[1], "keyset") == 0) {
 		event.event_id = KEYSET_UPDATE;
-		event.instr_index = (uint8_t) atoi(argv[2]);
+		event.instr_index = (uint8_t)atoi(argv[2]);
 	} else if (strcmp(argv[1], "drumpad") == 0) {
 		event.event_id = PLAY_DRUMPAD;
-		event.instr_index = (uint8_t) atoi(argv[2]);
+		event.instr_index = (uint8_t)atoi(argv[2]);
 	} else if (strcmp(argv[1], "changekey") == 0) {
 		event.event_id = CHANGE_KEY_INSTR;
-		event.instr_index = (uint8_t) atoi(argv[2]);
-		event.bank = (uint8_t) atoi(argv[3]);
-		event.instrument = (uint8_t) atoi(argv[4]);
+		event.instr_index = (uint8_t)atoi(argv[2]);
+		event.bank = (uint8_t)atoi(argv[3]);
+		event.instrument = (uint8_t)atoi(argv[4]);
 	} else if (strcmp(argv[1], "changedrum") == 0) {
 		event.event_id = CHANGE_DRUM_INSTR;
-		event.instr_index = (uint8_t) atoi(argv[2]);
-		event.bank = (uint8_t) atoi(argv[3]);
-		event.instrument = (uint8_t) atoi(argv[4]);
+		event.instr_index = (uint8_t)atoi(argv[2]);
+		event.bank = (uint8_t)atoi(argv[3]);
+		event.instrument = (uint8_t)atoi(argv[4]);
 	} else if (strcmp(argv[1], "timer") == 0) {
 		event.event_id = SMF_EVENT_TIMER_EXPIRED;
 		menus_q = true;

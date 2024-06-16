@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-
 #include <zephyr/kernel.h>
 #include "midi_handler.h"
 #include "menus.h"

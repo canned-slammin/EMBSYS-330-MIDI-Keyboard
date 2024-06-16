@@ -18,8 +18,8 @@
 enum menus_events {
 	CHANGE_K_INSTR_LABEL = SMF_EVENTS_USER_EVENTS,
 	CHANGE_D_INSTR_LABEL,
-    MENU_NEXT,
-    MENU_PREV,
+	MENU_NEXT,
+	MENU_PREV,
 };
 
 /* event queue to post messages to */

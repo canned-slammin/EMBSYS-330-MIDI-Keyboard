@@ -33,10 +33,10 @@ static void menus_run(void *o)
 	LOG_INF("menus_run");
 	struct menus_s_object *obj = (struct menus_s_object *)o;
 	switch (obj->event.event_id) {
-    case SMF_EVENT_TIMER_EXPIRED:
-        LOG_INF("menus_run received SMF_EVENT_TIMER_EXPIRED");
-        smf_set_handled(SMF_CTX(obj));
-    }
+	case SMF_EVENT_TIMER_EXPIRED:
+		LOG_INF("menus_run received SMF_EVENT_TIMER_EXPIRED");
+		smf_set_handled(SMF_CTX(obj));
+	}
 }
 
 static void menus_exit(void *o)
@@ -55,15 +55,15 @@ static void drumpad_menu_run(void *o)
 	LOG_INF("drumpad_menu_run");
 	struct menus_s_object *obj = (struct menus_s_object *)o;
 	switch (obj->event.event_id) {
-    case MENU_NEXT:
-        LOG_INF("drumpad_menu_run received MENU_NEXT");
-        smf_set_state(SMF_CTX(obj), &menus_states[STATE_INSTRUMENT_MENU]);
-        break;
-    case MENU_PREV:
-        LOG_INF("drumpad_menu_run received MENU_PREV");
-        smf_set_state(SMF_CTX(obj), &menus_states[STATE_INSTRUMENT_MENU]);
-        break;
-    }
+	case MENU_NEXT:
+		LOG_INF("drumpad_menu_run received MENU_NEXT");
+		smf_set_state(SMF_CTX(obj), &menus_states[STATE_INSTRUMENT_MENU]);
+		break;
+	case MENU_PREV:
+		LOG_INF("drumpad_menu_run received MENU_PREV");
+		smf_set_state(SMF_CTX(obj), &menus_states[STATE_INSTRUMENT_MENU]);
+		break;
+	}
 }
 
 static void drumpad_menu_exit(void *o)
@@ -82,27 +82,27 @@ static void instrument_menu_run(void *o)
 	LOG_INF("instrument_menu_run");
 	struct menus_s_object *obj = (struct menus_s_object *)o;
 	switch (obj->event.event_id) {
-    case MENU_NEXT:
-        LOG_INF("instrument_menu_run received MENU_NEXT");
-        smf_set_state(SMF_CTX(obj), &menus_states[STATE_DRUMPAD_MENU]);
-        break;
-    case MENU_PREV:
-        LOG_INF("instrument_menu_run received MENU_PREV");
-        smf_set_state(SMF_CTX(obj), &menus_states[STATE_DRUMPAD_MENU]);
-        break;
-    case CHANGE_K_INSTR_LABEL:
-        LOG_INF("instrument_menu_run received CHANGE_K_INSTR_LABEL");
+	case MENU_NEXT:
+		LOG_INF("instrument_menu_run received MENU_NEXT");
+		smf_set_state(SMF_CTX(obj), &menus_states[STATE_DRUMPAD_MENU]);
+		break;
+	case MENU_PREV:
+		LOG_INF("instrument_menu_run received MENU_PREV");
+		smf_set_state(SMF_CTX(obj), &menus_states[STATE_DRUMPAD_MENU]);
+		break;
+	case CHANGE_K_INSTR_LABEL:
+		LOG_INF("instrument_menu_run received CHANGE_K_INSTR_LABEL");
 		LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.instrument,
 			obj->event.bank, obj->event.instr_index);
-        smf_set_handled(SMF_CTX(obj));
-        break;
-    case CHANGE_D_INSTR_LABEL:
-        LOG_INF("instrument_menu_run received CHANGE_D_INSTR_LABEL");
+		smf_set_handled(SMF_CTX(obj));
+		break;
+	case CHANGE_D_INSTR_LABEL:
+		LOG_INF("instrument_menu_run received CHANGE_D_INSTR_LABEL");
 		LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.instrument,
 			obj->event.bank, obj->event.instr_index);
-        smf_set_handled(SMF_CTX(obj));
-        break;
-    }
+		smf_set_handled(SMF_CTX(obj));
+		break;
+	}
 }
 
 static void instrument_menu_exit(void *o)
@@ -155,7 +155,7 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 void menus_thread_run(void)
 {
 	menus_thread_tid = k_thread_create(&menus_thread_data, menus_thread_stack,
-					  K_THREAD_STACK_SIZEOF(menus_thread_stack), menus_thread,
-					  NULL, NULL, NULL, MIDI_THREAD_PRIORITY, 0, K_NO_WAIT);
+					   K_THREAD_STACK_SIZEOF(menus_thread_stack), menus_thread,
+					   NULL, NULL, NULL, MIDI_THREAD_PRIORITY, 0, K_NO_WAIT);
 	k_thread_name_set(menus_thread_tid, "menus_thread");
 }

@@ -7,21 +7,20 @@ static const struct device *uart4_dev = DEVICE_DT_GET(DT_NODELABEL(uart4));
 set up port with specified baudrate
 no support for parity, flow control, stop bits other than 1 and data bits other than 8
 inputs: baudrate (unsigned 32 bit integer)
-outputs: 
+outputs:
 0 for no errors
 -1 for NULL UART device object
 -2 for UART port not ready
 */
 
-int8_t uart4_configure_dev(uint32_t baudrate) {
-    
-    if (uart4_dev == NULL)
-	{
+int8_t uart4_configure_dev(uint32_t baudrate)
+{
+
+	if (uart4_dev == NULL) {
 		return -1;
 	}
 
-	if (!device_is_ready(uart4_dev))
-	{
+	if (!device_is_ready(uart4_dev)) {
 		return -2;
 	}
 
@@ -33,8 +32,7 @@ int8_t uart4_configure_dev(uint32_t baudrate) {
 		.data_bits = UART_CFG_DATA_BITS_8,
 	};
 
-    return uart_configure(uart4_dev, &uart4_cfg);
-
+	return uart_configure(uart4_dev, &uart4_cfg);
 }
 
 /*
@@ -45,14 +43,13 @@ outputs:
 -1 for NULL UART device object
 all other errors follow uart_poll_in zephyr specification
 */
-int8_t uart4_recv_byte(uint8_t *byte) {
-    if (uart4_dev == NULL)
-	{
+int8_t uart4_recv_byte(uint8_t *byte)
+{
+	if (uart4_dev == NULL) {
 		return -69;
 	}
 
 	return uart_poll_in(uart4_dev, byte);
-	
 }
 
 /*
@@ -62,9 +59,9 @@ outputs:
 0 for no errors
 -1 for NULL UART device object
 */
-int8_t uart4_send_byte(uint8_t byte) {
-    if (uart4_dev == NULL)
-	{
+int8_t uart4_send_byte(uint8_t byte)
+{
+	if (uart4_dev == NULL) {
 		return -69;
 	}
 
