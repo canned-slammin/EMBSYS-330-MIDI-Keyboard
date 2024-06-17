@@ -233,14 +233,17 @@ static void instrument_menu_run(void *o)
 		break;
 	case CHANGE_K_INSTR_LABEL:
 		LOG_INF("instrument_menu_run received CHANGE_K_INSTR_LABEL");
-		LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.instrument,
-			obj->event.bank, obj->event.instr_index);
+		LOG_INF("Index: %#04x Instrument: %s", obj->event.instr_index,
+			keyset_labels[keysets[obj->event.instr_index].instrument]);
+		lv_label_set_text(instr_k_labels[obj->event.instr_index],
+				  keyset_labels[keysets[obj->event.instr_index].instrument]);
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	case CHANGE_D_INSTR_LABEL:
 		LOG_INF("instrument_menu_run received CHANGE_D_INSTR_LABEL");
 		LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.instrument,
 			obj->event.bank, obj->event.instr_index);
+		// TODO change_instr_label()
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	}
