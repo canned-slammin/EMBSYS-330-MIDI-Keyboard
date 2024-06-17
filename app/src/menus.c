@@ -177,6 +177,49 @@ static void instr_k_next_btn_0(lv_event_t *e)
 	smf_event_post_reminder(&midi_thread_event_queue, &event);
 }
 
+static void instr_k_next_btn_1(lv_event_t *e)
+{
+	ARG_UNUSED(e);
+
+	struct smf_event event = {.event_id = CHANGE_KEY_INSTR,
+				  .instr_index = 0x01,
+				  .instrument = ++keysets[1].instrument,
+				  .bank = MIDI_MELODY_BANK};
+	smf_event_post_reminder(&midi_thread_event_queue, &event);
+}
+
+static void instr_k_next_btn_2(lv_event_t *e)
+{
+	ARG_UNUSED(e);
+
+	struct smf_event event = {.event_id = CHANGE_KEY_INSTR,
+				  .instr_index = 0x02,
+				  .instrument = ++keysets[2].instrument,
+				  .bank = MIDI_MELODY_BANK};
+	smf_event_post_reminder(&midi_thread_event_queue, &event);
+}
+
+static void instr_k_next_btn_3(lv_event_t *e)
+{
+	ARG_UNUSED(e);
+
+	struct smf_event event = {.event_id = CHANGE_KEY_INSTR,
+				  .instr_index = 0x03,
+				  .instrument = ++keysets[3].instrument,
+				  .bank = MIDI_MELODY_BANK};
+	smf_event_post_reminder(&midi_thread_event_queue, &event);
+}
+
+/* maybe someday */
+/*
+static void (*p_callbacks[NUM_OF_KEYSETS]) (lv_event_t*) = {
+	instr_k_next_btn_0,
+	instr_k_next_btn_1,
+	instr_k_next_btn_2,
+	instr_k_next_btn_3
+};
+*/
+
 /* helpful functions */
 const struct device *init_display(void)
 {
@@ -327,28 +370,49 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 
 	/* initialize next instrument buttons */
 
-	/*
-		for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
-			instr_k_next_btns[index] = lv_btn_create(lv_scr_act());
-			lv_obj_align(instr_k_next_btns[index], LV_ALIGN_TOP_RIGHT, 0,
-				     (INSTR_LABEL_Y_OFS + (index * INSTR_LABEL_Y_OFS)));
-
-			instr_k_next_btn_labels[index] = lv_label_create(instr_k_next_btns[index]);
-			lv_label_set_text(instr_k_next_btn_labels[index], "+");
-			lv_obj_align(instr_k_next_btn_labels[index], LV_ALIGN_TOP_RIGHT, 0,
-				     (INSTR_LABEL_Y_OFS + (index * INSTR_LABEL_Y_OFS)));
-		}
-	*/
-
+	/* button 0 */
 	instr_k_next_btns[0] = lv_btn_create(lv_scr_act());
 	lv_obj_set_size(instr_k_next_btns[0], INSTR_K_NEXT_BTN_WIDTH, INSTR_K_NEXT_BTN_HEIGHT);
 	lv_obj_align(instr_k_next_btns[0], LV_ALIGN_TOP_RIGHT, (0 - INSTR_K_BTN_X_OFS),
-		     (INSTR_LABEL_Y_OFS / 2));
+		     ((INSTR_LABEL_Y_OFS / 2) + INSTR_K_BTN_SPACING));
 	lv_obj_add_event_cb(instr_k_next_btns[0], instr_k_next_btn_0, LV_EVENT_CLICKED, NULL);
 
 	instr_k_next_btn_labels[0] = lv_label_create(instr_k_next_btns[0]);
 	lv_label_set_text(instr_k_next_btn_labels[0], "+");
 	lv_obj_align(instr_k_next_btn_labels[0], LV_ALIGN_TOP_RIGHT, 0, 0);
+
+	/* button 1 */
+	instr_k_next_btns[1] = lv_btn_create(lv_scr_act());
+	lv_obj_set_size(instr_k_next_btns[1], INSTR_K_NEXT_BTN_WIDTH, INSTR_K_NEXT_BTN_HEIGHT);
+	lv_obj_align(instr_k_next_btns[1], LV_ALIGN_TOP_RIGHT, (0 - INSTR_K_BTN_X_OFS),
+		     ((INSTR_LABEL_Y_OFS / 2) + INSTR_LABEL_Y_OFS + INSTR_K_BTN_SPACING));
+	lv_obj_add_event_cb(instr_k_next_btns[1], instr_k_next_btn_1, LV_EVENT_CLICKED, NULL);
+
+	instr_k_next_btn_labels[1] = lv_label_create(instr_k_next_btns[1]);
+	lv_label_set_text(instr_k_next_btn_labels[1], "+");
+	lv_obj_align(instr_k_next_btn_labels[1], LV_ALIGN_TOP_RIGHT, 0, 0);
+
+	/* button 2 */
+	instr_k_next_btns[2] = lv_btn_create(lv_scr_act());
+	lv_obj_set_size(instr_k_next_btns[2], INSTR_K_NEXT_BTN_WIDTH, INSTR_K_NEXT_BTN_HEIGHT);
+	lv_obj_align(instr_k_next_btns[2], LV_ALIGN_TOP_RIGHT, (0 - INSTR_K_BTN_X_OFS),
+		     ((INSTR_LABEL_Y_OFS / 2) + (INSTR_LABEL_Y_OFS * 2) + INSTR_K_BTN_SPACING));
+	lv_obj_add_event_cb(instr_k_next_btns[2], instr_k_next_btn_2, LV_EVENT_CLICKED, NULL);
+
+	instr_k_next_btn_labels[2] = lv_label_create(instr_k_next_btns[2]);
+	lv_label_set_text(instr_k_next_btn_labels[2], "+");
+	lv_obj_align(instr_k_next_btn_labels[2], LV_ALIGN_TOP_RIGHT, 0, 0);
+
+	/* button 3 */
+	instr_k_next_btns[3] = lv_btn_create(lv_scr_act());
+	lv_obj_set_size(instr_k_next_btns[3], INSTR_K_NEXT_BTN_WIDTH, INSTR_K_NEXT_BTN_HEIGHT);
+	lv_obj_align(instr_k_next_btns[3], LV_ALIGN_TOP_RIGHT, (0 - INSTR_K_BTN_X_OFS),
+		     ((INSTR_LABEL_Y_OFS / 2) + (INSTR_LABEL_Y_OFS * 3) + INSTR_K_BTN_SPACING));
+	lv_obj_add_event_cb(instr_k_next_btns[3], instr_k_next_btn_3, LV_EVENT_CLICKED, NULL);
+
+	instr_k_next_btn_labels[3] = lv_label_create(instr_k_next_btns[3]);
+	lv_label_set_text(instr_k_next_btn_labels[3], "+");
+	lv_obj_align(instr_k_next_btn_labels[3], LV_ALIGN_TOP_RIGHT, 0, 0);
 
 	lv_task_handler();
 	display_blanking_off(display_dev);

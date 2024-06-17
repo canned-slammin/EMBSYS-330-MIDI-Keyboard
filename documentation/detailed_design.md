@@ -180,7 +180,7 @@ Exit: N/A
 ---
 ### Next Keyset0 Instrument Button
 - `lv_obj_t *keyset0_next`
-- Label: "NEXT"
+- Label: "+"
 - On callback:
 - Create Event objects
 - Set Event ID in object to CHANGE_KEY_INSTR
@@ -190,7 +190,7 @@ Exit: N/A
 - Post event in Menus event queue
 ### Previous Keyset0 Instrument Button
 - `lv_obj_t *keyset0_prev`
-- Label: "NEXT"
+- Label: "-"
 - On callback:
 - Create Event objects
 - Set Event ID in object to CHANGE_KEY_INSTR
@@ -200,7 +200,7 @@ Exit: N/A
 - Post event in Menus event queue
 ### Next Keyset1 Instrument Button
 - `lv_obj_t *keyset1_next`
-- Label: "NEXT"
+- Label: "+"
 - On callback:
 - Create Event objects
 - Set Event ID in object to CHANGE_KEY_INSTR
@@ -210,7 +210,7 @@ Exit: N/A
 - Post event in Menus event queue
 ### Previous Keyset1 Instrument Button
 - `lv_obj_t *keyset1_prev`
-- Label: "NEXT"
+- Label: "-"
 - On callback:
 - Create Event objects
 - Set Event ID in object to CHANGE_KEY_INSTR
@@ -220,7 +220,7 @@ Exit: N/A
 - Post event in Menus event queue
 ### Next Keyset2 Instrument Button
 - `lv_obj_t *keyset2_next`
-- Label: "NEXT"
+- Label: "+"
 - On callback:
 - Create Event objects
 - Set Event ID in object to CHANGE_KEY_INSTR
@@ -230,7 +230,7 @@ Exit: N/A
 - Post event in Menus event queue
 ### Previous Keyset2 Instrument Button
 - `lv_obj_t *keyset2_prev`
-- Label: "NEXT"
+- Label: "-"
 - On callback:
 - Create Event objects
 - Set Event ID in object to CHANGE_KEY_INSTR
@@ -240,7 +240,7 @@ Exit: N/A
 - Post event in Menus event queue
 ### Next Keyset3 Instrument Button
 - `lv_obj_t *keyset3_next`
-- Label: "NEXT"
+- Label: "+"
 - On callback:
 - Create Event objects
 - Set Event ID in object to CHANGE_KEY_INSTR
@@ -250,7 +250,7 @@ Exit: N/A
 - Post event in Menus event queue
 ### Previous Keyset3 Instrument Button
 - `lv_obj_t *keyset3_prev`
-- Label: "NEXT"
+- Label: "-"
 - On callback:
 - Create Event objects
 - Set Event ID in object to CHANGE_KEY_INSTR

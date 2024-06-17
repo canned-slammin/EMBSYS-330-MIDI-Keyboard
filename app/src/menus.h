@@ -21,6 +21,7 @@
 #define INSTR_K_NEXT_BTN_WIDTH  ((lv_coord_t)(30))
 #define INSTR_K_NEXT_BTN_HEIGHT ((lv_coord_t)(30))
 #define INSTR_K_BTN_X_OFS       ((lv_coord_t)(15))
+#define INSTR_K_BTN_SPACING     ((lv_coord_t)(5))
 
 enum menus_events {
 	CHANGE_K_INSTR_LABEL = SMF_EVENTS_USER_EVENTS,
