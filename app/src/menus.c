@@ -160,6 +160,8 @@ char *keyset_labels[NUM_OF_KEY_INSTRUMENTS] = {
 lv_obj_t *instr_k_labels[NUM_OF_KEYSETS];
 lv_obj_t *instr_k_next_btns[NUM_OF_KEYSETS];
 lv_obj_t *instr_k_next_btn_labels[NUM_OF_KEYSETS];
+lv_obj_t *instr_k_prev_btns[NUM_OF_KEYSETS];
+lv_obj_t *instr_k_prev_btn_labels[NUM_OF_KEYSETS];
 
 static const struct smf_state menus_states[];
 struct smf_event_queue menus_thread_event_queue;
@@ -206,6 +208,50 @@ static void instr_k_next_btn_3(lv_event_t *e)
 	struct smf_event event = {.event_id = CHANGE_KEY_INSTR,
 				  .instr_index = 0x03,
 				  .instrument = ++keysets[3].instrument,
+				  .bank = MIDI_MELODY_BANK};
+	smf_event_post_reminder(&midi_thread_event_queue, &event);
+}
+
+static void instr_k_prev_btn_0(lv_event_t *e)
+{
+	ARG_UNUSED(e);
+
+	struct smf_event event = {.event_id = CHANGE_KEY_INSTR,
+				  .instr_index = 0x00,
+				  .instrument = --keysets[0].instrument,
+				  .bank = MIDI_MELODY_BANK};
+	smf_event_post_reminder(&midi_thread_event_queue, &event);
+}
+
+static void instr_k_prev_btn_1(lv_event_t *e)
+{
+	ARG_UNUSED(e);
+
+	struct smf_event event = {.event_id = CHANGE_KEY_INSTR,
+				  .instr_index = 0x01,
+				  .instrument = --keysets[1].instrument,
+				  .bank = MIDI_MELODY_BANK};
+	smf_event_post_reminder(&midi_thread_event_queue, &event);
+}
+
+static void instr_k_prev_btn_2(lv_event_t *e)
+{
+	ARG_UNUSED(e);
+
+	struct smf_event event = {.event_id = CHANGE_KEY_INSTR,
+				  .instr_index = 0x02,
+				  .instrument = --keysets[2].instrument,
+				  .bank = MIDI_MELODY_BANK};
+	smf_event_post_reminder(&midi_thread_event_queue, &event);
+}
+
+static void instr_k_prev_btn_3(lv_event_t *e)
+{
+	ARG_UNUSED(e);
+
+	struct smf_event event = {.event_id = CHANGE_KEY_INSTR,
+				  .instr_index = 0x03,
+				  .instrument = --keysets[3].instrument,
 				  .bank = MIDI_MELODY_BANK};
 	smf_event_post_reminder(&midi_thread_event_queue, &event);
 }
@@ -362,8 +408,8 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 
 	for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
 		instr_k_next_btns[index] = lv_btn_create(lv_scr_act());
-		lv_obj_set_size(instr_k_next_btns[index], INSTR_K_NEXT_BTN_WIDTH,
-				INSTR_K_NEXT_BTN_HEIGHT);
+		lv_obj_set_size(instr_k_next_btns[index], INSTR_K_BTN_WIDTH,
+				INSTR_K_BTN_HEIGHT);
 		lv_obj_align(instr_k_next_btns[index], LV_ALIGN_TOP_RIGHT, (0 - INSTR_K_BTN_X_OFS),
 			     ((INSTR_LABEL_Y_OFS / 2) + (INSTR_LABEL_Y_OFS * index) +
 			      INSTR_K_BTN_SPACING));
@@ -377,6 +423,26 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 	lv_obj_add_event_cb(instr_k_next_btns[1], instr_k_next_btn_1, LV_EVENT_CLICKED, NULL);
 	lv_obj_add_event_cb(instr_k_next_btns[2], instr_k_next_btn_2, LV_EVENT_CLICKED, NULL);
 	lv_obj_add_event_cb(instr_k_next_btns[3], instr_k_next_btn_3, LV_EVENT_CLICKED, NULL);
+
+	/* initialize previous instrument buttons */
+
+	for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
+		instr_k_prev_btns[index] = lv_btn_create(lv_scr_act());
+		lv_obj_set_size(instr_k_prev_btns[index], INSTR_K_BTN_WIDTH,
+				INSTR_K_BTN_HEIGHT);
+		lv_obj_align(instr_k_prev_btns[index], LV_ALIGN_TOP_LEFT, INSTR_K_BTN_X_OFS,
+			     ((INSTR_LABEL_Y_OFS / 2) + (INSTR_LABEL_Y_OFS * index) +
+			      INSTR_K_BTN_SPACING));
+
+		instr_k_prev_btn_labels[index] = lv_label_create(instr_k_prev_btns[index]);
+		lv_label_set_text(instr_k_prev_btn_labels[index], "-");
+		lv_obj_align(instr_k_prev_btn_labels[index], LV_ALIGN_TOP_LEFT, 0, 0);
+	}
+
+	lv_obj_add_event_cb(instr_k_prev_btns[0], instr_k_prev_btn_0, LV_EVENT_CLICKED, NULL);
+	lv_obj_add_event_cb(instr_k_prev_btns[1], instr_k_prev_btn_1, LV_EVENT_CLICKED, NULL);
+	lv_obj_add_event_cb(instr_k_prev_btns[2], instr_k_prev_btn_2, LV_EVENT_CLICKED, NULL);
+	lv_obj_add_event_cb(instr_k_prev_btns[3], instr_k_prev_btn_3, LV_EVENT_CLICKED, NULL);
 
 	lv_task_handler();
 	display_blanking_off(display_dev);
