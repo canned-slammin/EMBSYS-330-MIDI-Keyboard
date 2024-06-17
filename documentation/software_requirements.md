@@ -4,7 +4,7 @@
 | :---------- | :----- |:----- | :----------- |
 | 61 separate MIDI notes must be handled by keys | MUST | Driven by number of keys in keyboard chassis. Upgrade on EMBSYS320 project |midi_handler.c
 | Touchscreen must handle 4 different drum pads | MUST | Carried over from EMBSYS320 | NOT MET
-| Touchscreen must be able to change instruments | MUST | Upgrade on EMBSYS320 | NOT MET (yet)
+| Touchscreen must be able to change instruments | MUST | Upgrade on EMBSYS320 | NOT MET
 | User must be able to select different MIDI effects | MUST | Upgrade on EMBSYS320 |smf_console_cmds.c
 | Key latency must not be higher than EMBSYS320 project | MUST | EMBSYS320 project had acceptable latency and will be used a standard to measure key latency against. |NOT MEASURED
 | GUI module architecture should allow for expansion | SHOULD | For easier iteration on the project, the process of adding a menu in the GUI should be straightforward and not involve large scale refactoring of the code. |menus.c
