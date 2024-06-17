@@ -163,6 +163,21 @@ static const struct smf_state menus_states[];
 struct smf_event_queue menus_thread_event_queue;
 struct smf_timer menus_thread_timer;
 
+/* helpful functions */
+const struct device *init_display(void) {
+
+	const struct device *display_dev;
+
+	display_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
+	if (!device_is_ready(display_dev)) {
+		LOG_ERR("Display not ready");
+		return NULL;
+	}
+
+	return display_dev;
+
+}
+
 /********* 	STATE_MENUS *********/
 static void menus_entry(void *o)
 {
@@ -283,16 +298,11 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 	}
 
 	smf_timer_init(&menus_thread_timer, &menus_thread_event_queue, false);
-
-	/* BEGIN DISPLAY */
-	/* initialize display */
-	const struct device *display_dev;
-
-	display_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
-	if (!device_is_ready(display_dev)) {
-		LOG_ERR("Display not ready");
+	const struct device *display_dev = init_display();
+	if (display_dev == NULL) {
+		LOG_ERR("Failed to initialize display device");
 	}
-
+	
 	/* initialize keyset display labels */
 	for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
 		instr_k_labels[index] = lv_label_create(lv_scr_act());
@@ -303,8 +313,6 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 
 	lv_task_handler();
 	display_blanking_off(display_dev);
-
-	/* END DISPLAY */
 
 	smf_set_initial(SMF_CTX(&menus_s_object), &menus_states[STATE_MENUS]);
 	while (1) {
