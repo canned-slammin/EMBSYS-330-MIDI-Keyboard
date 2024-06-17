@@ -16,12 +16,12 @@
 #define MENUS_THREAD_REMINDER_QUEUE_SIZE (10)
 #define MENUS_THREAD_DEFER_QUEUE_SIZE    (5)
 
-#define GRAPHICS_PERIOD_MS      (K_MSEC(10u))
-#define INSTR_LABEL_Y_OFS       ((lv_coord_t)(30))
-#define INSTR_K_BTN_WIDTH  ((lv_coord_t)(30))
-#define INSTR_K_BTN_HEIGHT ((lv_coord_t)(30))
-#define INSTR_K_BTN_X_OFS       ((lv_coord_t)(15))
-#define INSTR_K_BTN_SPACING     ((lv_coord_t)(5))
+#define GRAPHICS_PERIOD_MS  (K_MSEC(10u))
+#define INSTR_LABEL_Y_OFS   ((lv_coord_t)(40))
+#define INSTR_K_BTN_WIDTH   ((lv_coord_t)(30))
+#define INSTR_K_BTN_HEIGHT  ((lv_coord_t)(30))
+#define INSTR_K_BTN_X_OFS   ((lv_coord_t)(15))
+#define INSTR_K_BTN_SPACING ((lv_coord_t)(7))
 
 enum menus_events {
 	CHANGE_K_INSTR_LABEL = SMF_EVENTS_USER_EVENTS,
