@@ -258,9 +258,16 @@ static void midi_handler_run(void *o)
 		LOG_INF("midi_handler received CHANGE_KEY_INSTR");
 		LOG_INF("index: %#04x instrument: %d bank: %#04x", obj->event.instr_index,
 			obj->event.instrument, obj->event.bank);
+
+		uint8_t keyset_instrument = obj->event.instrument;
+		if (keyset_instrument >= NUM_OF_KEY_INSTRUMENTS) {
+			keyset_instrument = 0;
+		} 
+		
 		midi_set_bank(keysets[obj->event.instr_index].channel, obj->event.bank);
-		midi_set_instrument(keysets[obj->event.instr_index].channel, obj->event.instrument);
-		keysets[obj->event.instr_index].instrument = obj->event.instrument;
+		midi_set_instrument(keysets[obj->event.instr_index].channel, keyset_instrument);
+		keysets[obj->event.instr_index].instrument = keyset_instrument;
+		
 		ret = send_instr_change(obj, CHANGE_K_INSTR_LABEL, &menus_thread_event_queue);
 		if (ret) {
 			LOG_ERR("NEXT_KEY_INSTR failed to send CHANGE_K_INSTR_LABEL: %d", ret);
