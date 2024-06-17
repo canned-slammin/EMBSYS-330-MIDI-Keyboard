@@ -375,7 +375,6 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 	lv_obj_set_size(instr_k_next_btns[0], INSTR_K_NEXT_BTN_WIDTH, INSTR_K_NEXT_BTN_HEIGHT);
 	lv_obj_align(instr_k_next_btns[0], LV_ALIGN_TOP_RIGHT, (0 - INSTR_K_BTN_X_OFS),
 		     ((INSTR_LABEL_Y_OFS / 2) + INSTR_K_BTN_SPACING));
-	lv_obj_add_event_cb(instr_k_next_btns[0], instr_k_next_btn_0, LV_EVENT_CLICKED, NULL);
 
 	instr_k_next_btn_labels[0] = lv_label_create(instr_k_next_btns[0]);
 	lv_label_set_text(instr_k_next_btn_labels[0], "+");
@@ -386,7 +385,6 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 	lv_obj_set_size(instr_k_next_btns[1], INSTR_K_NEXT_BTN_WIDTH, INSTR_K_NEXT_BTN_HEIGHT);
 	lv_obj_align(instr_k_next_btns[1], LV_ALIGN_TOP_RIGHT, (0 - INSTR_K_BTN_X_OFS),
 		     ((INSTR_LABEL_Y_OFS / 2) + INSTR_LABEL_Y_OFS + INSTR_K_BTN_SPACING));
-	lv_obj_add_event_cb(instr_k_next_btns[1], instr_k_next_btn_1, LV_EVENT_CLICKED, NULL);
 
 	instr_k_next_btn_labels[1] = lv_label_create(instr_k_next_btns[1]);
 	lv_label_set_text(instr_k_next_btn_labels[1], "+");
@@ -397,7 +395,6 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 	lv_obj_set_size(instr_k_next_btns[2], INSTR_K_NEXT_BTN_WIDTH, INSTR_K_NEXT_BTN_HEIGHT);
 	lv_obj_align(instr_k_next_btns[2], LV_ALIGN_TOP_RIGHT, (0 - INSTR_K_BTN_X_OFS),
 		     ((INSTR_LABEL_Y_OFS / 2) + (INSTR_LABEL_Y_OFS * 2) + INSTR_K_BTN_SPACING));
-	lv_obj_add_event_cb(instr_k_next_btns[2], instr_k_next_btn_2, LV_EVENT_CLICKED, NULL);
 
 	instr_k_next_btn_labels[2] = lv_label_create(instr_k_next_btns[2]);
 	lv_label_set_text(instr_k_next_btn_labels[2], "+");
@@ -408,11 +405,15 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 	lv_obj_set_size(instr_k_next_btns[3], INSTR_K_NEXT_BTN_WIDTH, INSTR_K_NEXT_BTN_HEIGHT);
 	lv_obj_align(instr_k_next_btns[3], LV_ALIGN_TOP_RIGHT, (0 - INSTR_K_BTN_X_OFS),
 		     ((INSTR_LABEL_Y_OFS / 2) + (INSTR_LABEL_Y_OFS * 3) + INSTR_K_BTN_SPACING));
-	lv_obj_add_event_cb(instr_k_next_btns[3], instr_k_next_btn_3, LV_EVENT_CLICKED, NULL);
 
 	instr_k_next_btn_labels[3] = lv_label_create(instr_k_next_btns[3]);
 	lv_label_set_text(instr_k_next_btn_labels[3], "+");
 	lv_obj_align(instr_k_next_btn_labels[3], LV_ALIGN_TOP_RIGHT, 0, 0);
+
+	lv_obj_add_event_cb(instr_k_next_btns[0], instr_k_next_btn_0, LV_EVENT_CLICKED, NULL);
+	lv_obj_add_event_cb(instr_k_next_btns[1], instr_k_next_btn_1, LV_EVENT_CLICKED, NULL);
+	lv_obj_add_event_cb(instr_k_next_btns[2], instr_k_next_btn_2, LV_EVENT_CLICKED, NULL);
+	lv_obj_add_event_cb(instr_k_next_btns[3], instr_k_next_btn_3, LV_EVENT_CLICKED, NULL);
 
 	lv_task_handler();
 	display_blanking_off(display_dev);
