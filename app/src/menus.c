@@ -12,8 +12,6 @@
 #include <string.h>
 #include <zephyr/kernel.h>
 #include <lvgl_input_device.h>
-// TODO debug
-#include "counter.h"
 
 LOG_MODULE_REGISTER(menus);
 
@@ -28,17 +26,140 @@ enum menus_states {
 	STATE_INSTRUMENT_MENU,
 };
 
+char *keyset_labels[NUM_OF_KEY_INSTRUMENTS] =
+	{
+		"Acoustic Grand Piano",
+		"Bright Acoustic Piano",
+		"Electric Grand Piano",
+		"Honky-tonk Piano",
+		"Electric Piano 1",
+		"Electric Piano 2",
+		"Harpsichord",
+		"Clavi",
+		"Celesta",
+		"Glockenspiel",
+		"Music Box",
+		"Vibraphone",
+		"Marimba",
+		"Xylophone",
+		"Tubular Bells",
+		"Dulcimer",
+		"Drawbar Organ",
+		"Percussive Organ",
+		"Rock Organ",
+		"Church Organ",
+		"Reed Organ",
+		"Accordion",
+		"Harmonica",
+		"Tango Accordion",
+		"Acoustic Guitar",
+		"Acoustic Guitar",
+		"Electric Guitar 1",
+		"Electric Guitar 2",
+		"Electric Guitar 3",
+		"Overdriven Guitar",
+		"Distortion Guitar",
+		"Guitar Harmonics",
+		"Acoustic Bass",
+		"Electric Bass 1",
+		"Electric Bass 2",
+		"Fretless Bass",
+		"Slap Bass 1",
+		"Slap Bass 2",
+		"Synth Bass 1",
+		"Synth Bass 2",
+		"Violin 1",
+		"Viola",
+		"Cello",
+		"Contrabass",
+		"Tremolo Strings",
+		"Pizzicato Strings",
+		"Orchestral Harp",
+		"Timpani",
+		"String Ensembles 1",
+		"String Ensembles 2",
+		"Synth Strings 1",
+		"Synth Strings 2",
+		"Choir Aahs",
+		"Voice Oohs",
+		"Synth Voice",
+		"Orchestra Hit",
+		"Trumpet",
+		"Trombone",
+		"Tuba",
+		"Muted Trumpet",
+		"French Horn",
+		"Brass Section",
+		"Synth Brass",
+		"Synth Brass",
+		"Soprano Sax",
+		"Alto Sax",
+		"Tenor Sax",
+		"Baritone Sax",
+		"Oboe",
+		"English Horn",
+		"Bassoon",
+		"Clarinet",
+		"Piccolo",
+		"Flute",
+		"Recorder",
+		"Pan Flute",
+		"Blown Bottle",
+		"Shakuhachi",
+		"Whistle",
+		"Ocarina",
+		"Square Lead",
+		"Saw Lead",
+		"Calliope Lead",
+		"Chiff Lead",
+		"Charang Lead",
+		"Voice Lead",
+		"Fifths Lead",
+		"Bass + Lead",
+		"New Age",
+		"Warm Pad",
+		"Polysynth",
+		"Choir",
+		"Bowed",
+		"Metallic",
+		"Halo",
+		"Sweep",
+		"Rain",
+		"Sound Track",
+		"Crystal",
+		"Atmosphere",
+		"Brightness",
+		"Goblins",
+		"Echoes",
+		"Sci-fi",
+		"Sitar",
+		"Banjo",
+		"Shamisen",
+		"Koto",
+		"Kalimba",
+		"Bag Pipe",
+		"Fiddle",
+		"Shanai",
+		"Tinkle Bell",
+		"Agogo",
+		"Pitched Percussion",
+		"Woodblock",
+		"Taiko Drum",
+		"Melodic Tom",
+		"Synth Drum",
+		"Reverse Cymbal",
+		"Guitar Fret Noise",
+		"Breath Noise",
+		"Seashore",
+		"Bird Tweet",
+		"Telephone Ring",
+		"Helicopter",
+		"Applause",
+		"Gunshot",
+};
+
 static const struct smf_state menus_states[];
 struct smf_event_queue menus_thread_event_queue;
-
-// TODO debug - button callback
-static void lv_btn_click_callback(lv_event_t *e)
-{
-	ARG_UNUSED(e);
-
-	struct smf_event event = {.event_id = MENU_NEXT};
-	smf_event_post_reminder(&menus_thread_event_queue, &event);
-}
 
 /********* 	STATE_MENUS *********/
 static void menus_entry(void *o)
@@ -158,33 +279,19 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 		LOG_ERR("Could not initialize event queue");
 	}
 
-	// TODO debug
-	uint8_t test_instrument = keysets[0].instrument;
-	LOG_INF("Test instrument: %d", test_instrument);
-
 	/* BEGIN DISPLAY */
 	const struct device *display_dev;
-	lv_obj_t *hello_world_label;
+	lv_obj_t *instr_k_label_0;
 
 	display_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
 	if (!device_is_ready(display_dev)) {
-		LOG_ERR("Device not ready, aborting test");
+		LOG_ERR("Display not ready");
 	}
 
-	if (IS_ENABLED(CONFIG_LV_Z_POINTER_KSCAN) || IS_ENABLED(CONFIG_LV_Z_POINTER_INPUT)) {
-		lv_obj_t *hello_world_button;
+	instr_k_label_0 = lv_label_create(lv_scr_act());
 
-		hello_world_button = lv_btn_create(lv_scr_act());
-		lv_obj_align(hello_world_button, LV_ALIGN_CENTER, 0, -15);
-		lv_obj_add_event_cb(hello_world_button, lv_btn_click_callback, LV_EVENT_CLICKED,
-				    NULL);
-		hello_world_label = lv_label_create(hello_world_button);
-	} else {
-		hello_world_label = lv_label_create(lv_scr_act());
-	}
-
-	lv_label_set_text(hello_world_label, "Hello world!");
-	lv_obj_align(hello_world_label, LV_ALIGN_CENTER, 0, 0);
+	lv_label_set_text(instr_k_label_0, keyset_labels[keysets[0].instrument]);
+	lv_obj_align(instr_k_label_0, LV_ALIGN_CENTER, 0, 0);
 
 	lv_task_handler();
 	display_blanking_off(display_dev);

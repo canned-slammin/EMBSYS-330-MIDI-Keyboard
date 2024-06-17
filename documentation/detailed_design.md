@@ -495,7 +495,7 @@ NOTE: An Arduino flashed with `embsys330_unit_tests.ino` was used for tests requ
 
 ### Integration Testing
 
-- Console commmands will be used to send events to each orthogonal state
+- Console commands will be used to send events to each orthogonal state
 - Initially, logging outputs will be used to verify behavior
 - As development progresses, external outputs (e.g. music) will verify inputs
 
