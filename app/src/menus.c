@@ -172,11 +172,9 @@ static void menus_entry(void *o)
 
 static void menus_run(void *o)
 {
-	LOG_INF("menus_run");
 	struct menus_s_object *obj = (struct menus_s_object *)o;
 	switch (obj->event.event_id) {
 	case SMF_EVENT_TIMER_EXPIRED:
-		LOG_INF("menus_run received SMF_EVENT_TIMER_EXPIRED");
 		smf_timer_stop(&menus_thread_timer);
 		lv_task_handler();
 		smf_timer_start(&menus_thread_timer, SMF_EVENT_TIMER_EXPIRED, GRAPHICS_PERIOD_MS);
@@ -197,7 +195,6 @@ static void drumpad_menu_entry(void *o)
 
 static void drumpad_menu_run(void *o)
 {
-	LOG_INF("drumpad_menu_run");
 	struct menus_s_object *obj = (struct menus_s_object *)o;
 	switch (obj->event.event_id) {
 	case MENU_NEXT:
@@ -224,7 +221,6 @@ static void instrument_menu_entry(void *o)
 
 static void instrument_menu_run(void *o)
 {
-	LOG_INF("instrument_menu_run");
 	struct menus_s_object *obj = (struct menus_s_object *)o;
 	switch (obj->event.event_id) {
 	case MENU_NEXT:
@@ -257,7 +253,7 @@ static void instrument_menu_exit(void *o)
 
 static const struct smf_state menus_states[] = {
 	[STATE_MENUS] = SMF_CREATE_STATE(menus_entry, menus_run, menus_exit, NULL,
-					 &menus_states[STATE_DRUMPAD_MENU]),
+					 &menus_states[STATE_INSTRUMENT_MENU]),
 	[STATE_DRUMPAD_MENU] =
 		SMF_CREATE_STATE(drumpad_menu_entry, drumpad_menu_run, drumpad_menu_exit,
 				 &menus_states[STATE_MENUS], NULL),

@@ -17,7 +17,7 @@
 #define MENUS_THREAD_DEFER_QUEUE_SIZE    (5)
 
 #define INSTR_LABEL_Y_OFS               (30u)
-#define GRAPHICS_PERIOD_MS              (K_MSEC(2000u)) // TODO 2000 is a test value
+#define GRAPHICS_PERIOD_MS              (K_MSEC(10u))
 
 enum menus_events {
 	CHANGE_K_INSTR_LABEL = SMF_EVENTS_USER_EVENTS,
