@@ -158,13 +158,25 @@ char *keyset_labels[NUM_OF_KEY_INSTRUMENTS] = {
 };
 
 lv_obj_t *instr_k_labels[NUM_OF_KEYSETS];
+lv_obj_t *instr_k_next_btns[NUM_OF_KEYSETS];
+lv_obj_t *instr_k_next_btn_labels[NUM_OF_KEYSETS];
 
 static const struct smf_state menus_states[];
 struct smf_event_queue menus_thread_event_queue;
 struct smf_timer menus_thread_timer;
 
+/* button callbacks */
+static void instr_k_next_btn_0(lv_event_t *e)
+{
+	ARG_UNUSED(e);
+
+	struct smf_event event = {.event_id = CHANGE_K_INSTR_LABEL, .instr_index = 0x00};
+	smf_event_post_reminder(&menus_thread_event_queue, &event);
+}
+
 /* helpful functions */
-const struct device *init_display(void) {
+const struct device *init_display(void)
+{
 
 	const struct device *display_dev;
 
@@ -175,7 +187,6 @@ const struct device *init_display(void) {
 	}
 
 	return display_dev;
-
 }
 
 /********* 	STATE_MENUS *********/
@@ -258,7 +269,7 @@ static void instrument_menu_run(void *o)
 		LOG_INF("instrument_menu_run received CHANGE_D_INSTR_LABEL");
 		LOG_INF("Instrument: %#04x bank: %#04x, keyset index: %#04x", obj->event.instrument,
 			obj->event.bank, obj->event.instr_index);
-		// TODO change_instr_label()
+		// TODO change drumpad label
 		smf_set_handled(SMF_CTX(obj));
 		break;
 	}
@@ -302,7 +313,7 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 	if (display_dev == NULL) {
 		LOG_ERR("Failed to initialize display device");
 	}
-	
+
 	/* initialize keyset display labels */
 	for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
 		instr_k_labels[index] = lv_label_create(lv_scr_act());
@@ -310,6 +321,31 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 		lv_obj_align(instr_k_labels[index], LV_ALIGN_TOP_MID, 0,
 			     (INSTR_LABEL_Y_OFS + (index * INSTR_LABEL_Y_OFS)));
 	}
+
+	/* initialize next instrument buttons */
+
+	/*
+		for (uint8_t index = 0; index < NUM_OF_KEYSETS; index++) {
+			instr_k_next_btns[index] = lv_btn_create(lv_scr_act());
+			lv_obj_align(instr_k_next_btns[index], LV_ALIGN_TOP_RIGHT, 0,
+				     (INSTR_LABEL_Y_OFS + (index * INSTR_LABEL_Y_OFS)));
+
+			instr_k_next_btn_labels[index] = lv_label_create(instr_k_next_btns[index]);
+			lv_label_set_text(instr_k_next_btn_labels[index], "+");
+			lv_obj_align(instr_k_next_btn_labels[index], LV_ALIGN_TOP_RIGHT, 0,
+				     (INSTR_LABEL_Y_OFS + (index * INSTR_LABEL_Y_OFS)));
+		}
+	*/
+
+	instr_k_next_btns[0] = lv_btn_create(lv_scr_act());
+	lv_obj_align(instr_k_next_btns[0], LV_ALIGN_TOP_RIGHT, 0,
+		     (INSTR_LABEL_Y_OFS + (0 * INSTR_LABEL_Y_OFS)));
+	lv_obj_add_event_cb(instr_k_next_btns[0], instr_k_next_btn_0, LV_EVENT_CLICKED, NULL);
+
+	instr_k_next_btn_labels[0] = lv_label_create(instr_k_next_btns[0]);
+	lv_label_set_text(instr_k_next_btn_labels[0], "+");
+	lv_obj_align(instr_k_next_btn_labels[0], LV_ALIGN_TOP_RIGHT, 0,
+		     (INSTR_LABEL_Y_OFS + (0 * INSTR_LABEL_Y_OFS)));
 
 	lv_task_handler();
 	display_blanking_off(display_dev);

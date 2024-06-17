@@ -416,11 +416,11 @@ Exit: N/A
 `uint8_t instrument`  
 
 ### Instrument Graphics
-`lv_obj_t next_instr_d_btns[4]`
-`lv_obj_t prev_instr_d_btns[4]`
+`lv_obj_t instr_d_next_btns[4]`
+`lv_obj_t instr_d_prev_btns[4]`
 `lv_obj_t instr_d_labels[4]`
-`lv_obj_t next_instr_k_btns[4]`
-`lv_obj_t prev_instr_k_btns[4]`
+`lv_obj_t instr_k_next_btns[4]`
+`lv_obj_t instr_k_prev_btns[4]`
 `lv_obj_t instr_k_labels[4]`
 
 ### Instrument Labels
