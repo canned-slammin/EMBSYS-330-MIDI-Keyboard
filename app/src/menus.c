@@ -161,11 +161,13 @@ lv_obj_t *instr_k_labels[NUM_OF_KEYSETS];
 
 static const struct smf_state menus_states[];
 struct smf_event_queue menus_thread_event_queue;
+struct smf_timer menus_thread_timer;
 
 /********* 	STATE_MENUS *********/
 static void menus_entry(void *o)
 {
 	LOG_INF("menus_entry");
+	smf_timer_start(&menus_thread_timer, SMF_EVENT_TIMER_EXPIRED, GRAPHICS_PERIOD_MS);
 }
 
 static void menus_run(void *o)
@@ -175,8 +177,9 @@ static void menus_run(void *o)
 	switch (obj->event.event_id) {
 	case SMF_EVENT_TIMER_EXPIRED:
 		LOG_INF("menus_run received SMF_EVENT_TIMER_EXPIRED");
-		// TODO actually put a timer here
+		smf_timer_stop(&menus_thread_timer);
 		lv_task_handler();
+		smf_timer_start(&menus_thread_timer, SMF_EVENT_TIMER_EXPIRED, GRAPHICS_PERIOD_MS);
 		smf_set_handled(SMF_CTX(obj));
 	}
 }
@@ -279,6 +282,8 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 				 MENUS_THREAD_REMINDER_QUEUE_SIZE)) {
 		LOG_ERR("Could not initialize event queue");
 	}
+
+	smf_timer_init(&menus_thread_timer, &menus_thread_event_queue, false);
 
 	/* BEGIN DISPLAY */
 	/* initialize display */
