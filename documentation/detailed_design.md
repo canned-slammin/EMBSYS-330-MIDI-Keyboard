@@ -3,22 +3,11 @@
 ### Menus
 
 The `Menus` superstate contains all touchscreen menu states.  
-The default substate will be `DrumpadMenu`.
+The default substate will be `InstrumentMenu`.
 
 Entry: Start the timer as the period of the GUI refresh rate in milliseconds.
 
 `WAIT_TIMER`: Stop the timer. Call lv_task_handler() to handle any button press callbacks. Start the timer at the period of the GUI refresh rate in milliseconds.
-
-#### DrumpadMenu
-
-`DrumpadMenu` will display the drumpad buttons that generate `PLAY_DRUMPAD` events through LVGL event callbacks.  
-
-Entry: Clear `HIDDEN` flag on all drumpad objects    
-Exit: Set `HIDDEN` flag on all drumpad objects
-
-`MENU_NEXT`: Change state to `InstrumentMenu`  
-
-`MENU_PREV`: Change state to `InstrumentMenu`  
 
 #### InstrumentMenu
 
@@ -34,6 +23,17 @@ Exit: Clear `HIDDEN` flag on all button/label objects.
 `MENU_NEXT`: Change state to `DrumpadMenu`  
 
 `MENU_PREV`: Change state to `DrumpadMenu`  
+
+#### DrumpadMenu
+
+`DrumpadMenu` will display the drumpad buttons that generate `PLAY_DRUMPAD` events through LVGL event callbacks.  
+
+Entry: Clear `HIDDEN` flag on all drumpad objects    
+Exit: Set `HIDDEN` flag on all drumpad objects
+
+`MENU_NEXT`: Change state to `InstrumentMenu`  
+
+`MENU_PREV`: Change state to `InstrumentMenu`  
 
 ### MIDIHandler
 

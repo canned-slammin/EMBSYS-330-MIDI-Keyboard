@@ -236,7 +236,7 @@ valign=top
     <id>UMLState</id>
     <coordinates>
       <x>78</x>
-      <y>325</y>
+      <y>780</y>
       <w>845</w>
       <h>104</h>
     </coordinates>
@@ -252,7 +252,7 @@ valign=top
     <id>UMLState</id>
     <coordinates>
       <x>78</x>
-      <y>507</y>
+      <y>312</y>
       <w>845</w>
       <h>390</h>
     </coordinates>
@@ -309,8 +309,8 @@ valign=top
   <element>
     <id>Text</id>
     <coordinates>
-      <x>247</x>
-      <y>442</y>
+      <x>221</x>
+      <y>715</y>
       <w>104</w>
       <h>39</h>
     </coordinates>
@@ -325,10 +325,10 @@ style=wordwrap</panel_attributes>
       <x>416</x>
       <y>260</y>
       <w>104</w>
-      <h>91</h>
+      <h>78</h>
     </coordinates>
     <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;60.0;10.0;60.0;50.0</additional_attributes>
+    <additional_attributes>10.0;10.0;60.0;10.0;60.0;40.0</additional_attributes>
   </element>
   <element>
     <id>UMLSpecialState</id>
@@ -344,8 +344,8 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>234</x>
-      <y>416</y>
+      <x>208</x>
+      <y>689</y>
       <w>39</w>
       <h>117</h>
     </coordinates>
@@ -355,8 +355,8 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>728</x>
-      <y>416</y>
+      <x>663</x>
+      <y>689</y>
       <w>39</w>
       <h>117</h>
     </coordinates>
@@ -366,8 +366,8 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Text</id>
     <coordinates>
-      <x>741</x>
-      <y>442</y>
+      <x>676</x>
+      <y>715</y>
       <w>104</w>
       <h>39</h>
     </coordinates>
