@@ -1,10 +1,19 @@
 
 #include "menus.h"
 #include "midi_handler.h"
-#include <zephyr/kernel.h>
-#include <zephyr/smf.h>
-#include <stdbool.h>
+#include <zephyr/device.h>
+#include <zephyr/devicetree.h>
+#include <zephyr/drivers/display.h>
+#include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/smf.h>
+#include <lvgl.h>
+#include <stdio.h>
+#include <string.h>
+#include <zephyr/kernel.h>
+#include <lvgl_input_device.h>
+// TODO debug
+#include "counter.h"
 
 LOG_MODULE_REGISTER(menus);
 
@@ -22,6 +31,15 @@ enum menus_states {
 static const struct smf_state menus_states[];
 struct smf_event_queue menus_thread_event_queue;
 
+// TODO debug - button callback
+static void lv_btn_click_callback(lv_event_t *e)
+{
+	ARG_UNUSED(e);
+
+	struct smf_event event = {.event_id = MENU_NEXT};
+	smf_event_post_reminder(&menus_thread_event_queue, &event);
+}
+
 /********* 	STATE_MENUS *********/
 static void menus_entry(void *o)
 {
@@ -35,6 +53,8 @@ static void menus_run(void *o)
 	switch (obj->event.event_id) {
 	case SMF_EVENT_TIMER_EXPIRED:
 		LOG_INF("menus_run received SMF_EVENT_TIMER_EXPIRED");
+		// TODO actually put a timer here
+		lv_task_handler();
 		smf_set_handled(SMF_CTX(obj));
 	}
 }
@@ -141,6 +161,35 @@ void menus_thread(void *arg1, void *arg2, void *arg3)
 	// TODO debug
 	uint8_t test_instrument = keysets[0].instrument;
 	LOG_INF("Test instrument: %d", test_instrument);
+
+	/* BEGIN DISPLAY */
+	const struct device *display_dev;
+	lv_obj_t *hello_world_label;
+
+	display_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
+	if (!device_is_ready(display_dev)) {
+		LOG_ERR("Device not ready, aborting test");
+	}
+
+	if (IS_ENABLED(CONFIG_LV_Z_POINTER_KSCAN) || IS_ENABLED(CONFIG_LV_Z_POINTER_INPUT)) {
+		lv_obj_t *hello_world_button;
+
+		hello_world_button = lv_btn_create(lv_scr_act());
+		lv_obj_align(hello_world_button, LV_ALIGN_CENTER, 0, -15);
+		lv_obj_add_event_cb(hello_world_button, lv_btn_click_callback, LV_EVENT_CLICKED,
+				    NULL);
+		hello_world_label = lv_label_create(hello_world_button);
+	} else {
+		hello_world_label = lv_label_create(lv_scr_act());
+	}
+
+	lv_label_set_text(hello_world_label, "Hello world!");
+	lv_obj_align(hello_world_label, LV_ALIGN_CENTER, 0, 0);
+
+	lv_task_handler();
+	display_blanking_off(display_dev);
+
+	/* END DISPLAY */
 
 	smf_set_initial(SMF_CTX(&menus_s_object), &menus_states[STATE_MENUS]);
 	while (1) {

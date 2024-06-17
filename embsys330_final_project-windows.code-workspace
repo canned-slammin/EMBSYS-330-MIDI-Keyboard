@@ -52,7 +52,10 @@
 			"i2c.h": "c",
 			"uart4.h": "c",
 			"xiosbase": "c",
-			"smf_event.h": "c"
+			"smf_event.h": "c",
+			"midi_handler.h": "c",
+			"stdio.h": "c",
+			"string.h": "c"
 		},
 
 		"stm32-for-vscode.makePath": false,

@@ -9,7 +9,7 @@
 
 #include "smf_event.h"
 
-#define MENUS_THREAD_STACK_SIZE          1024
+#define MENUS_THREAD_STACK_SIZE          8192
 #define MENUS_THREAD_PRIORITY            7
 #define MENUS_THREAD_EVENT_QUEUE_SIZE    10
 #define MENUS_THREAD_REMINDER_QUEUE_SIZE 10
