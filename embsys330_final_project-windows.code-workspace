@@ -27,6 +27,9 @@
 		{
 			"name": "Tests",
 			"path": "./tests"
+		},
+		{
+			"path": "."
 		}
 	],
 	"settings": {
@@ -38,7 +41,25 @@
 		"C_Cpp.default.compileCommands": "${workspaceFolder:Project}/build/compile_commands.json",
 
 		// File Associations
-		"files.associations": {}
+		"files.associations": {
+			"kernel.h": "c",
+			"uart.h": "c",
+			"device.h": "c",
+			"gpio.h": "c",
+			"devicetree.h": "c",
+			"stdbool.h": "c",
+			"stdint.h": "c",
+			"i2c.h": "c",
+			"uart4.h": "c",
+			"xiosbase": "c",
+			"smf_event.h": "c",
+			"midi_handler.h": "c",
+			"stdio.h": "c",
+			"string.h": "c"
+		},
+
+		"stm32-for-vscode.makePath": false,
+		"cortex-debug.variableUseNaturalFormat": false
 	},
 	"tasks": {
 		"version": "2.0.0",

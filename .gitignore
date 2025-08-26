@@ -1,5 +1,8 @@
+*/twister-out*
 /twister-out*
 /*.backup
 */build
 /*.bak
 
+*.backup
+*.log

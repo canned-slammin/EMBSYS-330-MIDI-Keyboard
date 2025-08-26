@@ -1,0 +1,13 @@
+@startuml
+participant TouchInterrupt
+participant GuiStateMachine
+participant KeyInterrupt
+queue MidiQueue
+participant MidiHandler
+TouchInterrupt -> GuiStateMachine: SCREEN_TOUCH
+GuiStateMachine -> MidiQueue: PAD_PRESS
+GuiStateMachine-> MidiQueue: EFFECTS_CHANGE
+KeyInterrupt -> MidiQueue: KEY_PRESSED
+MidiQueue-> MidiHandler: MIDI_EVENT
+MidiHandler -> MidiHandler : process_midi_event()
+@enduml
